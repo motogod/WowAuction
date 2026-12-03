@@ -565,7 +565,7 @@ PvP 消耗品|PvP consumables|PvP 소비용품
 設定儲存在這個瀏覽器，網頁開啟時會檢查並顯示站內通知。|Saved in this browser. While the page is open, matching prices trigger in-app notifications.|이 브라우저에 저장되며 페이지가 열려 있을 때 조건에 맞는 가격을 사이트 내 알림으로 표시합니다.
 已設定站內提醒，點擊修改|In-app alert enabled. Click to edit.|사이트 내 알림 설정됨. 클릭하여 수정하세요.
 `.trim();
-export const messages:Record<string,[string,string]>=Object.fromEntries(rows.split('\n').map(row=>{const [source,en,ko]=row.split('|');return [source,[en,ko]];}));
+export const messages:Record<string,[string,string]>=Object.fromEntries(rows.split('\n').filter(row=>row.trim().length>0).map(row=>{const [source,en,ko]=row.split('|');return [source,[en,ko]];}));
 const phrases=Object.keys(messages).sort((a,b)=>b.length-a.length);
 const pattern=new RegExp(phrases.map(s=>s.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).join('|'),'g');
 const cache=new Map<string,string>();
@@ -583,7 +583,7 @@ export function translate(text:string,locale:Locale):string{
    [/^第 ([\d,]+)–([\d,]+) 件，共 ([\d,]+) 件$/,(_,a,b,n)=>locale==='en'?`${a}–${b} of ${n} items`:`${a}–${b} / 총 ${n}개`],
   ];
   const match=patterns.find(([regex])=>regex.test(text));
-  value=match?text.replace(match[0],match[1]):text.replace(pattern,phrase=>messages[phrase][index]);
+  value=match?text.replace(match[0],match[1]):text.replace(pattern,phrase=>messages[phrase]?.[index]??phrase);
   if(locale==='en')value=value.replace(/^所有/,'All ').replace(/最多\s*/g,'up to ').replace(/顯示更多怪物/g,'Show more creatures').replace(/目前/g,'Current ').replace(/點擊/g,'Click ').replace(/查看/g,'View ').replace(/返回/g,'Back to ').replace(/至/g,'to');
   else value=value.replace(/^所有/,'전체 ').replace(/最多\s*/g,'최대 ').replace(/顯示更多怪物/g,'더 많은 몬스터 보기').replace(/目前/g,'현재 ').replace(/點擊/g,'클릭 ').replace(/查看/g,'보기 ').replace(/返回/g,'돌아가기 ').replace(/至/g,'~');
  }
