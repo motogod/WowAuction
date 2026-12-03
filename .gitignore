@@ -1,0 +1,15 @@
+node_modules/
+.next/
+.env*
+!.env.example
+*.tsbuildinfo
+.data/
+
+migration-packages/
+
+.migration-runtime/
+# Local files and database backups
+.DS_Store
+compose.migration.yaml
+*.dump
+*.backup
