@@ -1,6 +1,8 @@
 import type {Locale} from './locales';
 // Stable source phrases are also used by imported category labels; game item names use official locale data.
 const rows=`
+回到頂部|Back to top|맨 위로
+
 瀏覽器提醒|Browser notifications|브라우저 알림
 開啟瀏覽器提醒|Enable browser notifications|브라우저 알림 켜기
 關閉瀏覽器提醒|Disable browser notifications|브라우저 알림 끄기
