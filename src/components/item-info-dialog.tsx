@@ -12,18 +12,18 @@ import type {CraftItem} from '@/lib/crafting';
 import type {ItemDetail} from '@/lib/item-detail';
 import {itemQualityColors,itemQualityNames,parseItemQuality} from '@/lib/item-quality';
 import {itemDetails} from '@/lib/item-info-cache';
-export function ItemInfoDialog({item,onClose,onViewMarket}:{item:Listing|null;onClose:()=>void;onViewMarket:(item:Listing)=>void}){
+export function ItemInfoDialog({item,onClose,onViewMarket,canViewMarket}:{item:Listing|null;onClose:()=>void;onViewMarket:(item:Listing)=>void;canViewMarket?:(item:Listing)=>boolean}){
  const {t:ui,locale:language}=useI18n();
 
- return <Dialog.Root open={!!item} onOpenChange={e=>{if(!e.open)onClose();}} placement="center" size="md" scrollBehavior="inside"><Portal><Dialog.Backdrop/><Dialog.Positioner>{ui(item&&<ItemInfoSession key={item.itemId} initial={item} onViewMarket={onViewMarket}/>)}</Dialog.Positioner></Portal></Dialog.Root>;
+ return <Dialog.Root open={!!item} onOpenChange={e=>{if(!e.open)onClose();}} placement="center" size="md" scrollBehavior="inside"><Portal><Dialog.Backdrop/><Dialog.Positioner>{ui(item&&<ItemInfoSession key={item.itemId} initial={item} onViewMarket={onViewMarket} canViewMarket={canViewMarket}/>)}</Dialog.Positioner></Portal></Dialog.Root>;
 }
-function ItemInfoSession({initial,onViewMarket}:{initial:Listing;onViewMarket:(item:Listing)=>void}){
+function ItemInfoSession({initial,onViewMarket,canViewMarket}:{initial:Listing;onViewMarket:(item:Listing)=>void;canViewMarket?:(item:Listing)=>boolean}){
  const {t:ui,locale:language}=useI18n();
 
  const [history,setHistory]=useState<Listing[]>([initial]);const item=history[history.length-1];const body=useRef<HTMLDivElement>(null);
  useEffect(()=>{if(body.current)body.current.scrollTop=0;},[item.itemId]);
  const navigate=(next:CraftItem)=>{if(next.id===item.itemId)return;const saved=itemDetails.peek(next.id,language);setHistory(previous=>[...previous,{id:String(next.id),itemId:next.id,name:saved?.name??next.name,localized:next.localized,english:next.english??'',category:saved?.category??'',icon:saved?.icon??next.icon??undefined,quality:saved?.quality??next.quality,quantity:0,unitPrice:null,bid:null}]);};
- return <Dialog.Content mx="4"><Dialog.Header alignItems="center" justifyContent="space-between"><HStack gap="2">{ui(history.length>1&&<IconButton className="item-info-back-enter" size="xs" variant="ghost" aria-label={ui(`返回${history[history.length-2].name}`)} onClick={()=>setHistory(previous=>previous.slice(0,-1))}><ArrowLeft size={18}/></IconButton>)}<Dialog.Title>{ui("物品介紹")}</Dialog.Title></HStack><Dialog.CloseTrigger asChild position="static" flexShrink={0}><CloseButton size="sm" aria-label={ui("關閉物品介紹")}/></Dialog.CloseTrigger></Dialog.Header><Dialog.Body ref={body} pb="6"><ItemInfo key={`${item.itemId}:${language}`} item={item} onNavigate={navigate}/></Dialog.Body><Dialog.Footer><Button size="sm" colorPalette="teal" onClick={()=>onViewMarket(item)}><Search size={15}/>{ui("查看拍賣場")}</Button><Dialog.ActionTrigger asChild><Button size="sm" variant="outline">{ui("關閉")}</Button></Dialog.ActionTrigger></Dialog.Footer></Dialog.Content>;
+ return <Dialog.Content mx="4"><Dialog.Header alignItems="center" justifyContent="space-between"><HStack gap="2">{ui(history.length>1&&<IconButton className="item-info-back-enter" size="xs" variant="ghost" aria-label={ui(`返回${history[history.length-2].name}`)} onClick={()=>setHistory(previous=>previous.slice(0,-1))}><ArrowLeft size={18}/></IconButton>)}<Dialog.Title>{ui("物品介紹")}</Dialog.Title></HStack><Dialog.CloseTrigger asChild position="static" flexShrink={0}><CloseButton size="sm" aria-label={ui("關閉物品介紹")}/></Dialog.CloseTrigger></Dialog.Header><Dialog.Body ref={body} pb="6"><ItemInfo key={`${item.itemId}:${language}`} item={item} onNavigate={navigate}/></Dialog.Body><Dialog.Footer>{(!canViewMarket||canViewMarket(item))&&<Button size="sm" colorPalette="teal" onClick={()=>onViewMarket(item)}><Search size={15}/>{ui("拍賣場")}</Button>}<Dialog.ActionTrigger asChild><Button size="sm" variant="outline">{ui("關閉")}</Button></Dialog.ActionTrigger></Dialog.Footer></Dialog.Content>;
 }
 function ItemInfo({item,onNavigate}:{item:Listing;onNavigate:(item:CraftItem)=>void}){
  const {t:ui,locale:language}=useI18n();

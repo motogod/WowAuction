@@ -1,6 +1,192 @@
 import type {Locale} from './locales';
 // Stable source phrases are also used by imported category labels; game item names use official locale data.
 const rows=`
+最低接取等級|Minimum level|최소 수락 레벨
+官方任務資料|Official quest data|공식 퀘스트 정보
+任務內容|Quest description|퀘스트 내용
+補充參考|Supplemental reference|보충 참고 자료
+接取任務|Quest giver|퀘스트 시작 NPC
+回報任務|Turn in to|퀘스트 완료 NPC
+前置任務|Prerequisite quest|선행 퀘스트
+查看參考原文|View reference|참고 원문 보기
+任務詳情暫時無法載入。|Quest details are temporarily unavailable.|퀘스트 상세 정보를 일시적으로 불러올 수 없습니다.
+載入任務詳情|Loading quest details|퀘스트 상세 정보 불러오는 중
+無效的任務。|Invalid quest.|잘못된 퀘스트입니다.
+
+
+任務獎勵|Quest reward|퀘스트 보상
+任務等級|Quest level|퀘스트 레벨
+專業|Profession|전문기술
+回拍賣場|Back to auctions|경매장으로 돌아가기
+專業配方|Profession recipes|전문기술 제작법
+探索製作與學習目標|Explore crafting and learning goals|제작 및 학습 목표 살펴보기
+依專業瀏覽已收錄配方、製作產物與材料。|Browse recorded recipes, crafted items and reagents by profession.|전문기술별로 등록된 제작법, 제작 아이템과 재료를 살펴보세요.
+筆配方|recipes|개 제작법
+專業分類|Professions|전문기술 분류
+全部專業|All professions|모든 전문기술
+其他技能書|Other skill books|기타 기술서
+技能需求|Required skill|필요 숙련도
+未收錄|Not recorded|미등록
+配方書|Recipe book|제작법 책
+製作配方|Crafting recipe|제작법
+製作產物|Crafted item|제작 아이템
+查看詳情|Details|상세 보기
+學習來源未收錄|Learning source not recorded|습득 경로 미등록
+材料明細尚未收錄。|Reagent details have not been recorded.|재료 상세 정보가 등록되지 않았습니다.
+點擊物品名稱可查看屬性與取得來源。|Select an item name to view its properties and acquisition sources.|아이템 이름을 선택하면 속성과 획득 경로를 볼 수 있습니다.
+搜尋物品名稱|Search item names|아이템 이름 검색
+搜尋配方或成品|Search recipes or crafted items|제작법 또는 제작 아이템 검색
+搜尋配方、成品或物品|Search recipes, crafted items or items|제작법, 제작 아이템 또는 아이템 검색
+符合條件|Matching|검색 결과
+技能需求由高到低；未收錄等級排最後。|Required skill: highest first; unknown levels appear last.|필요 숙련도 높은 순; 미등록 숙련도는 마지막에 표시됩니다.
+配方資料尚未準備。|Recipe data is not ready yet.|제작법 데이터가 아직 준비되지 않았습니다.
+配方資料暫時無法載入。|Recipe data is temporarily unavailable.|제작법 데이터를 일시적으로 불러올 수 없습니다.
+找不到符合條件的配方|No matching recipes|일치하는 제작법이 없습니다
+配方／產物|Recipe / crafted item|제작법 / 제작 아이템
+已知取得方式|Recorded sources|등록된 획득 경로
+配方分頁|Recipe pagination|제작법 페이지 탐색
+收錄範圍依現有資料；技能需求、材料或來源缺漏時不推算。|Coverage follows available records; missing skill requirements, reagents or sources are not inferred.|현재 등록된 자료를 기준으로 하며, 누락된 숙련도, 재료 또는 획득 경로는 추정하지 않습니다.
+「其他技能書」包含尚無專業分類的技能書。|Other skill books includes books without a recorded profession.|기타 기술서에는 전문기술 분류가 없는 기술서가 포함됩니다.
+配方書與製作紀錄尚未全部對應，僅整併已確認的關係。|Recipe books and crafting records are not fully linked; only verified matches are merged.|제작법 책과 제작 기록의 연결이 일부 누락되어 있으며, 확인된 관계만 통합합니다.
+製作資料更新|Crafting data updated|제작 데이터 갱신
+
+已收錄聲望關聯；具體取得方式尚待確認。|Reputation association recorded; the exact acquisition method is unconfirmed.|평판 관련 정보가 등록되어 있으나 구체적인 획득 방법은 미확인입니다.
+隱藏待確認變體|Hide unconfirmed variants|미확인 변형 숨기기
+顯示待確認變體|Show unconfirmed variants|미확인 변형 표시
+可取得狀態待確認|Availability unconfirmed|획득 가능 여부 미확인
+聲望門檻：經典版參考|Standing: Classic reference|평판 조건: 클래식 참고
+購買參考價|Reference purchase price|참고 구매 가격
+經典版價格|Classic price|클래식 가격
+每組|Per stack|묶음당
+價格為未折扣的購買參考價；部分門檻與商人來自經典版資料，並非永恆實測。|Prices are reference purchase prices before discounts. Some gates and vendors use Classic references, not Forever observations.|가격은 할인 전 참고 구매 가격입니다. 일부 조건과 상인은 영원 실측이 아닌 클래식 참고 자료입니다.
+聲望門檻交叉核對|Reputation gate cross-check|평판 조건 교차 확인
+
+聲望獎勵|Reputation rewards|평판 보상
+聲望勢力|Factions|평판 세력
+搜尋聲望勢力|Search factions|세력 검색
+勢力陣營|Faction allegiance|진영
+全部陣營|All factions|모든 진영
+找不到符合條件的勢力|No matching faction|일치하는 세력 없음
+探索艾澤拉斯的勢力|Explore the factions of Azeroth|아제로스의 세력 탐색
+依勢力與聲望階段，查詢裝備、配方及其他可取得物品。|Browse equipment, recipes and other items by faction and reputation standing.|세력과 평판 등급별로 장비, 도안 및 기타 아이템을 확인하세요.
+個勢力|factions|개 세력
+筆物品資料|item records|개 아이템 정보
+選擇聲望勢力|Choose a faction|세력 선택
+件已收錄物品|recorded items|개 등록 아이템
+搜尋此勢力的物品|Search this faction's items|이 세력의 아이템 검색
+物品類型|Item type|아이템 유형
+聲望階段|Reputation standing|평판 등급
+全部物品|All items|모든 아이템
+其他物品|Other items|기타 아이템
+此勢力尚未收錄獎勵物品|No rewards recorded for this faction yet|이 세력의 보상이 아직 등록되지 않았습니다
+試試其他聲望階段、物品類型或搜尋文字。|Try another standing, item type or search term.|다른 평판 등급, 아이템 유형 또는 검색어를 사용하세요.
+資料未收錄不代表遊戲內沒有獎勵。|Missing records do not mean there are no rewards in the game.|데이터 미등록이 게임 내 보상이 없다는 의미는 아닙니다.
+物品聲望需求|Item reputation requirement|아이템 평판 요구 조건
+聲望相關商人|Related faction vendors|관련 세력 상인
+來源參考|Source reference|출처 참고
+商人清單為勢力相關資料，不代表每位商人皆販售上述所有物品。|These vendors are associated with this faction. Not every vendor sells all listed items.|이 세력과 관련된 상인 목록입니다. 모든 상인이 위의 모든 아이템을 판매하는 것은 아닙니다.
+獎勵依資料收錄的最低聲望階段分組；較高聲望通常可取得較低階段獎勵。|Rewards are grouped by recorded minimum standing. Higher standings usually include lower-tier rewards.|보상은 등록된 최소 평판 등급으로 분류됩니다. 상위 등급에서는 일반적으로 하위 등급 보상도 이용할 수 있습니다.
+內容包含永恆與經典版參考；部分名稱尚無翻譯時保留原文，實際取得條件請以遊戲內為準。|Includes Forever and Classic references. Untranslated names retain their original text. Verify requirements in-game.|영원 및 클래식 참고 자료가 포함됩니다. 번역되지 않은 이름은 원문으로 표시됩니다. 실제 획득 조건은 게임에서 확인하세요.
+
+目前職業、等級或陣營不符合此裝備條件|Your current class, level or faction does not meet the requirements|현재 직업, 레벨 또는 진영이 착용 조건에 맞지 않습니다
+
+成長計畫|Progression|성장 계획
+我的成長計畫|My progression plan|나의 성장 계획
+你的下一段冒險|Your next adventure|다음 모험
+體驗版|Preview|체험판
+從一件想要的裝備，找到值得投入的副本、聲望與製作目標。|Start with an item and plan dungeons, reputation and crafting goals.|원하는 장비를 기준으로 던전, 평판, 제작 목표를 계획하세요.
+計畫儲存在此瀏覽器|Plan saved in this browser|계획은 이 브라우저에 저장됩니다
+資料版本|Data version|데이터 버전
+職業定位|Combat role|전투 역할
+近戰輸出|Melee DPS|근접 공격
+遠程物理|Ranged physical|원거리 물리
+法術輸出|Spell DPS|주문 공격
+治療|Healer|치유
+坦克|Tank|방어
+戰士|Warrior|전사
+聖騎士|Paladin|성기사
+獵人|Hunter|사냥꾼
+盜賊|Rogue|도적
+牧師|Priest|사제
+薩滿|Shaman|주술사
+法師|Mage|마법사
+術士|Warlock|흑마법사
+德魯伊|Druid|드루이드
+切換職業會清除已選裝備與目標；定位只調整評分偏好。|Changing class clears equipment and goals. Changing role adjusts scoring preferences.|직업을 바꾸면 장비와 목표가 초기화됩니다. 역할 변경은 점수 가중치만 조정합니다.
+調整屬性權重|Adjust stat weights|능력치 가중치 조정
+評分為屬性加權試算；未模擬天賦觸發、套裝效果、命中上限與戰鬥循環，不代表傷害提升。|Scores use stat weights, without talent procs, set bonuses, hit caps or rotations. They are not damage gains.|점수는 능력치 가중치만 반영합니다. 특성 발동, 세트 효과, 적중 상한, 전투 순환을 모의하지 않으며 피해 증가량이 아닙니다.
+角色裝備部位|Equipment slots|장비 부위
+我的裝備|My equipment|내 장비
+尚未設定|Not set|미설정
+選擇部位，規劃下一件裝備|Choose a slot to plan your next item|부위를 선택하고 다음 장비를 계획하세요
+已加入目標|Added to goals|목표에 추가됨
+目前選擇|Selected slot|선택한 부위
+屬性評分|Stat score|능력치 점수
+移除目前裝備|Remove current equipment|현재 장비 제거
+從右側清單設定目前裝備，再比較升級差異。|Set your current equipment from the list to compare scores.|목록에서 현재 장비를 설정하면 점수를 비교할 수 있습니다.
+裝備建議|Equipment suggestions|장비 제안
+依穿戴條件與屬性偏好排序，先挑選，再安排取得方式。|Ranked by equip requirements and stat preferences. Choose an item, then plan its source.|착용 조건과 능력치 선호도로 정렬됩니다. 장비를 고른 후 획득 경로를 계획하세요.
+搜尋候選裝備|Search equipment candidates|후보 장비 검색
+搜尋裝備名稱|Search equipment names|장비 이름 검색
+全部來源|All sources|모든 출처
+取得方式|Acquisition method|획득 방법
+副本|Dungeon|던전
+聲望|Reputation|평판
+製作|Crafting|제작
+拍賣有刊登|Listed at auction|경매 등록됨
+包含來源待補裝備|Include items with unknown sources|출처 미확인 장비 포함
+已包含來源待補裝備|Including unknown sources|출처 미확인 장비 포함 중
+目前沒有符合條件的裝備，試試其他部位、等級或來源。|No matching equipment. Try another slot, level or source.|일치하는 장비가 없습니다. 다른 부위, 레벨 또는 출처를 선택하세요.
+需求等級|Required level|요구 레벨
+取得來源待補|Source not yet recorded|획득 출처 미등록
+設為目前裝備|Set as current gear|현재 장비로 설정
+加入目標|Add to goals|목표에 추가
+取得路徑與屬性|Sources and stats|획득 경로와 능력치
+特殊效果未計入評分，可在物品介紹確認。|Special effects are excluded from scores. Check the item details.|특수 효과는 점수에 포함되지 않습니다. 아이템 설명을 확인하세요.
+目前尚未收錄取得路徑，仍可先加入目標。|No source is recorded yet. You can still add this as a goal.|획득 경로가 아직 없습니다. 목표로 추가할 수는 있습니다.
+目前市場沒有可用刊登|No available listing in this market|현재 시장에 등록 정보 없음
+我的取得計畫|My acquisition plan|내 획득 계획
+把想要的裝備，整理成可以逐步完成的冒險。|Turn your equipment goals into achievable adventures.|장비 목표를 단계별 모험으로 정리하세요.
+依裝備看|By equipment|장비별
+依活動看|By activity|활동별
+先選一件想要的裝備|Choose an equipment goal first|원하는 장비를 먼저 선택하세요
+加入目標後，這裡會整理你的副本、聲望與製作待辦。|Add goals to organize your dungeon, reputation and crafting tasks.|목표를 추가하면 던전, 평판, 제작 할 일이 정리됩니다.
+裝備資料暫時無法載入|Equipment data is unavailable|장비 데이터를 불러올 수 없습니다
+移除目標|Remove goal|목표 삭제
+採用的取得路徑|Chosen acquisition path|선택한 획득 경로
+自己製作|Craft myself|직접 제작
+找人代工|Commission crafting|제작 의뢰
+已學會配方|Recipe learned|도안 습득함
+標記已學會配方|Mark recipe learned|도안 습득으로 표시
+已取得，點擊恢復|Acquired, click to undo|획득 완료, 눌러 취소
+標記已取得|Mark acquired|획득 완료로 표시
+可推進|Advances|진행 가능
+個裝備目標|equipment goals|장비 목표
+目前聲望|Current reputation|현재 평판
+目標階段|Target standing|목표 등급
+已達門檻|Requirement met|조건 충족
+目標皆已完成，或目前尚無可整理的取得路徑。|All goals are complete, or no acquisition paths are recorded.|모든 목표가 완료되었거나 기록된 획득 경로가 없습니다.
+製作材料清單|Crafting materials|제작 재료 목록
+尚缺|Still needed|부족 수량
+已持有數量|Owned quantity|보유 수량
+材料以每件目標所需的一次製作計算；隨機產量與未收錄材料不估算。|Materials cover one craft per goal. Random output and unknown materials are not estimated.|목표마다 제작 1회분을 계산합니다. 무작위 생산량과 미등록 재료는 추정하지 않습니다.
+裝備與來源可能包含經典版參考；未確認內容均標記，角色與進度由你手動設定。|Equipment and sources may include Classic references, labeled when unconfirmed. Set your character and progress manually.|장비와 출처에는 확인되지 않은 클래식 참고 자료가 표시됩니다. 캐릭터와 진행도는 직접 설정하세요.
+資料來源與授權|Sources and licensing|출처 및 라이선스
+製作配方另使用既有 Blizzard 資料|Recipes also use existing Blizzard data|제작법에는 기존 Blizzard 데이터도 사용됩니다
+需要聲望|Reputation required|필요 평판
+永恆已確認|Confirmed in Forever|영원에서 확인됨
+經典版參考|Classic reference|클래식 참고
+遊戲資料參考|Client data reference|게임 데이터 참고
+學習配方|Learn recipe|도안 습득
+背部|Back|등
+戒指一|Ring 1|반지 1
+戒指二|Ring 2|반지 2
+飾品一|Trinket 1|장신구 1
+飾品二|Trinket 2|장신구 2
+主手|Main hand|주장비
+副手|Off hand|보조장비
+遠程／聖物|Ranged / Relic|원거리 / 성물
+
 回到頂部|Back to top|맨 위로
 
 瀏覽器提醒|Browser notifications|브라우저 알림
@@ -166,6 +352,9 @@ motogod19 的貓咪頭像|motogod19’s cat avatar|motogod19의 고양이 프로
 玩家對戰|PvP|플레이어 간 전투
 物品搜尋|Item search|아이템 검색
 搜尋中文或英文名稱|Search item names|아이템 이름 검색
+最近搜尋|Recent searches|최근 검색어
+尚無最近搜尋|No recent searches yet|아직 최근 검색어가 없습니다
+清除紀錄|Clear history|기록 지우기
 熱門搜尋|Popular searches|인기 검색어
 尚無熱門搜尋|No popular searches yet|아직 인기 검색어가 없습니다
 物品分類|Categories|아이템 분류
@@ -255,6 +444,9 @@ motogod19 的貓咪頭像|motogod19’s cat avatar|motogod19의 고양이 프로
 收合|Show less|접기
 取得來源|Sources|획득 경로
 地區／副本|Zone / dungeon|지역 / 던전
+物件取得|Object loot|오브젝트 획득
+容器取得|Container loot|용기 획득
+顯示更多來源|Show more sources|출처 더 보기
 世界掉落|World drop|월드 드롭
 怪物掉落|Creature drop|몬스터 드롭
 怪物等級|Creature level|몬스터 레벨

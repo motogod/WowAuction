@@ -1,0 +1,31 @@
+.rep-layout{display:flex;flex-direction:column;gap:20px;min-width:0}
+/* 勢力選擇列：陣營 Tab＋搜尋＋勢力標籤，取代原本的左側欄，讓內容區可以用滿整個寬度。 */
+.rep-picker{min-width:0;border:1px solid var(--chakra-colors-border);border-radius:12px;padding:14px 16px}
+.rep-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.rep-chips.collapsed{max-height:74px;overflow:hidden}
+.rep-chips.faded{-webkit-mask-image:linear-gradient(to bottom,#000 60%,transparent);mask-image:linear-gradient(to bottom,#000 60%,transparent)}
+.rep-chip{--side:#2c7a7b;display:inline-flex;align-items:center;gap:7px;height:34px;max-width:100%;border:1px solid var(--chakra-colors-border);border-radius:999px;padding:0 12px 0 10px;font-size:13px;color:var(--chakra-colors-fg-muted);cursor:pointer;transition:background-color .18s,color .18s,border-color .18s}
+.rep-chip[data-side=alliance]{--side:#1d4e89}.rep-chip[data-side=horde]{--side:#9c2626}.rep-chip[data-side=neutral]{--side:#946200}
+.rep-chip-dot{width:7px;height:7px;border-radius:50%;background:var(--side);flex-shrink:0}
+.rep-chip-name{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rep-chip .rep-count{font-size:11px;font-variant-numeric:tabular-nums;flex-shrink:0;opacity:.75}
+.rep-chip:hover{background:color-mix(in srgb,var(--side) 12%,transparent);border-color:color-mix(in srgb,var(--side) 45%,transparent);color:var(--chakra-colors-fg)}
+.rep-chip.selected{background:var(--side);border-color:var(--side);color:#fff;font-weight:600}
+.rep-chip.selected .rep-chip-dot{background:#fff}.rep-chip.selected .rep-count{opacity:.9}
+.rep-chips-toggle{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:12px;color:var(--chakra-colors-teal-fg);cursor:pointer}
+.rep-chips-toggle:hover{text-decoration:underline}
+.rep-main{min-width:0;border:1px solid var(--chakra-colors-border);border-radius:12px;padding:24px}
+.rep-faction-symbol{width:52px;height:52px;border:1px solid var(--chakra-colors-border);border-radius:12px;display:grid;place-items:center;background:var(--chakra-colors-bg-subtle);flex-shrink:0}
+.rep-ranks{display:flex;gap:6px;flex-wrap:wrap;border-bottom:1px solid var(--chakra-colors-border);padding-bottom:14px;margin-bottom:24px}
+.rep-ranks button{display:flex;align-items:center;gap:8px;padding:7px 11px;border-radius:6px;color:var(--chakra-colors-fg-muted);font-size:12px;cursor:pointer;transition:background .2s,color .2s}
+.rep-ranks button span{font-size:10px;opacity:.8}.rep-ranks button:hover{background:var(--chakra-colors-bg-muted);color:var(--chakra-colors-fg)}.rep-ranks button.selected{background:var(--chakra-colors-teal-subtle);color:var(--chakra-colors-teal-fg)}
+.rep-rank-section{margin-top:24px;animation:rep-enter .28s ease-out}.rep-rank-mark{width:5px;height:15px;background:var(--chakra-colors-teal-500);border-radius:3px}
+.rep-rewards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.rep-reward{display:flex;gap:12px;align-items:start;text-align:left;border:1px solid var(--chakra-colors-border);border-radius:9px;padding:15px 12px;min-width:0;cursor:pointer;transition:background .18s,border-color .18s,transform .18s}
+.rep-reward:hover{border-color:var(--chakra-colors-teal-muted);background:var(--chakra-colors-bg-subtle);transform:translateY(-2px)}.rep-reward p{overflow-wrap:anywhere}.rep-icon{display:grid;place-items:center;color:var(--chakra-colors-fg-muted);flex-shrink:0;border:1px solid var(--chakra-colors-border);border-radius:5px;width:44px;height:44px;overflow:hidden}.rep-icon img{object-fit:cover;width:100%;height:100%}.rep-reward-arrow{transform:rotate(-90deg);color:var(--chakra-colors-fg-muted);flex-shrink:0;align-self:center;opacity:.5}
+.rep-vendors{background:var(--chakra-colors-bg-subtle);padding:18px;border-radius:9px}.rep-empty{padding:56px 18px;text-align:center}.rep-empty>svg{margin:auto;color:var(--chakra-colors-fg-muted)}
+.rep-chip:focus-visible,.rep-chips-toggle:focus-visible,.rep-ranks button:focus-visible,.rep-reward:focus-visible{outline:2px solid var(--chakra-colors-teal-500);outline-offset:2px}
+@keyframes rep-enter{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:none}}
+@media(max-width:900px){.rep-rewards{grid-template-columns:1fr}}
+@media(max-width:767px){.rep-layout{gap:16px}.rep-picker{padding:12px}.rep-chip{height:32px;font-size:12px}.rep-chips.collapsed{max-height:70px}.rep-main{padding:18px 14px}.rep-reward{padding:13px 10px}.rep-ranks{gap:3px}.rep-ranks button{padding:7px 9px}.rep-vendors{padding:14px}}
+@media(prefers-reduced-motion:reduce){.rep-rank-section{animation:none}.rep-reward,.rep-chip,.rep-ranks button{transition:none}.rep-reward:hover{transform:none}}

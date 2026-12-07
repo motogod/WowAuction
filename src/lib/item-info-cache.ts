@@ -1,4 +1,5 @@
 import type {Locale} from './locales';
+import type {QuestDetail} from './quest-detail';
 import type {ItemDetail} from './item-detail';
 import type {AcquisitionResult} from './acquisition';
 import type {CraftRecipe} from './crafting';
@@ -17,6 +18,8 @@ function localeCache<T>(url:(id:number)=>string,ttl?:number){
  return {get:(id:number,locale:Locale='zh-TW')=>cache(locale).get(id),peek:(id:number,locale:Locale='zh-TW')=>cache(locale).peek(id)};
 }
 export const itemDetails=localeCache<ItemDetail>(id=>`/api/items/${id}`);
-export const itemCrafting=localeCache<CraftingInfo>(id=>`/api/items/${id}/crafting?v=types-v1`,300000);
-export const itemSources=localeCache<AcquisitionResult>(id=>`/api/items/${id}/sources?v=vendors-v2`,300000);
+export const itemCrafting=localeCache<CraftingInfo>(id=>`/api/items/${id}/crafting?v=locales-v2`,300000);
+export const itemSources=localeCache<AcquisitionResult>(id=>`/api/items/${id}/sources?v=catalog-sources-v4`,300000);
 export function prefetchItemInfo(id:number,locale:Locale='zh-TW'){void Promise.allSettled([itemDetails.get(id,locale),itemCrafting.get(id,locale),itemSources.get(id,locale)]);}
+
+export const questDetails=localeCache<QuestDetail>(id=>`/api/quests/${id}`,300000);

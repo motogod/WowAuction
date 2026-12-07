@@ -1,4 +1,4 @@
-import {type Locale} from './locales';
+import {itemDisplayName,type Locale} from './locales';
 import {loadItems} from './storage';
 import {translate} from './translations';
 import {readFile,stat} from 'node:fs/promises';
@@ -12,7 +12,7 @@ export async function loadCraftingCatalog():Promise<CraftingCatalog|null>{
 export async function craftingForItem(id:number,locale:Locale='zh-TW'):Promise<{status:'ready'|'unavailable';recipes:CraftRecipe[];usedIn:CraftRecipe[];checkedAt?:string}>{
  const data=await loadCraftingCatalog();if(!data)return {status:'unavailable',recipes:[],usedIn:[]};
  const metadata=new Map((await loadItems()).map(item=>[item.id,item]));
- const item=(value:import('./crafting').CraftItem)=>{const info=metadata.get(value.id);return {...value,localized:info?.localized,english:info?.english};};
+ const item=(value:import('./crafting').CraftItem)=>{const info=metadata.get(value.id);return {...value,name:itemDisplayName({...value,...(info?{name:info.name,english:info.english}:{}),localized:{...value.localized,...info?.localized}},locale),localized:{...value.localized,...info?.localized},english:info?.english??value.english,icon:info?.icon??value.icon,quality:info?.quality??value.quality};};
  const localize=(recipe:CraftRecipe):CraftRecipe=>({...recipe,name:recipe.localized?.[locale]?.name??(locale==='zh-TW'?recipe.name:metadata.get(recipe.craftedItem.id)?.localized?.[locale]?.name??recipe.name),description:recipe.localized?.[locale]?.description??(locale==='zh-TW'?recipe.description:undefined),profession:translate(recipe.profession,locale),craftedItem:item(recipe.craftedItem),book:recipe.book?item(recipe.book):undefined,reagents:recipe.reagents.map(r=>({...r,item:item(r.item)}))});
  return {status:'ready',recipes:data.recipes.filter(r=>r.craftedItem.id===id||r.book?.id===id).map(localize),usedIn:data.recipes.filter(r=>r.reagents.some(i=>i.item.id===id)).map(localize),checkedAt:data.checkedAt};
 }

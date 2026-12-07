@@ -1,0 +1,94 @@
+{
+  "version": 1,
+  "source": "https://wowamobi.com/sets?v=rep",
+  "checkedAt": "2026-12-07",
+  "scope": "Classic reference only. Vendor access floors and six item exceptions cross-checked against the published reputation listing; not Forever server confirmation.",
+  "vendors": {
+    "13216": [
+      730,
+      4
+    ],
+    "13217": [
+      730,
+      4
+    ],
+    "13218": [
+      729,
+      4
+    ],
+    "13219": [
+      729,
+      4
+    ],
+    "14753": [
+      890,
+      4
+    ],
+    "14754": [
+      889,
+      4
+    ],
+    "10618": [
+      589,
+      7
+    ]
+  },
+  "minimumRanks": {
+    "17348": 5,
+    "17351": 5,
+    "19301": 5,
+    "19068": 5,
+    "19067": 5,
+    "19066": 5
+  },
+  "reviewIds": [
+    19483,
+    19484,
+    227895,
+    227896,
+    227897,
+    228979,
+    228982,
+    229008,
+    229009,
+    232610,
+    234016,
+    234017,
+    234018,
+    234019,
+    234020,
+    234021,
+    234022,
+    234023,
+    234024,
+    234025,
+    234026,
+    234027,
+    234028,
+    234029,
+    234030,
+    234031,
+    234032,
+    234033,
+    234034,
+    234035,
+    234198,
+    234199,
+    234200,
+    234201,
+    234202,
+    234271,
+    234272,
+    234436,
+    234437,
+    234438,
+    234439,
+    234440,
+    234964,
+    234965,
+    234966,
+    234967,
+    234968
+  ],
+  "reviewNote": "These IDs differ from the comparison listing. Keep records and mark unconfirmed availability, do not assume unobtainable."
+}

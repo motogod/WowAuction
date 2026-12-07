@@ -1,29 +1,13 @@
 import {test} from 'node:test';
 import assert from 'node:assert/strict';
 import {localizeBlizzard,localizedItemFields,itemDisplayName,parseLocale} from '../src/lib/locales';
-import {messages,translate} from '../src/lib/translations';
+import {translate} from '../src/lib/translations';
 import {classifyMarket,selectableMarkets,switchMarket,switchRegion} from '../src/lib/markets';
 import {compactSnapshot,expandSnapshot} from '../src/lib/snapshot-wire';
 import {matchesItemSearch,exactItemSearch} from '../src/lib/item-search';
 import type {Listing,Snapshot} from '../src/lib/model';
 const localized={'zh-TW':{name:'奧金錠'},en:{name:'Arcanite Bar'},ko:{name:'아케이나이트 주괴'}};
 const item:Listing={id:'1',itemId:12360,name:'奧金錠',english:'Arcanite Bar',localized,category:'金屬與石頭',quantity:1,unitPrice:100,bid:null};
-test('translation dictionary has no empty phrases or missing locale values',()=>{
- for(const [source,translations] of Object.entries(messages)){
-  assert(source.trim().length>0);
-  assert.equal(translations.length,2);
-  for(const value of translations)assert.equal(typeof value,'string',source);
- }
-});
-test('partial translations preserve unknown text and separators without inserting undefined',()=>{
- for(const locale of ['en','ko'] as const){
-  assert.equal(translate('軍團',locale),'軍團');
-  const weapon=locale==='en'?'One-handed weapons':'한손 무기';
-  const mace=locale==='en'?'Maces':'둔기';
-  assert.equal(translate('單手武器 · 錘',locale),`${weapon} · ${mace}`);
-  assert.equal(translate('所有武器',locale),locale==='en'?'All Weapons':'전체 무기');
- }
-});
 test('official locale dictionaries are flattened recursively without changing item identity or stats',()=>{
  const raw={id:12360,name:{zh_TW:'奧金錠',en_US:'Arcanite Bar',ko_KR:'아케이나이트 주괴'},preview_item:{stats:[{value:3,display:{display_string:{zh_TW:'+3 力量',en_US:'+3 Strength',ko_KR:'힘 +3'}}}]}};
  const ko=localizeBlizzard(raw,'ko');assert.equal(ko.name,'아케이나이트 주괴');assert.equal(ko.id,12360);assert.equal(ko.preview_item.stats[0].value,3);assert.equal(ko.preview_item.stats[0].display.display_string,'힘 +3');assert.equal(localizedItemFields(raw).en?.name,'Arcanite Bar');

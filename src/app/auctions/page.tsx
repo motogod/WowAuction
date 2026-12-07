@@ -1,4 +1,5 @@
 'use client';
+import dynamic from 'next/dynamic';
 import {rememberedMarket,rememberMarket} from '@/lib/market-preference';
 import {initialPreferences} from '@/lib/initial-preferences';
 import {useI18n} from '@/components/i18n-provider';
@@ -24,11 +25,11 @@ import {MarketSelector} from '@/components/market-selector';
 import {SiteHeader} from '@/components/site-header';
 import {StickyMarketRow} from '@/components/sticky-market-row';
 import {MarketScopeTabs} from '@/components/market-scope-tab';
-import {usePopularSearches} from '@/hooks/use-popular-searches';
+import {useRecentSearches} from '@/hooks/use-recent-searches';
 import {useRowAnimation} from '@/hooks/use-row-animation';
 import {useMarketData} from '@/hooks/use-market-data';
 import {Badge,Box,Button,CloseButton,Container,Dialog,Field,Flex,Heading,HStack,IconButton,Input,Portal,Separator,Skeleton,Stack,Table,Text} from '@chakra-ui/react';
-import {ArrowDown,ArrowDownUp,ChevronDown,ChevronLeft,ChevronRight,Clock3,Database,Filter,PackageSearch,Search,X} from 'lucide-react';
+import {ArrowLeft,BookOpen,ArrowDown,ArrowDownUp,ChevronDown,ChevronLeft,ChevronRight,Clock3,Database,Filter,PackageSearch,Search,X} from 'lucide-react';
 import {compareMarketRows,nextMarketSort,type MarketSort,type SortKey} from '@/lib/market-sort';
 import {PriceHistory} from '@/components/price-history';
 import {matchesItemSearch,exactItemSearch} from '@/lib/item-search';
@@ -70,9 +71,18 @@ function ItemIcon({item,exact=false}:{item:Listing;exact?:boolean}){
  </Box>;
 }
 
+const RecipesView=dynamic(()=>import('@/components/recipes-view'));
+
 export default function AuctionPage(){
  const {t:ui,locale:language}=useI18n();
 
+ const [showRecipes,setShowRecipes]=useState(false),[recipesOpened,setRecipesOpened]=useState(false),[recipeQuery,setRecipeQuery]=useState('');
+ const [recipeCategorySlot,setRecipeCategorySlot]=useState<HTMLDivElement|null>(null);
+ useEffect(()=>{try{const saved=JSON.parse(sessionStorage.getItem('recipes-view-v1')??'null');if(typeof saved?.query==='string')setRecipeQuery(saved.query);}catch{}},[]);
+ const popularControls=useRef<HTMLDivElement>(null);
+ const [extraHeights,setExtraHeights]=useState({market:36,recipes:48});
+ useEffect(()=>{const measure=()=>setExtraHeights({market:(popularControls.current?.offsetHeight??24)+12,recipes:recipeCategorySlot?.offsetHeight||48});const observer=new ResizeObserver(measure);if(popularControls.current)observer.observe(popularControls.current);if(recipeCategorySlot)observer.observe(recipeCategorySlot);measure();return()=>observer.disconnect();},[recipeCategorySlot]);
+ const backToAuctions=()=>setShowRecipes(false);
  const [topic,setTopic]=useState<ItemTopic>('all');
  const [mobileFiltersOpen,setMobileFiltersOpen]=useState(false);
  useEffect(()=>{
@@ -82,8 +92,10 @@ export default function AuctionPage(){
   return()=>{window.removeEventListener(OPEN_AUCTION_FILTERS,open);wide.removeEventListener('change',resize);};
  },[]);
  const selector=useRef<HTMLDivElement>(null);
+ const [selectorWidth,setSelectorWidth]=useState(560),[selectorHeight,setSelectorHeight]=useState<number>();
+ useEffect(()=>{const element=selector.current;if(!element)return;const measure=()=>{setSelectorWidth(element.scrollWidth);setSelectorHeight(element.offsetHeight);};measure();const observer=new ResizeObserver(measure);observer.observe(element);return()=>observer.disconnect();},[]);
  const controls=useRef<HTMLDivElement>(null),[controlsHeight,setControlsHeight]=useState(0);
- useEffect(()=>{const element=controls.current;if(!element)return;const measure=()=>setControlsHeight(Math.ceil(element.getBoundingClientRect().height));measure();const observer=new ResizeObserver(measure);observer.observe(element);return()=>observer.disconnect();},[]);
+ useEffect(()=>{const element=controls.current;if(!element)return;const measure=()=>setControlsHeight(Math.ceil(element.getBoundingClientRect().height));measure();const observer=new ResizeObserver(measure);observer.observe(element);return()=>observer.disconnect();},[showRecipes]);
  const [typedQuery,setTypedQuery]=useState('');
  const [scope,setScope]=useState<'active'|'all'|'watch'>('active');
  const watchlist=useWatchlist();
@@ -146,7 +158,7 @@ export default function AuctionPage(){
   const ranks=new Map(filtered.map(row=>[watchKey(row.item),exactItemSearch(row.item,query)?0:1]));
   return filtered.sort((a,b)=>ranks.get(watchKey(a.item))!-ranks.get(watchKey(b.item))!||compareMarketRows(a,b,sort,data?.estimates,data?.averages24h??{}));
  },[groupedRows,searchQuery,category,sort,data?.estimates,data?.averages24h,qualities,topicSet,topic]);
- const popularTerms=usePopularSearches({query:searchQuery,enabled:scope!=='watch'&&!!typedQuery&&typedQuery===q&&category==='all',ready:!!data&&!fetching&&q===searchQuery,hasResults:rows.length>0,marketId:data?.marketId,scope:scope==='active'?'active':'all',qualities});
+ const {terms:recentTerms,remember:rememberSearch,clear:clearRecentSearches}=useRecentSearches({query:searchQuery,enabled:!showRecipes&&!!typedQuery&&typedQuery===q,ready:!!data&&!fetching&&q===searchQuery,hasResults:rows.length>0});
  const trendSource='live' as const;
  const visibleIds=useMemo(()=>rows.slice((page-1)*50,page*50).map(r=>r.item.itemId),[rows,page]);
  const animatedRows=useRowAnimation(rows.slice((page-1)*50,page*50).map(row=>watchKey(row.item)).join(','),scope==='watch'?'watch':current?.id??'');
@@ -193,6 +205,7 @@ export default function AuctionPage(){
         <Table.Cell data-price-field="price" textAlign="end" fontWeight="500" fontVariantNumeric="tabular-nums" whiteSpace="nowrap"><HStack className="mobile-price-label" gap="1" whiteSpace="nowrap"><Text fontSize="11px" color="fg.muted" fontWeight="normal">{ui('現價')}</Text>{rowIndex===0&&<Badge size="xs" colorPalette="teal" variant="subtle" fontSize="9px" px="1" py="0" fontWeight="normal">{ui('點價格設提醒')}</Badge>}</HStack><HStack justify="end" gap="2"><Box minW="0">{ui(Number.isFinite(min)?<Button className="market-inspect-button" variant="plain" h="auto" minH="10" px="2" py="1" mr="-2" fontWeight="500" fontSize="sm" aria-label={ui(`設定${itemDisplayName(item,language)}到價提醒`)} title={ui("設定到價提醒")} onClick={openAlert}><span className="market-inspect-content"><Price value={min}/></span></Button>:<Text color="fg.muted">{ui(scoped&&!source?(rowMarket?(watchedMarkets.errors.includes(rowMarket.id)?'讀取失敗':'讀取行情中'):'待綁定市場'):list.length?'僅競標':'無刊登')}</Text>)}</Box><Box w="7" flexShrink={0}>{ui(rule&&<AlertToggle noticeKey={rowKey} rule={rule} viewKey={`${scope}:${current?.id}:${category}:${topic}:${page}`} name={itemDisplayName(item,language)} pulse={pulse} shake={alertEdit?.key===rowKey?alertEdit.sequence:0} onClick={openAlert}/>)}</Box></HStack></Table.Cell><Table.Cell data-price-field="average" textAlign="end" whiteSpace="nowrap"><LastTrade period={rowData?.averages24h?.[item.itemId]} now={now} kind="average"/></Table.Cell><Table.Cell data-price-field="last" textAlign="end" whiteSpace="nowrap"><LastTrade period={rowData?.estimates?.[item.itemId]} now={now}/></Table.Cell><Table.Cell textAlign="end"><DayTrend points={rowTrends.series?.[item.itemId]} loading={!!rowMarket&&!rowTrends.series&&!rowTrends.error} error={rowTrends.error} name={itemDisplayName(item,language)} demo={false} onClick={()=>setSelected(watchKey(item))}/></Table.Cell><Table.Cell textAlign="end"><WeeklyDeviation currentPrice={min} weeklyAverage={rowTrends.weeklyAverages?.[item.itemId]} loading={!!rowMarket&&!rowTrends.series&&!rowTrends.error}/></Table.Cell><Table.Cell textAlign="end" fontVariantNumeric="tabular-nums" color="fg.muted">{ui(scoped&&!source?'—':quantity.toLocaleString())}</Table.Cell>
        </Table.Row>;}))}</Table.Body>,[mobileExpanded,animatedRows,pageLoading,skeletonRowCount,rows,page,watchedIds,watchlist.ready,watchlist.toggle,searchQuery,data?.averages24h,data?.estimates,now,trends.series,trends.error,trends.weeklyAverages,trendSource,current,watchedTrends,watchedMarkets.errors,watchedItems,alertBurst,alertEdit,scope,category,topic,ui,language]);
 
+
  return <Box minH="100vh" bg="bg" color="fg" fontFamily="Arial, 'PingFang TC', 'Microsoft JhengHei', sans-serif" colorPalette="teal">
   <SiteHeader onRegionChange={region=>{setMarket(switchRegion(markets,current,region).id);setSelected(null);setPage(1);}} active="auctions" marketId={current?.id||market||undefined} query={searchQuery} demo={data?.mode==='demo'}/>
 
@@ -205,17 +218,18 @@ export default function AuctionPage(){
    {ui(error&&data&&<Box role="status" mb="5" px="4" py="3" borderRadius="md" bg="orange.subtle" color="orange.fg" fontSize="sm">{ui("更新失敗，目前顯示上次讀取的快取資料。可按「重新整理」重試。")}</Box>)}
    {ui(stale&&<Box role="status" mb="5" px="4" py="3" borderRadius="md" bg="orange.subtle" color="orange.fg" fontSize="sm">{ui("資料已超過 2 小時未更新，交易前請以遊戲內價格為準。")}</Box>)}
 
-   <Box borderWidth="1px" borderRadius="lg" p={{base:4,md:5}} mb="7">
-    <Flex gap="4" direction={{base:'column',xl:'row'}} align={{xl:'end'}}>
-     <Box ref={selector} flexShrink={0} minW="0" maxW="full"><MarketSelector markets={markets} current={current} onChange={changeSelection}/></Box>
-     <Field.Root flex="1" minW="0"><Field.Label>{ui("物品搜尋")}</Field.Label><Box position="relative" w="full"><Box position="absolute" left="3" top="50%" transform="translateY(-50%)" color={q.trim()?'teal.fg':'fg.muted'} transition="color 150ms ease" pointerEvents="none" zIndex={1}><Search size={17}/></Box><Input type="search" pl="10" pr="10" value={q} borderWidth="1px" borderColor={q.trim()?'teal.600':'border'} bg={q.trim()?'teal.50':'bg'} _dark={{borderColor:q.trim()?'teal.400':'border',bg:q.trim()?'#0b2422':'bg'}} _hover={{borderColor:q.trim()?'teal.500':'border.emphasized'}} _focusVisible={{outline:'none',borderColor:'teal.500',boxShadow:'0 0 0 3px var(--chakra-colors-teal-subtle)',_dark:{borderColor:'teal.300'}}} transition="border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease" _motionReduce={{transition:'none'}} onChange={e=>{setTypedQuery(e.target.value);setQ(e.target.value);if(e.target.value.trim()){setTopic('all');setCategory('all');setQualities(previous=>previous.length?[]:previous);}setPage(1);setSelected(null);}} placeholder={ui("搜尋物品名稱（中文、英文、韓文）")}/>{ui(q&&<IconButton aria-label={ui("清除搜尋")} title={ui("清除搜尋條件")} size="xs" variant="ghost" colorPalette="teal" color="teal.fg" _hover={{bg:'teal.subtle'}} position="absolute" right="1.5" top="1.5" onClick={()=>setQ('')}><X size={14}/></IconButton>)}</Box></Field.Root>
+   <Box className="auction-search-card" data-recipes={showRecipes} style={{'--market-selector-width':`${selectorWidth}px`,'--market-selector-height':selectorHeight?`${selectorHeight}px`:undefined} as import('react').CSSProperties} borderWidth="1px" borderRadius="lg" p={{base:4,md:5}} mb="7">
+    <Flex className="auction-search-toolbar" gap="4" direction={{base:'column',xl:'row'}} align={{xl:'end'}}>
+     <Box className="auction-mode-selectors"><Box className="auction-server-selector" ref={selector} aria-hidden={showRecipes} inert={showRecipes}><MarketSelector markets={markets} current={current} onChange={changeSelection}/></Box></Box>
+     <Field.Root flex="1" minW="0" w="full" gap="2" alignItems="stretch"><Flex w="full" justify="space-between" align="center" gap="3"><Field.Label mb="0" flexShrink={0} whiteSpace="nowrap">{ui(showRecipes?"專業配方":"物品搜尋")}</Field.Label><Button className="auction-mode-button" h="9" variant="subtle" colorPalette="teal" borderWidth="1px" borderColor="teal.muted" borderRadius="full" bg="teal.subtle" color="teal.fg" _hover={{bg:'teal.muted',borderColor:'teal.500',boxShadow:'0 2px 10px var(--chakra-colors-teal-subtle)'}} _active={{transform:'translateY(1px)'}} transition="background-color 150ms ease, border-color 150ms ease, box-shadow 150ms ease" _motionReduce={{transition:'none'}} _focusVisible={{outline:'2px solid',outlineColor:'teal.500',outlineOffset:'2px'}} fontSize="sm" fontWeight="600" flexShrink={0} px="4" gap="2" onPointerEnter={()=>{void import('@/components/recipes-view');}} onFocus={()=>{void import('@/components/recipes-view');}} onClick={()=>{if(showRecipes){backToAuctions();return;}setMobileFiltersOpen(false);setRecipesOpened(true);setShowRecipes(true);}}><span className="auction-mode-icons" data-recipes={showRecipes} aria-hidden="true"><span className="auction-mode-icon-book"><BookOpen size={16}/></span><span className="auction-mode-icon-back"><ArrowLeft size={16}/></span></span><span>{ui(showRecipes?'回拍賣場':'專業配方')}</span></Button></Flex><Box className="auction-search-input" position="relative" flex="1" minW="0"><Box position="absolute" left="3" top="50%" transform="translateY(-50%)" color={(showRecipes?recipeQuery:q).trim()?'teal.fg':'fg.muted'} transition="color 150ms ease" pointerEvents="none" zIndex={1}><Search size={17}/></Box><Input type="search" pl="10" pr="10" value={showRecipes?recipeQuery:q} borderWidth="1px" borderColor={(showRecipes?recipeQuery:q).trim()?'teal.600':'border'} bg={(showRecipes?recipeQuery:q).trim()?'teal.50':'bg'} _dark={{borderColor:(showRecipes?recipeQuery:q).trim()?'teal.400':'border',bg:(showRecipes?recipeQuery:q).trim()?'#0b2422':'bg'}} _hover={{borderColor:(showRecipes?recipeQuery:q).trim()?'teal.500':'border.emphasized'}} _focusVisible={{outline:'none',borderColor:'teal.500',boxShadow:'0 0 0 3px var(--chakra-colors-teal-subtle)',_dark:{borderColor:'teal.300'}}} transition="border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease" _motionReduce={{transition:'none'}} onChange={e=>{if(showRecipes){setRecipeQuery(e.target.value);return;}setTypedQuery(e.target.value);setQ(e.target.value);if(e.target.value.trim()){setTopic('all');setCategory('all');setQualities(previous=>previous.length?[]:previous);}setPage(1);setSelected(null);}} placeholder={ui(showRecipes?"搜尋配方或成品":"搜尋物品名稱")}/>{ui((showRecipes?recipeQuery:q)&&<IconButton aria-label={ui("清除搜尋")} title={ui("清除搜尋條件")} size="xs" variant="ghost" colorPalette="teal" color="teal.fg" _hover={{bg:'teal.subtle'}} position="absolute" right="1.5" top="1.5" onClick={()=>showRecipes?setRecipeQuery(''):setQ('')}><X size={14}/></IconButton>)}</Box></Field.Root>
     </Flex>
-    <HStack mt="3" gap="2" flexWrap="wrap"><Text fontSize="xs" color="fg.muted">{ui("熱門搜尋")}</Text>{ui(popularTerms.length?popularTerms.map(term=><Button key={term} size="xs" variant="plain" color="fg.muted" px="2" borderRadius="md" _hover={{bg:'teal.subtle',color:'teal.fg'}} transition="background-color 150ms ease, color 150ms ease" onClick={()=>{setTopic('all');setTypedQuery('');setQ(term);setCategory('all');setQualities([]);setPage(1);setSelected(null);}}>{ui(term)}</Button>):<Text fontSize="xs" color="fg.muted">{ui("尚無熱門搜尋")}</Text>)}</HStack>
+    <Box className="auction-toolbar-extras" style={{height:showRecipes?extraHeights.recipes:extraHeights.market}}><Box className="auction-popular-panel" aria-hidden={showRecipes} inert={showRecipes}><HStack ref={popularControls} mt="3" gap="2" flexWrap="wrap"><Text fontSize="xs" color="fg.muted">{ui("最近搜尋")}</Text>{ui(recentTerms.length?recentTerms.map(term=><Button key={term} size="xs" variant="plain" color="fg.muted" px="2" borderRadius="md" _hover={{bg:'teal.subtle',color:'teal.fg'}} transition="background-color 150ms ease, color 150ms ease" onClick={()=>{rememberSearch(term);setTopic('all');setTypedQuery('');setQ(term);setCategory('all');setQualities([]);setPage(1);setSelected(null);}}>{ui(term)}</Button>):<Text fontSize="xs" color="fg.muted">{ui("尚無最近搜尋")}</Text>)}{recentTerms.length>0&&<Button size="xs" variant="plain" color="fg.muted" px="2" onClick={clearRecentSearches}>{ui("清除紀錄")}</Button>}</HStack></Box><Box className="auction-professions-panel" aria-hidden={!showRecipes} inert={!showRecipes}><Box pt="3" ref={setRecipeCategorySlot}/></Box></Box>
    </Box>
 
 
 
 
+   <Box className="auction-content-switch" data-recipes={showRecipes}><Box className="auction-slide-panel auction-slide-market" aria-hidden={showRecipes} inert={showRecipes}>
    <Flex id="auction-list" scrollMarginTop="6" gap="7" align="start">
     <Box as="aside" aria-label={ui("物品分類")} w="230px" flexShrink={0} hideBelow="lg" position="sticky" top="calc(var(--site-header-height, 72px) + 16px)" maxH="calc(100dvh - var(--site-header-height, 72px) - 32px)">
      <HStack mb="3" px="3" color="fg.muted" gap="2"><Filter size={14}/><Text fontSize="xs" fontWeight="600">{ui("物品分類")}</Text></HStack>
@@ -254,6 +268,7 @@ export default function AuctionPage(){
    </Flex>
 
    <Flex as="footer" borderTopWidth="1px" mt="10" pt="5" justify="space-between" gap="3" wrap="wrap" fontSize="xs" color="fg.muted"><Text lineHeight="1.8">{ui("本站為非官方玩家工具，未獲 Blizzard Entertainment 認可或贊助。部分遊戲資料來自 Blizzard 官方 API，遊戲相關商標與圖像權利歸其權利人所有。取得來源另參考經典版社群資料，可能與永恆版本不同。成交價格為拍賣資料推算，並非官方實際成交紀錄。")}</Text></Flex>
+   </Box><Box className="auction-slide-panel auction-slide-recipes" aria-hidden={!showRecipes} inert={!showRecipes}>{recipesOpened&&<RecipesView embedded active={showRecipes} externalQuery={recipeQuery} onQueryChange={setRecipeQuery} categorySlot={recipeCategorySlot} initialMarket={current?.id||market||undefined} onMarket={(item,targetMarket)=>{setMarket(targetMarket);setScope('active');setTopic('all');setQ(itemDisplayName(item,language));setTypedQuery('');setCategory('all');setQualities([]);setPage(1);setSelected(null);setShowRecipes(false);window.scrollTo({top:0,behavior:'instant'});}}/>}</Box></Box>
   </Container>
 
   <PriceAlertDialog target={alertTarget} market={alertTarget?.item.watchMarket??markets.find(m=>m.id===alertTarget?.marketId)} existing={alertTarget?watchedItems.get(watchKey(alertTarget.item))?.priceAlert:undefined} ready={watchlist.ready} onClose={()=>setAlertTarget(null)} onSave={(rule,origin,rearm=false)=>{

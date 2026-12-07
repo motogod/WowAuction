@@ -15,6 +15,8 @@
 
 **只有資料庫備份不夠**：目前配方在 `.data/crafting-tw.json`，不在 PostgreSQL。漏掉它會讓製作／材料用途不完整；其他快取也能減少新機初次呼叫 API 的等待。
 
+2026-12-07 更新另依賴 `.data/growth/catalog.json` 與 `.data/growth/reputation-reference.json` 提供配方、聲望與來源關聯；`.data/quest-details/` 是新增的官方任務詳情快取。請一併帶走 `.data`。任務快取可透過既有 Blizzard 憑證重新取得；聲望／製作目錄若缺少則須還原或執行原本同步工作。功能與檔案交接範圍見 [當日更新日誌](../CHANGELOG.md)。
+
 不必搬 `node_modules`、`.next`、`*.tsbuildinfo`，在新機重新安裝、建置。**不要直接搬 Docker volume／PostgreSQL data 目錄**，也不要把舊機 LaunchAgent plist 直接裝到新機；其 Node 與專案路徑都是舊機路徑。
 
 ## 2. 先決定切換時間

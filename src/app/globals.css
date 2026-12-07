@@ -252,3 +252,49 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 /* Tracking and reminder icons: darker gold on light surfaces, bright yellow at night. */
 :root { --watch-alert-color: #a88600; }
 .dark { --watch-alert-color: #facc15; }
+
+/* A single stationary search card morphs between market and recipe controls. */
+.auction-search-card{overflow:hidden;--mode-ease:cubic-bezier(.22,1,.36,1)}
+.auction-mode-selectors{position:relative;flex-shrink:0;min-width:0;max-width:100%;width:var(--market-selector-width,560px);overflow:hidden;transition:width 520ms var(--mode-ease),height 520ms var(--mode-ease),margin 520ms var(--mode-ease)}
+.auction-server-selector{width:max-content;transition:transform 360ms var(--mode-ease),opacity 240ms ease,visibility 360ms;transform:translateX(0);opacity:1}
+.auction-profession-label{position:absolute;bottom:10px;left:0;white-space:nowrap;opacity:0;transform:translateX(70px);visibility:hidden;transition:transform 440ms var(--mode-ease),opacity 300ms ease,visibility 440ms}
+.auction-search-card[data-recipes=true] .auction-mode-selectors{width:0;margin-right:-16px}
+.auction-search-card[data-recipes=true] .auction-server-selector{transform:translateX(-80px);opacity:0;visibility:hidden}
+.auction-search-card[data-recipes=true] .auction-profession-label{transform:translateX(0);opacity:1;visibility:visible;transition-delay:100ms}
+.auction-toolbar-extras{display:grid;grid-template-columns:minmax(0,1fr)}
+.auction-popular-panel,.auction-professions-panel{grid-area:1/1;min-width:0;transition:transform 440ms var(--mode-ease),opacity 300ms ease,visibility 440ms}
+.auction-professions-panel{opacity:0;visibility:hidden;transform:translateX(0);height:0;overflow:hidden}
+.auction-search-card[data-recipes=true] .auction-professions-panel{opacity:1;visibility:visible;transform:translateX(0);height:auto}
+.auction-search-card[data-recipes=true] .auction-popular-panel{opacity:0;visibility:hidden;transform:translateX(-70px);height:0;overflow:hidden}
+.auction-content-switch{position:relative;isolation:isolate;overflow:clip}
+.auction-slide-panel{min-width:0;transition:transform 520ms cubic-bezier(.22,1,.36,1),opacity 360ms ease,visibility 520ms}
+.auction-slide-market{position:relative;opacity:1;transform:translateX(0);visibility:visible}
+.auction-slide-recipes{position:absolute;inset:0 0 auto;opacity:0;transform:translateX(80px);visibility:hidden;pointer-events:none}
+.auction-content-switch[data-recipes=true] .auction-slide-market{position:absolute;inset:0 0 auto;opacity:0;transform:translateX(-80px);visibility:hidden;pointer-events:none}
+.auction-content-switch[data-recipes=true] .auction-slide-recipes{position:relative;opacity:1;transform:translateX(0);visibility:visible;pointer-events:auto}
+@media(max-width:1279px){.auction-mode-selectors{width:100%;height:var(--market-selector-height,152px)}.auction-search-card[data-recipes=true] .auction-mode-selectors{width:100%;height:0;margin-right:0;margin-bottom:-16px}.auction-profession-label{bottom:0}}
+
+@media(prefers-reduced-motion:reduce){.auction-mode-selectors,.auction-server-selector,.auction-profession-label,.auction-popular-panel,.auction-professions-panel,.auction-slide-panel{transition:none!important}}
+.auction-toolbar-extras{position:relative;display:block;transition:height 520ms var(--mode-ease)}
+.auction-popular-panel,.auction-professions-panel{position:absolute;inset:0 0 auto}
+@media(prefers-reduced-motion:reduce){.auction-toolbar-extras{transition:none}}
+
+/* Measure the selector at its intrinsic width, independent of the animated viewport. */
+@media(min-width:480px){.auction-server-selector>div{flex-wrap:nowrap}}
+@media(max-width:479px){.auction-server-selector{width:100%}}
+
+.auction-mode-button{white-space:nowrap}
+
+/* Animate after async categories arrive as well as on subsequent view switches. */
+.auction-search-card[data-recipes=true] .recipe-profession-options[data-ready=true]{animation:recipe-professions-slide-in 520ms cubic-bezier(.22,1,.36,1) both}
+@keyframes recipe-professions-slide-in{from{opacity:0;transform:translateX(64px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.auction-search-card[data-recipes=true] .recipe-profession-options[data-ready=true]{animation:none}}
+
+/* Both icons remain mounted so reversing mid-transition stays continuous. */
+.auction-mode-icons{position:relative;display:inline-block;width:24px;height:24px;flex-shrink:0;overflow:hidden}
+.auction-mode-icons>span{position:absolute;inset:0;display:grid;place-items:center;transition:transform 300ms cubic-bezier(.22,1,.36,1),opacity 240ms ease}
+.auction-mode-icon-book{transform:translateX(0);opacity:1}
+.auction-mode-icon-back{transform:translateX(30px);opacity:0}
+.auction-mode-icons[data-recipes=true] .auction-mode-icon-book{transform:translateX(-30px);opacity:0}
+.auction-mode-icons[data-recipes=true] .auction-mode-icon-back{transform:translateX(0);opacity:1}
+@media(prefers-reduced-motion:reduce){.auction-mode-icons>span{transition:none}}

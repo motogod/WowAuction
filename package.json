@@ -31,7 +31,10 @@
     "sync:locales": "node --env-file=.env.local --import tsx jobs/sync-locales.ts",
     "migration:pack": "node --env-file=.env.local scripts/migration-pack.mjs",
     "discord:deliver": "node --env-file=.env.local --import tsx jobs/deliver-discord.ts",
-    "db:setup:discord": "node --env-file=.env.local --import tsx jobs/setup-discord.ts"
+    "db:setup:discord": "node --env-file=.env.local --import tsx jobs/setup-discord.ts",
+    "sync:growth": "node --env-file=.env.local --import tsx jobs/sync-growth.ts",
+    "sync:reputation-reference": "python3 jobs/reputation-data/extract.py .data",
+    "sync:reputations": "npm run sync:reputation-reference && npm run sync:locales -- --reputations && npm run sync:reputation-reference"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",
