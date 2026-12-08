@@ -34,7 +34,8 @@
     "db:setup:discord": "node --env-file=.env.local --import tsx jobs/setup-discord.ts",
     "sync:growth": "node --env-file=.env.local --import tsx jobs/sync-growth.ts",
     "sync:reputation-reference": "python3 jobs/reputation-data/extract.py .data",
-    "sync:reputations": "npm run sync:reputation-reference && npm run sync:locales -- --reputations && npm run sync:reputation-reference"
+    "sync:reputations": "npm run sync:reputation-reference && npm run sync:locales -- --reputations && npm run sync:reputation-reference",
+    "sync:recipe-books": "node --env-file=.env.local --import tsx jobs/link-recipe-books.ts"
   },
   "dependencies": {
     "@chakra-ui/react": "^3.38.0",

@@ -1,3 +1,7 @@
+import {equipmentType} from './equipment-types';
+import {mergeReputationQuests,type ReputationQuestRows} from './reputation-quest-rows';
+import {questSources,type QuestSource} from './acquisition';
+import {reputationEarning} from './reputation-earning';
 import type {Locale} from './locales';
 import {itemDisplayName} from './locales';
 import type {ItemMetadata} from './storage';
@@ -11,10 +15,11 @@ const factionNames:Record<number,string>={2799:'塞拉摩遠征軍',2798:'暗矛
 const hiddenRacialReputations=new Set([69,54,47,72,530,76,81,68]);
 const qualityKeys:ItemQuality[]=['POOR','COMMON','UNCOMMON','RARE','EPIC','LEGENDARY','ARTIFACT','HEIRLOOM'];
 export type ReputationReference={version:1;reviewIds?:number[];source:{name:string;url:string;revision:string};rewards:{factionId:number;itemId:number;rank:number;vendorIds:number[];price:number;priceQuantity:number;conditionIds:number[]}[];vendors:{id:number;name:string;localized?:Record<string,string>;zone:string;coordinates:string;confirmed:boolean}[];official:Record<string,{source:'forever'|'classic1x';checkedAt:number;purchasePrice?:number;purchaseQuantity?:number;localized?:Record<string,string>}>};
-export type ReputationReward={id:number;name:string;english:string;icon:string;fallbackIcon:string;quality:ItemQuality;level:number|null;requiredLevel:number|null;rank:number;category:'equipment'|'recipe'|'other';categoryName:string;origin:'reward'|'requirement'|'vendor';confirmed:boolean;rankReference:boolean;needsReview:boolean;purchasePrice:number|null;purchaseQuantity:number;priceReference:boolean};
-export type ReputationFaction={id:number;name:string;english:string;side:'alliance'|'horde'|'neutral';rewards:ReputationReward[];vendors:{id:number;name:string;zone:string;coordinates:string;confirmed:boolean}[]};
+export type ReputationReward={equipmentType?:{id:string;label:string};id:number;name:string;english:string;icon:string;fallbackIcon:string;quality:ItemQuality;level:number|null;requiredLevel:number|null;rank:number;category:'equipment'|'recipe'|'other';categoryName:string;origin:'reward'|'requirement'|'vendor';confirmed:boolean;rankReference:boolean;needsReview:boolean;purchasePrice:number|null;purchaseQuantity:number;priceReference:boolean};
+export type ReputationQuest=QuestSource&{points:number|null;repeatableTurnIn?:boolean};
+export type ReputationFaction={quests?:ReputationQuest[];questCount?:number;earning?:string[];id:number;name:string;english:string;side:'alliance'|'horde'|'neutral';rewards:ReputationReward[];vendors:{id:number;name:string;zone:string;coordinates:string;confirmed:boolean}[]};
 export type ReputationData={factions:ReputationFaction[];checkedAt:string;build:string};
-export function buildReputations(catalog:GrowthCatalog,metadata:ItemMetadata[],locale:Locale,reference?:ReputationReference):ReputationData{
+export function buildReputations(catalog:GrowthCatalog,metadata:ItemMetadata[],locale:Locale,reference?:ReputationReference,questCatalog?:ReputationQuestRows):ReputationData{
  const local=new Map(metadata.map(item=>[item.id,item])),raw=new Map(catalog.items.map(item=>[item.id,item]));
  const factions:ReputationFaction[]=catalog.reputations.filter(faction=>!hiddenRacialReputations.has(faction.id)).map(faction=>{
   const rewards=new Map<number,ReputationReward>();
@@ -30,7 +35,8 @@ export function buildReputations(catalog:GrowthCatalog,metadata:ItemMetadata[],l
    const officialPrice=Number.isFinite(official?.purchasePrice)&&official!.purchasePrice!>0?official!.purchasePrice!:null;
    const name=display&&display!=='中文名稱待補齊'&&!/^物品\s*#/.test(display)?display:english;
    const category=item?.c===9?'recipe':[2,4].includes(item?.c)?'equipment':item?.c===undefined&&/^(Recipe|Pattern|Plans|Formula|Schematic|Design):/i.test(english)?'recipe':'other';
-   rewards.set(id,{id,name,english,rankReference:origin==='vendor'&&!existing,needsReview:!confirmed&&(reference?.reviewIds?.includes(id)??(variant&&!!(item?.hf||item?.rv||item?.chg))),purchasePrice:officialPrice??(vendor&&vendor.price>0?vendor.price:null),purchaseQuantity:officialPrice!==null?Math.max(1,official?.purchaseQuantity??1):vendor?.priceQuantity??1,priceReference:officialPrice===null?!!vendor:official?.source!=='forever',icon:saved?.icon||`https://foreverdb.net/icons/${Number(item?.ic??reward?.ic)||134400}.webp`,fallbackIcon:`https://foreverdb.net/icons/${Number(item?.ic??reward?.ic)||134400}.webp`,quality:saved?.quality??qualityKeys[item?.q??reward?.q]??'COMMON',level:item?.il??reward?.il??null,requiredLevel:item?.rl??null,rank:existing?Math.min(existing.rank,rank):rank,category,categoryName:saved?.localized?.[locale]?.category||saved?.category||'',origin:existing?.origin??origin,confirmed});
+   const classification=saved?.classification??(item&&[2,4].includes(item.c)&&Number.isInteger(item.sc)?{classId:item.c,subclassId:item.sc,className:'',subclassName:'未分類',inventoryType:({2:'NECK',4:'BODY',11:'FINGER',12:'TRINKET',16:'CLOAK',19:'TABARD',23:'HOLDABLE'} as Record<number,string>)[item.inv],source:'forever' as const}:null);
+   rewards.set(id,{...(category==='equipment'?{equipmentType:equipmentType(classification)}:{}),id,name,english,rankReference:origin==='vendor'&&!existing,needsReview:!confirmed&&(reference?.reviewIds?.includes(id)??(variant&&!!(item?.hf||item?.rv||item?.chg))),purchasePrice:officialPrice??(vendor&&vendor.price>0?vendor.price:null),purchaseQuantity:officialPrice!==null?Math.max(1,official?.purchaseQuantity??1):vendor?.priceQuantity??1,priceReference:officialPrice===null?!!vendor:official?.source!=='forever',icon:saved?.icon||`https://foreverdb.net/icons/${Number(item?.ic??reward?.ic)||134400}.webp`,fallbackIcon:`https://foreverdb.net/icons/${Number(item?.ic??reward?.ic)||134400}.webp`,quality:saved?.quality??qualityKeys[item?.q??reward?.q]??'COMMON',level:item?.il??reward?.il??null,requiredLevel:item?.rl??null,rank:existing?Math.min(existing.rank,rank):rank,category,categoryName:saved?.localized?.[locale]?.category||saved?.category||'',origin:existing?.origin??origin,confirmed});
   };
   for(const [rank,entries]of Object.entries(faction.ranks??{})){
    const index=reputationRanks.indexOf(rank as typeof reputationRanks[number]);if(index<0||!Array.isArray(entries))continue;
@@ -42,7 +48,9 @@ export function buildReputations(catalog:GrowthCatalog,metadata:ItemMetadata[],l
   const vendors=(faction.vendors??[]).map((v:any)=>({id:v.npc,name:v.n,zone:v.zone??'',coordinates:Number.isFinite(v.x)&&Number.isFinite(v.y)?`${v.x}, ${v.y}`:'',confirmed:v.fv===1}));
   const referencedIds=new Set((reference?.rewards??[]).filter(r=>r.factionId===faction.id).flatMap(r=>r.vendorIds));
   for(const v of reference?.vendors??[])if(referencedIds.has(v.id)&&!vendors.some((old:any)=>old.id===v.id))vendors.push({...v,name:v.localized?.[locale]??v.name});
-  return {id:faction.id,name:locale==='zh-TW'?factionNames[faction.id]??faction.n:faction.n,english:faction.n,side:faction.side==='Alliance'?'alliance':faction.side==='Horde'?'horde':'neutral',rewards:[...rewards.values()].sort((a,b)=>a.rank-b.rank||(b.level??0)-(a.level??0)||a.id-b.id),vendors};
+  const questRows=mergeReputationQuests(Array.isArray(faction.quests?.top)?faction.quests.top:[],questCatalog?.[faction.id]??[]);
+  const quests=questSources(questRows.map((quest:any)=>({t:'quest',q:quest.id,n:quest.t,lv:quest.lv,side:quest.side==='a'?'Alliance':quest.side==='h'?'Horde':undefined,fv:quest.fv===1||quest.fv===true}))).map(quest=>({...quest,points:questRows.find((row:any)=>row.id===quest.id)?.v??null,repeatableTurnIn:questRows.find((row:any)=>row.id===quest.id)?.repeatableTurnIn===true}));
+  return {quests,questCount:questCatalog?quests.length:faction.quests?.count??quests.length,earning:reputationEarning(questCatalog?{...faction,quests:{count:quests.length,fv:quests.filter(quest=>quest.confirmed).length}}:faction,metadata,locale),id:faction.id,name:locale==='zh-TW'?factionNames[faction.id]??faction.n:faction.n,english:faction.n,side:faction.side==='Alliance'?'alliance':faction.side==='Horde'?'horde':'neutral',rewards:[...rewards.values()].sort((a,b)=>a.rank-b.rank||(b.level??0)-(a.level??0)||a.id-b.id),vendors};
  });
  return {factions,checkedAt:catalog.checkedAt,build:catalog.build};
 }

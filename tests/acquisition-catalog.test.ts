@@ -27,3 +27,30 @@ test('classic duplicates are hidden only when details exist, while confirmed evi
  assert.deepEqual(visibleCatalogSources(result).map(source=>source.id),[2]);
  assert.equal(visibleCatalogSources({...result,data:null}).length,3);
 });
+test('name-only classic object clues merge into the identified object, preserving confirmed evidence',()=>{
+ const sources=catalogAcquisitionSources([{t:'object',obj:176589,n:'Black Lotus',fv:true},{t:'object',n:' Black Lotus ',src:'classic'},{t:'drop',npc:11447,n:'Mushgog',src:'classic'}],'zh-TW');
+ assert.equal(sources.filter(source=>source.kind==='object').length,1);
+ assert.equal(sources[0].id,176589);assert.equal(sources[0].confirmed,true);
+ const reverse=catalogAcquisitionSources([{t:'object',n:'Chest',fv:true},{t:'object',obj:1,n:'Chest',src:'classic'}],'en');
+ assert.equal(reverse.length,1);assert.equal(reverse[0].confirmed,true);assert.equal(reverse[0].reference,false);
+});
+test('ambiguous named objects and different source kinds are not collapsed',()=>{
+ const sources=catalogAcquisitionSources([{t:'object',obj:1,n:'Chest'},{t:'object',obj:2,n:'Chest'},{t:'object',n:'Chest'},{t:'container',item:1,n:'Chest'}],'en');
+ assert.equal(sources.length,4);
+});
+test('display suppresses unresolved placeholders and repeated localized object names without discarding ID evidence',async()=>{
+ const {catalogSourcesForDisplay}=await import('../src/lib/acquisition');
+ const sources=catalogAcquisitionSources([
+  {t:'object',obj:1,n:'an object',fv:true},
+  {t:'object',obj:2,n:'阿薩斯之淚',src:'classic'},
+  {t:'object',obj:3,n:'阿薩斯之淚',fv:true},
+  {t:'object',obj:4},
+  {t:'container',item:5,n:'Scum Covered Bag',src:'classic'},
+  {t:'world',src:'classic'},
+ ],'zh-TW');
+ const displayed=catalogSourcesForDisplay(sources);
+ assert.equal(sources.filter(s=>s.name==='阿薩斯之淚').length,2);
+ assert.equal(displayed.filter(s=>s.kind==='object').length,1);
+ assert.equal(displayed[0].name,'阿薩斯之淚');assert.equal(displayed[0].confirmed,true);
+ assert(displayed.some(s=>s.name==='Scum Covered Bag'));assert(displayed.some(s=>s.kind==='world'));
+});

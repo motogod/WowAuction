@@ -1,3 +1,5 @@
+import {craftingForItem} from './crafting-repository';
+import {craftingAcquisition,type BookAcquisition} from './crafting-acquisition';
 import {localizeCatalogSourceNames} from './acquisition-names';
 import {fileStorage} from './storage';
 import type {Locale} from './locales';
@@ -9,8 +11,21 @@ import {loadReputationReference} from './reputation-reference';
 import {ACQUISITION_DATASET,questSources,catalogAcquisitionSources,type AcquisitionResult} from './acquisition';
 export async function loadAcquisition(id:number,locale:Locale='zh-TW'):Promise<AcquisitionResult>{
  const sql=fileStorage()?null:db();const rows=sql?await sql`SELECT d.*,s.payload FROM acquisition_datasets d LEFT JOIN item_acquisition_sources s ON s.dataset_id=d.id AND s.item_id=${id} WHERE d.id=${ACQUISITION_DATASET}`:[];
- const [catalog,reference]=await Promise.all([loadGrowthCatalog(),loadReputationReference()]);
- const reputations=catalog?buildReputations(catalog,[],locale,reference).factions.flatMap(faction=>{const reward=faction.rewards.find(reward=>reward.id===id);return reward?[{id:faction.id,name:faction.name,rank:reward.rank,reference:reward.rankReference,needsReview:reward.needsReview}]:[];}):[];
+ const [catalog,reference,craftingInfo]=await Promise.all([loadGrowthCatalog(),loadReputationReference(),craftingForItem(id,locale,'outputs')]);
+ const factions=catalog?buildReputations(catalog,[],locale,reference).factions:[];
+ const reputationFor=(itemId:number)=>factions.flatMap(faction=>{const reward=faction.rewards.find(reward=>reward.id===itemId);return reward?[{id:faction.id,name:faction.name,rank:reward.rank,reference:reward.rankReference,needsReview:reward.needsReview}]:[];});
+ const reputations=reputationFor(id);
+ const bookIds=[...new Set(craftingInfo.recipes.filter(recipe=>recipe.craftedItem.id===id&&recipe.book?.id!==id).flatMap(recipe=>recipe.book?[recipe.book.id]:[]))];
+ const summaries=await loadRecipeSourceSummaries(bookIds,locale);
+ const bookSources=new Map<number,BookAcquisition>();
+ await Promise.all(bookIds.map(async bookId=>{
+  const clues=catalog?.sources[bookId]??[];
+  const sources=await localizeCatalogSourceNames(catalogAcquisitionSources(clues,locale),locale);
+  const vendors=(reference?.vendors??[]).filter(vendor=>reference?.rewards.some(reward=>reward.itemId===bookId&&reward.vendorIds.includes(vendor.id)));
+  const extra=vendors.filter(vendor=>!sources.some(source=>source.kind==='vendor'&&source.id===vendor.id)).map(vendor=>({label:'商人販售',name:vendor.localized?.[locale]??vendor.name,reference:!vendor.confirmed}));
+  bookSources.set(bookId,{reputations:reputationFor(bookId),quests:questSources(clues),catalogSources:sources,summaries:[...(summaries.get(bookId)??[]),...extra]});
+ }));
+ const crafting=craftingAcquisition(id,craftingInfo.recipes,bookSources);
  const quests=questSources(catalog?.sources[id]??[]);
  const catalogSources=await localizeCatalogSourceNames(catalogAcquisitionSources(catalog?.sources[id]??[],locale),locale);
  const row=rows[0];
@@ -22,7 +37,7 @@ export async function loadAcquisition(id:number,locale:Locale='zh-TW'):Promise<A
   const vendors=(reference?.vendors??[]).filter(vendor=>ids.has(vendor.id)).map(vendor=>({id:vendor.id,name:vendor.localized?.[locale]??vendor.name,locations:[],stock:-1,restockSeconds:0,conditionId:rewards.find(reward=>reward.vendorIds.includes(vendor.id))?.conditionIds.find(condition=>condition>0)??0}));
   if(vendors.length)data={kind:'vendor',reference:true,sourceCount:vendors.length,levelMin:0,levelMax:0,locations:[],creatures:[],vendors};
  }
- return {status:row||data||quests.length||reputations.length||catalogSources.length?'ready':'unavailable',data,reputations,quests,catalogSources,...(row?{dataset:{name:row.source_name,url:row.source_url,revision:row.source_revision,gameVersion:row.game_version,mapBuild:row.map_build,importedAt:row.imported_at.toISOString(),nameSource:row.stats?.nameSource}}:{})};
+ return {status:row||data||quests.length||reputations.length||catalogSources.length||crafting.length?'ready':'unavailable',data,reputations,quests,catalogSources,crafting,...(row?{dataset:{name:row.source_name,url:row.source_url,revision:row.source_revision,gameVersion:row.game_version,mapBuild:row.map_build,importedAt:row.imported_at.toISOString(),nameSource:row.stats?.nameSource}}:{})};
 }
 
 /** One batch query, returning only the first named source rather than full drop tables. */

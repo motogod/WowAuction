@@ -1,7 +1,8 @@
 'use client';
 import {useI18n} from '@/components/i18n-provider';
 import {useEffect,useState} from 'react';
-import {Badge,Box,Button,Collapsible,Flex,HStack,NativeSelect,Separator,Skeleton,Stack,Text} from '@chakra-ui/react';
+import {Badge,Box,Button,Collapsible,Flex,HStack,Separator,Skeleton,Stack,Text} from '@chakra-ui/react';
+import {ItemTypeMenu} from './item-type-menu';
 import {ItemName} from './item-name';
 import {PackageSearch} from 'lucide-react';
 import {iconCandidates} from '@/lib/crafting-icons';
@@ -35,7 +36,7 @@ function UsedInRecipes({recipes,itemId,onNavigate}:{recipes:CraftRecipe[];itemId
  const options=[...counts.entries()].sort(([a],[b])=>a==='未分類'?1:b==='未分類'?-1:a.localeCompare(b,'zh-TW'));
  const filtered=type==='all'?recipes:recipes.filter(r=>craftingType(r.craftedItem)===type);
  const render=(list:CraftRecipe[])=>list.map(recipe=><ItemLink key={recipe.id} item={recipe.craftedItem} onNavigate={onNavigate} endContent={`需要 ${recipe.reagents.filter(r=>r.item.id===itemId).reduce((s,r)=>s+r.quantity,0)} 個`}><Box minW="0"><Text><ItemName item={recipe.craftedItem}/></Text><Text fontSize="xs" color="fg.muted">{ui(recipe.profession)}</Text></Box></ItemLink>);
- return <Stack gap="2"><Flex justify="space-between" align="center" gap="3" wrap="wrap"><Text fontWeight="600">{ui("可作為材料（")}{ui(filtered.length)}{ui("種配方）")}</Text><NativeSelect.Root size="xs" w="140px"><NativeSelect.Field aria-label={ui("篩選用途產物類型")} value={type} onChange={e=>{setType(e.target.value);setExpanded(false);}}><option value="all">{ui("全部類型（")}{ui(recipes.length)}）</option>{ui(options.map(([label,count])=><option key={label} value={label}>{ui(label)}（{ui(count)}）</option>))}</NativeSelect.Field><NativeSelect.Indicator/></NativeSelect.Root></Flex><Box key={type} className="item-info-content-enter"><Stack gap="2">{ui(render(filtered.slice(0,6)))}</Stack>{ui(filtered.length>6&&<Collapsible.Root key={type} open={expanded} onOpenChange={e=>setExpanded(e.open)} lazyMount unmountOnExit><Collapsible.Content _open={{animationDuration:'400ms',animationTimingFunction:'ease-out'}} _closed={{animationDuration:'350ms',animationTimingFunction:'ease-in-out'}} _motionReduce={{animationDuration:'0ms'}}><Stack gap="2" pt="2">{ui(render(filtered.slice(6)))}</Stack></Collapsible.Content><Collapsible.Trigger asChild><Button size="xs" variant="plain" mt="2" alignSelf="start">{ui(expanded?'收合':'看更多')}</Button></Collapsible.Trigger></Collapsible.Root>)}</Box></Stack>;
+ return <Stack gap="2"><Flex justify="space-between" align="center" gap="3" wrap="wrap"><Text fontWeight="600">{ui("可作為材料（")}{ui(filtered.length)}{ui("種配方）")}</Text><ItemTypeMenu label={ui('篩選用途產物類型')} value={type} onChange={value=>{setType(value);setExpanded(false);}} options={[{value:'all',label:ui('全部類型'),count:recipes.length},...options.map(([label,count])=>({value:label,label:ui(label),count}))]}/></Flex><Box key={type} className="item-info-content-enter"><Stack gap="2">{ui(render(filtered.slice(0,6)))}</Stack>{ui(filtered.length>6&&<Collapsible.Root key={type} open={expanded} onOpenChange={e=>setExpanded(e.open)} lazyMount unmountOnExit><Collapsible.Content _open={{animationDuration:'400ms',animationTimingFunction:'ease-out'}} _closed={{animationDuration:'350ms',animationTimingFunction:'ease-in-out'}} _motionReduce={{animationDuration:'0ms'}}><Stack gap="2" pt="2">{ui(render(filtered.slice(6)))}</Stack></Collapsible.Content><Collapsible.Trigger asChild><Button size="xs" variant="plain" mt="2" alignSelf="start">{ui(expanded?'收合':'看更多')}</Button></Collapsible.Trigger></Collapsible.Root>)}</Box></Stack>;
 }
 export function ItemCrafting({itemId,onNavigate}:{itemId:number;onNavigate:(item:CraftItem)=>void}){
  const {t:ui,locale:language}=useI18n();

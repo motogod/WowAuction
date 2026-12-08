@@ -9,7 +9,7 @@
 .recipe-item-link{text-align:left;font-size:13px;cursor:pointer;line-height:1.65;overflow-wrap:anywhere}
 .recipe-title{font-weight:600;display:block;width:100%}
 .recipe-title>span{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-.recipe-item-link:hover{text-decoration:underline;text-underline-offset:3px}
+.recipe-item-link:hover{text-decoration:none}
 .recipe-item-link:focus-visible,.recipe-material:focus-visible{outline:2px solid var(--chakra-colors-teal-500);outline-offset:2px;border-radius:3px}
 .recipe-source{min-width:0;margin-top:auto}
 .recipe-source [data-scope="badge"]{white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.5}

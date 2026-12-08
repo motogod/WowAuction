@@ -22,3 +22,9 @@ test('supplementary quest reference follows display locale and preserves source 
  assert.equal(questReference(96622,'zh-TW')?.coordinates,'13.0, 52.9');
  assert.equal(questReference(1,'zh-TW'),undefined);
 });
+test('quest rewards retain official values and reject invalid optional rewards',()=>{
+ const detail=parseQuestDetail({id:4735,title:'Egg Collection',rewards:{experience:1100,money:{value:43350},reputations:[{reward:{id:169,name:'Steamwheedle Cartel'},value:200},{reward:{id:0,name:'Invalid'},value:10}]}},'en');
+ assert.equal(detail.rewards?.experience,1100);assert.equal(detail.rewards?.money,43350);
+ assert.deepEqual(detail.rewards?.reputations,[{id:169,name:'Steamwheedle Cartel',value:200}]);
+ assert.equal(parseQuestDetail({id:1,title:'Quest',rewards:{money:{value:-5},experience:0}},'en').rewards?.money,null);
+});

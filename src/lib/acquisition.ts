@@ -1,10 +1,11 @@
+import type {CraftingAcquisition} from './crafting-acquisition';
 export const ACQUISITION_DATASET='cmangos-classic-1.12.1';
 export type SourcePlace={id:string;name:string;names?:Partial<Record<'zh-TW'|'en'|'ko',string>>;kind:'dungeon'|'zone';approximate:boolean};
 export type DropCreature={id:number;name:string;names?:Partial<Record<'zh-TW'|'en'|'ko',string>>;nameLocale:'zh_TW'|'en_US'|'ko_KR';levelMin:number;levelMax:number;rank:number;locations:SourcePlace[]};
 export type SourceVendor={id:number;name:string;names?:SourcePlace['names'];locations:SourcePlace[];stock:number;restockSeconds:number;conditionId:number};
 export type Acquisition={reference?:boolean;vendors?:SourceVendor[];kind:'world_drop'|'creature_drop'|'vendor';sourceCount:number;levelMin:number;levelMax:number;locations:SourcePlace[];creatures:DropCreature[]};
 export type QuestSource={id:number;name:string|null;level:number|null;side:'alliance'|'horde'|null;confirmed:boolean;url:string};
-export type AcquisitionResult={catalogSources?:CatalogAcquisitionSource[];quests?:QuestSource[];reputations?:{id:number;name:string;rank:number;reference:boolean;needsReview:boolean}[];status:'ready'|'unavailable';data:Acquisition|null;dataset?:{name:string;url:string;revision:string;gameVersion:string;mapBuild:string;importedAt:string;nameSource?:{name:string;revision:string;url:string}}};
+export type AcquisitionResult={crafting?:CraftingAcquisition[];catalogSources?:CatalogAcquisitionSource[];quests?:QuestSource[];reputations?:{id:number;name:string;rank:number;reference:boolean;needsReview:boolean}[];status:'ready'|'unavailable';data:Acquisition|null;dataset?:{name:string;url:string;revision:string;gameVersion:string;mapBuild:string;importedAt:string;nameSource?:{name:string;revision:string;url:string}}};
 
 /** Only explicit item-to-quest rewards; never reuse a crafted product's sources. */
 export function questSources(entries:Record<string,unknown>[]):QuestSource[]{
@@ -47,7 +48,17 @@ export function catalogAcquisitionSources(entries:Record<string,unknown>[],local
   const key=`${kind}:${id??name??''}`,previous=result.get(key);
   if(!previous||(!previous.confirmed&&confirmed))result.set(key,value);
  }
- return [...result.values()].sort((a,b)=>Number(b.confirmed)-Number(a.confirmed));
+ // A name-only clue can identify an existing source only if its name maps
+ // unambiguously to one ID. Distinct IDs with identical names stay distinct.
+ const values=[...result.values()];
+ const normalize=(name:string|null)=>(name??'').normalize('NFKC').trim().replace(/\s+/g,' ').toLocaleLowerCase('en');
+ return values.filter(source=>{
+  if(source.id!==null||!source.name)return true;
+  const matches=values.filter(other=>other.kind===source.kind&&other.id!==null&&normalize(other.name)===normalize(source.name));
+  if(matches.length!==1)return true;
+  if(source.confirmed){matches[0].confirmed=true;matches[0].reference=false;delete matches[0].referenceLabel;}
+  return false;
+ }).sort((a,b)=>Number(b.confirmed)-Number(a.confirmed));
 }
 /** Do not repeat a classic clue already represented by detailed classic rows. */
 export function visibleCatalogSources(result:AcquisitionResult):CatalogAcquisitionSource[]{
@@ -59,4 +70,18 @@ export function visibleCatalogSources(result:AcquisitionResult):CatalogAcquisiti
   if(source.kind==='vendor')return !data.vendors?.some(vendor=>vendor.id===source.id);
   return true;
  });
+}
+
+/** Display names may represent several object IDs; list the name only once.
+ * Keep the underlying ID-level evidence intact for other consumers. */
+export function catalogSourcesForDisplay(sources:CatalogAcquisitionSource[]):CatalogAcquisitionSource[]{
+ const result=new Map<string,CatalogAcquisitionSource>();
+ for(const source of sources){
+  const name=source.name?.normalize('NFKC').trim().replace(/\s+/g,' ')??'';
+  if(source.kind!=='world'&&(!name||/^(?:(?:an?|the)\s+)?(?:object|unknown(?: object)?|gameobject|game object|container|npc|creature|vendor)$/i.test(name)))continue;
+  const key=`${source.kind}:${name.toLocaleLowerCase('en')}`;
+  const previous=result.get(key);
+  if(!previous||(!previous.confirmed&&source.confirmed))result.set(key,{...source,name:name||null});
+ }
+ return [...result.values()];
 }

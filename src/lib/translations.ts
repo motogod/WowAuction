@@ -1,6 +1,42 @@
 import type {Locale} from './locales';
 // Stable source phrases are also used by imported category labels; game item names use official locale data.
 const rows=`
+搜尋所有聲望勢力下的獎勵|Search rewards across all reputations|모든 평판 보상 검색
+發亮外框表示搜尋命中，實心底色表示目前查看的勢力。|Glowing outlines mark matches; a solid background marks the faction being viewed.|빛나는 테두리는 검색 결과, 단색 배경은 현재 보고 있는 세력을 나타냅니다.
+找不到符合的聲望獎勵|No matching reputation rewards|일치하는 평판 보상이 없습니다
+
+可重複繳交|Repeatable turn-in|반복 반납 가능
+可重複繳交（經典版參考，實際條件以遊戲內為準）|Repeatable turn-in (Classic reference; check conditions in game)|반복 반납 가능 (클래식 참고, 실제 조건은 게임에서 확인)
+
+參考依據|Evidence|참고 근거
+聲望任務|Reputation quests|평판 퀘스트
+任務名稱|Quest name|퀘스트 이름
+
+任務道具與目標|Quest items and objectives|퀘스트 아이템 및 목표
+需求道具|Required items|필요 아이템
+任務提供道具|Provided quest items|퀘스트 제공 아이템
+固定獎勵|Guaranteed rewards|확정 보상
+可選獎勵（擇一）|Choose one reward|선택 보상 (하나 선택)
+經驗值|Experience|경험치
+金錢|Money|금액
+經典版任務參考，永恆的道具需求與數量可能不同，請以遊戲內為準。|Classic quest reference: Forever item requirements and quantities may differ. Check in game.|클래식 퀘스트 참고 자료입니다. Forever의 필요 아이템 및 수량은 다를 수 있으니 게임에서 확인하세요.
+
+查看聲望任務|View reputation quests|평판 퀘스트 보기
+收合任務|Collapse quests|퀘스트 접기
+目前清單僅包含已收錄明細的任務，並非全部聲望任務。|This list includes only quests with recorded details, not every reputation quest.|이 목록에는 세부 정보가 수록된 퀘스트만 표시되며 모든 평판 퀘스트가 포함되지는 않습니다.
+
+目前的品質或類別篩選沒有符合配方，請調整條件或清除篩選。|No recipes match the current quality or category filters. Adjust or clear the filters.|현재 품질 또는 분류 필터와 일치하는 제작법이 없습니다. 필터를 조정하거나 초기화하세요.
+全部類型|All types|모든 유형
+配方成品類別|Crafted item categories|제작 아이템 분류
+向左捲動類別|Scroll categories left|분류 왼쪽으로 스크롤
+向右捲動類別|Scroll categories right|분류 오른쪽으로 스크롤
+搜尋拍賣物品|Search auction items|경매 아이템 검색
+製作取得|Crafted|제작으로 획득
+配方書取得方式與條件|Recipe book sources and requirements|제작법 책 획득 경로 및 조건
+聲望門檻|Required reputation|필요 평판
+配方書的具體取得方式尚待確認。|The recipe book acquisition method is not yet confirmed.|제작법 책의 구체적인 획득 방법은 아직 미확인입니다.
+已確認製作關聯；學習方式尚未收錄。|Crafting relation recorded; the learning method is not yet recorded.|제작 관계는 확인되었으나 습득 방법은 아직 미등록입니다.
+
 最低接取等級|Minimum level|최소 수락 레벨
 官方任務資料|Official quest data|공식 퀘스트 정보
 任務內容|Quest description|퀘스트 내용

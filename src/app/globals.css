@@ -298,3 +298,20 @@ input[type="search"]::-webkit-search-cancel-button { -webkit-appearance: none; }
 .auction-mode-icons[data-recipes=true] .auction-mode-icon-book{transform:translateX(-30px);opacity:0}
 .auction-mode-icons[data-recipes=true] .auction-mode-icon-back{transform:translateX(0);opacity:1}
 @media(prefers-reduced-motion:reduce){.auction-mode-icons>span{transition:none}}
+
+.auction-mode-icon-book img{width:20px;height:20px;object-fit:cover;border-radius:3px}
+
+/* Flame highlights stay inside the lower portion of the title's letter shapes. */
+.site-brand-text{position:relative;transition:color 280ms ease,text-shadow 350ms ease}
+.site-brand-text::after{content:attr(data-text);position:absolute;inset:0;pointer-events:none;color:transparent;background:radial-gradient(ellipse at 50% 100%,#fff0ac 0%,#ffc35a 24%,#f36b24 44%,transparent 68%) 0 100%/15px 22px repeat-x,radial-gradient(ellipse at 50% 100%,#ffbc46 0%,#e84112 40%,transparent 70%) 7px 100%/21px 18px repeat-x;background-clip:text;-webkit-background-clip:text;mask-image:linear-gradient(to top,#000 10%,#000 28%,transparent 70%);-webkit-mask-image:linear-gradient(to top,#000 10%,#000 28%,transparent 70%);opacity:0;transition:opacity 300ms ease;animation:site-brand-flames 1300ms ease-in-out infinite alternate;animation-play-state:paused}
+@media(hover:hover){
+ .site-brand-link:hover .site-brand-text{color:#7f1d1d;text-shadow:0 1px 9px #b43e161f}
+ .dark .site-brand-link:hover .site-brand-text{color:#c45b4d;text-shadow:0 1px 10px #f2642433}
+ .site-brand-link:hover .site-brand-text::after{opacity:1;animation-play-state:running}
+}
+.site-brand-link:focus-visible{outline:2px solid #a84232;outline-offset:4px;border-radius:3px}
+.site-brand-link:focus-visible .site-brand-text{color:#7f1d1d}
+.dark .site-brand-link:focus-visible .site-brand-text{color:#c45b4d}
+.site-brand-link:focus-visible .site-brand-text::after{opacity:1;animation-play-state:running}
+@keyframes site-brand-flames{0%{background-position:0 100%,7px 100%;background-size:15px 17px,21px 21px}50%{background-position:2px 100%,5px 100%;background-size:15px 23px,21px 16px}100%{background-position:-1px 100%,9px 100%;background-size:15px 19px,21px 25px}}
+@media(prefers-reduced-motion:reduce){.site-brand-text,.site-brand-text::after{transition:none}.site-brand-text::after{animation:none}}

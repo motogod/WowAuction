@@ -19,7 +19,7 @@ function localeCache<T>(url:(id:number)=>string,ttl?:number){
 }
 export const itemDetails=localeCache<ItemDetail>(id=>`/api/items/${id}`);
 export const itemCrafting=localeCache<CraftingInfo>(id=>`/api/items/${id}/crafting?v=locales-v2`,300000);
-export const itemSources=localeCache<AcquisitionResult>(id=>`/api/items/${id}/sources?v=catalog-sources-v4`,300000);
+export const itemSources=localeCache<AcquisitionResult>(id=>`/api/items/${id}/sources?v=crafting-sources-v6`,300000);
 export function prefetchItemInfo(id:number,locale:Locale='zh-TW'){void Promise.allSettled([itemDetails.get(id,locale),itemCrafting.get(id,locale),itemSources.get(id,locale)]);}
 
-export const questDetails=localeCache<QuestDetail>(id=>`/api/quests/${id}`,300000);
+export const questDetails=localeCache<QuestDetail>(id=>`/api/quests/${id}?v=items-v3`,300000);

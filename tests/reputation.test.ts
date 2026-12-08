@@ -20,3 +20,11 @@ test('client-only modified variants are labeled for review without removing the 
  const variantCatalog={...catalog,items:catalog.items.map(i=>i.id===4?{...i,hf:1}:i)};const variant=buildReputations(variantCatalog,[],'en').factions[0].rewards.find(i=>i.id===4);assert.equal(variant?.needsReview,true);
  const confirmed={...variantCatalog,sources:{...variantCatalog.sources,4:[{t:'vendor',fv:true}]}};assert.equal(buildReputations(confirmed,[],'en').factions[0].rewards.find(i=>i.id===4)?.needsReview,false);
 });
+test('reputation quest cards use explicit positive quest relations and preserve the full upstream count',()=>{
+ const value={...catalog,reputations:catalog.reputations.map(f=>({...f,quests:{count:15,top:[{id:8371,t:'Concerted Efforts',v:150,lv:60,side:'a',fv:1},{id:8371,t:'Duplicate',v:150,lv:60},{id:8114,t:'Control Four Bases',v:1000,lv:60,side:'a'},{id:99,t:'Not a reward',v:0}]}}))};
+ const faction=buildReputations(value,[],'en').factions[0];
+ assert.equal(faction.questCount,15);assert.equal(faction.quests?.length,2);
+ assert.equal(faction.quests?.find(q=>q.id===8371)?.confirmed,true);
+ assert.equal(faction.quests?.find(q=>q.id===8114)?.confirmed,false);
+ assert.equal(faction.quests?.find(q=>q.id===8371)?.points,150);
+});
