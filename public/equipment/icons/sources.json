@@ -1,0 +1,192 @@
+{
+  "classNamesReference": "https://wowamobi.com/classes",
+  "iconNamesReference": "https://github.com/nexus-devs/wow-classic-items/blob/master/data/json/classes.json",
+  "assetsCopyright": "Blizzard Entertainment",
+  "icons": [
+    {
+      "icon": "ability_backstab",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_backstab.jpg",
+      "bytes": 1980
+    },
+    {
+      "icon": "ability_hunter_beasttaming",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_hunter_beasttaming.jpg",
+      "bytes": 1762
+    },
+    {
+      "icon": "ability_hunter_swiftstrike",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_hunter_swiftstrike.jpg",
+      "bytes": 1768
+    },
+    {
+      "icon": "ability_marksmanship",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_marksmanship.jpg",
+      "bytes": 2078
+    },
+    {
+      "icon": "ability_racial_bearform",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_racial_bearform.jpg",
+      "bytes": 1695
+    },
+    {
+      "icon": "ability_rogue_eviscerate",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_rogue_eviscerate.jpg",
+      "bytes": 2004
+    },
+    {
+      "icon": "ability_stealth",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_stealth.jpg",
+      "bytes": 1822
+    },
+    {
+      "icon": "ability_warrior_charge",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_warrior_charge.jpg",
+      "bytes": 1817
+    },
+    {
+      "icon": "ability_warrior_defensivestance",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_warrior_defensivestance.jpg",
+      "bytes": 1845
+    },
+    {
+      "icon": "ability_warrior_innerrage",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_warrior_innerrage.jpg",
+      "bytes": 2102
+    },
+    {
+      "icon": "ability_warrior_savageblow",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_warrior_savageblow.jpg",
+      "bytes": 1868
+    },
+    {
+      "icon": "ability_warrior_shieldwall",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/ability_warrior_shieldwall.jpg",
+      "bytes": 1725
+    },
+    {
+      "icon": "classicon_druid",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_druid.jpg",
+      "bytes": 1819
+    },
+    {
+      "icon": "classicon_hunter",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_hunter.jpg",
+      "bytes": 1732
+    },
+    {
+      "icon": "classicon_mage",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_mage.jpg",
+      "bytes": 1964
+    },
+    {
+      "icon": "classicon_paladin",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_paladin.jpg",
+      "bytes": 2137
+    },
+    {
+      "icon": "classicon_priest",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_priest.jpg",
+      "bytes": 1895
+    },
+    {
+      "icon": "classicon_rogue",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_rogue.jpg",
+      "bytes": 1946
+    },
+    {
+      "icon": "classicon_shaman",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_shaman.jpg",
+      "bytes": 2316
+    },
+    {
+      "icon": "classicon_warlock",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_warlock.jpg",
+      "bytes": 2106
+    },
+    {
+      "icon": "classicon_warrior",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/classicon_warrior.jpg",
+      "bytes": 1668
+    },
+    {
+      "icon": "spell_fire_firebolt02",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_fire_firebolt02.jpg",
+      "bytes": 1632
+    },
+    {
+      "icon": "spell_frost_frostbolt02",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_frost_frostbolt02.jpg",
+      "bytes": 1368
+    },
+    {
+      "icon": "spell_holy_auraoflight",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_holy_auraoflight.jpg",
+      "bytes": 2195
+    },
+    {
+      "icon": "spell_holy_devotionaura",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_holy_devotionaura.jpg",
+      "bytes": 2191
+    },
+    {
+      "icon": "spell_holy_holybolt",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_holy_holybolt.jpg",
+      "bytes": 1716
+    },
+    {
+      "icon": "spell_holy_magicalsentry",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_holy_magicalsentry.jpg",
+      "bytes": 2139
+    },
+    {
+      "icon": "spell_holy_wordfortitude",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_holy_wordfortitude.jpg",
+      "bytes": 1630
+    },
+    {
+      "icon": "spell_nature_healingtouch",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_nature_healingtouch.jpg",
+      "bytes": 1733
+    },
+    {
+      "icon": "spell_nature_lightning",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_nature_lightning.jpg",
+      "bytes": 1473
+    },
+    {
+      "icon": "spell_nature_lightningshield",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_nature_lightningshield.jpg",
+      "bytes": 1936
+    },
+    {
+      "icon": "spell_nature_magicimmunity",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_nature_magicimmunity.jpg",
+      "bytes": 2135
+    },
+    {
+      "icon": "spell_nature_starfall",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_nature_starfall.jpg",
+      "bytes": 1617
+    },
+    {
+      "icon": "spell_shadow_deathcoil",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_shadow_deathcoil.jpg",
+      "bytes": 2103
+    },
+    {
+      "icon": "spell_shadow_metamorphosis",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_shadow_metamorphosis.jpg",
+      "bytes": 1844
+    },
+    {
+      "icon": "spell_shadow_rainoffire",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_shadow_rainoffire.jpg",
+      "bytes": 1884
+    },
+    {
+      "icon": "spell_shadow_shadowwordpain",
+      "url": "https://wow.zamimg.com/images/wow/icons/large/spell_shadow_shadowwordpain.jpg",
+      "bytes": 2338
+    }
+  ]
+}

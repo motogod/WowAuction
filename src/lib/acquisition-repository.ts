@@ -1,3 +1,4 @@
+import {reputationQuestRewards} from './reputation-quest-rewards-repository';
 import {craftingForItem} from './crafting-repository';
 import {craftingAcquisition,type BookAcquisition} from './crafting-acquisition';
 import {localizeCatalogSourceNames} from './acquisition-names';
@@ -12,9 +13,10 @@ import {ACQUISITION_DATASET,questSources,catalogAcquisitionSources,type Acquisit
 export async function loadAcquisition(id:number,locale:Locale='zh-TW'):Promise<AcquisitionResult>{
  const sql=fileStorage()?null:db();const rows=sql?await sql`SELECT d.*,s.payload FROM acquisition_datasets d LEFT JOIN item_acquisition_sources s ON s.dataset_id=d.id AND s.item_id=${id} WHERE d.id=${ACQUISITION_DATASET}`:[];
  const [catalog,reference,craftingInfo]=await Promise.all([loadGrowthCatalog(),loadReputationReference(),craftingForItem(id,locale,'outputs')]);
- const factions=catalog?buildReputations(catalog,[],locale,reference).factions:[];
+ const factions=catalog?buildReputations(catalog,[],locale,reference,undefined,reputationQuestRewards).factions:[];
  const reputationFor=(itemId:number)=>factions.flatMap(faction=>{const reward=faction.rewards.find(reward=>reward.id===itemId);return reward?[{id:faction.id,name:faction.name,rank:reward.rank,reference:reward.rankReference,needsReview:reward.needsReview}]:[];});
  const reputations=reputationFor(id);
+ const reputationQuests=factions.flatMap(faction=>{const reward=faction.rewards.find(item=>item.id===id);return reward?.questRewards?.length?[{id:faction.id,name:faction.name,routes:reward.questRewards}]:[];});
  const bookIds=[...new Set(craftingInfo.recipes.filter(recipe=>recipe.craftedItem.id===id&&recipe.book?.id!==id).flatMap(recipe=>recipe.book?[recipe.book.id]:[]))];
  const summaries=await loadRecipeSourceSummaries(bookIds,locale);
  const bookSources=new Map<number,BookAcquisition>();
@@ -37,7 +39,7 @@ export async function loadAcquisition(id:number,locale:Locale='zh-TW'):Promise<A
   const vendors=(reference?.vendors??[]).filter(vendor=>ids.has(vendor.id)).map(vendor=>({id:vendor.id,name:vendor.localized?.[locale]??vendor.name,locations:[],stock:-1,restockSeconds:0,conditionId:rewards.find(reward=>reward.vendorIds.includes(vendor.id))?.conditionIds.find(condition=>condition>0)??0}));
   if(vendors.length)data={kind:'vendor',reference:true,sourceCount:vendors.length,levelMin:0,levelMax:0,locations:[],creatures:[],vendors};
  }
- return {status:row||data||quests.length||reputations.length||catalogSources.length||crafting.length?'ready':'unavailable',data,reputations,quests,catalogSources,crafting,...(row?{dataset:{name:row.source_name,url:row.source_url,revision:row.source_revision,gameVersion:row.game_version,mapBuild:row.map_build,importedAt:row.imported_at.toISOString(),nameSource:row.stats?.nameSource}}:{})};
+ return {reputationQuests,status:row||data||quests.length||reputations.length||catalogSources.length||crafting.length?'ready':'unavailable',data,reputations,quests,catalogSources,crafting,...(row?{dataset:{name:row.source_name,url:row.source_url,revision:row.source_revision,gameVersion:row.game_version,mapBuild:row.map_build,importedAt:row.imported_at.toISOString(),nameSource:row.stats?.nameSource}}:{})};
 }
 
 /** One batch query, returning only the first named source rather than full drop tables. */

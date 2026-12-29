@@ -1,0 +1,19 @@
+{
+  "checkedAt": "2026-12-17",
+  "items": [
+    {
+      "id": 278991,
+      "english": "Ancient Verdict",
+      "nameSource": "https://zephras.com/forever/enUS/item/278991/",
+      "icon": "https://render.worldofwarcraft.com/forever-tw/icons/56/133047.jpg",
+      "iconSource": "https://tw.api.blizzard.com/data/wow/media/item/278991?namespace=static-forever-tw"
+    },
+    {
+      "id": 279513,
+      "english": "",
+      "nameSource": null,
+      "icon": "https://render.worldofwarcraft.com/forever-tw/icons/56/135430.jpg",
+      "iconSource": "https://tw.api.blizzard.com/data/wow/media/item/279513?namespace=static-forever-tw"
+    }
+  ]
+}

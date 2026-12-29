@@ -5,8 +5,10 @@ import {ANONYMOUS_COOKIE,newAnonymousToken,validAnonymousToken,anonymousTokenHas
 export const dynamic='force-dynamic';
 export async function POST(request:Request){
  // Credentials are HttpOnly and same-site; require a same-origin JSON request as well.
+ // Behind Caddy, request.url may point to the internal HTTP listener.
+ const site=new URL(process.env.APP_URL||request.url);
  const origin=request.headers.get('origin');
- if((origin&&origin!==new URL(request.url).origin)||request.headers.get('sec-fetch-site')==='cross-site')return Response.json({error:'Forbidden'},{status:403});
+ if((origin!==null&&origin!==site.origin)||request.headers.get('sec-fetch-site')==='cross-site')return Response.json({error:'Forbidden'},{status:403});
  if(!request.headers.get('content-type')?.startsWith('application/json'))return Response.json({error:'JSON required'},{status:415});
  let body:any;
  try{const raw=await request.text();if(raw.length>256000)return Response.json({error:'Request too large'},{status:413});body=JSON.parse(raw);}catch{return Response.json({error:'Invalid JSON'},{status:400});}
@@ -21,7 +23,7 @@ export async function POST(request:Request){
   const jar=await cookies(),saved=jar.get(ANONYMOUS_COOKIE)?.value;
   const token=validAnonymousToken(saved)?saved:newAnonymousToken();
   const result=await updateAnonymousAlerts(anonymousTokenHash(token),action);
-  jar.set(ANONYMOUS_COOKIE,token,{httpOnly:true,sameSite:'lax',secure:new URL(request.url).protocol==='https:',path:'/',maxAge:365*24*60*60});
+  jar.set(ANONYMOUS_COOKIE,token,{httpOnly:true,sameSite:'lax',secure:site.protocol==='https:',path:'/',maxAge:365*24*60*60});
   after(async()=>{try{await flushDiscordOutbox(3);}catch{console.error('Discord delivery queue unavailable');}});
   return Response.json(result,{headers:{'Cache-Control':'no-store'}});
  }catch{return Response.json({error:'Notification service temporarily unavailable'},{status:503});}

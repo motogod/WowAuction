@@ -1,0 +1,744 @@
+{
+  "generated": "2026-12-21",
+  "purpose": "網站副本資料補足包：逐格對應補名/補圖/補掉落，不整份取代網站現有資料（2026-12-21 更新版：地深獸穴改9隻含隱藏首領Umbrinoth，門後3隻與Umbrinoth掉落併入 raid_loot_hyjal_barrow_v2_zh.json；其餘沿用12-16版。）",
+  "site_snapshot": {
+    "instances": 34,
+    "dungeons": 25,
+    "raids": 9,
+    "footer": "ForeverDB 1.60.1.71309 2026/12/7"
+  },
+  "hyjal_correction": {
+    "dungeon_zh": "海加爾山之巔",
+    "dungeon_en": "Hyjal Summit",
+    "site_problem": "網站13隻首領名全為燃燒的遠征海加爾/黑暗神殿名單（Rage Winterchill等），與Forever海加爾山之巔無關；0掉落、無頭像。需整組換名。",
+    "bosses": [
+      {
+        "boss_zh": "邦達拉爾",
+        "boss_en": "Bandalar",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/bandalar.webp",
+        "imageUrl": "https://mmonster.co/media/7d/58/58/1796987727/wow-forever-hyjal-summit-bandalar-6dfccb.webp",
+        "drop_count": 19,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "腐朽古樹",
+        "boss_en": "Ancient of Decay",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/ancient_of_decay.webp",
+        "imageUrl": "https://mmonster.co/media/b9/7f/27/1796987726/wow-forever-hyjal-summit-ancient-of-decay-8f56ae.webp",
+        "drop_count": 20,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "時光流逝軍團",
+        "boss_en": "Time-Lost Battalion",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/time_lost_battalion.webp",
+        "imageUrl": "https://mmonster.co/media/7b/96/8b/1796987763/wow-forever-hyjal-summit-time-lost-battalion-f4a08e.webp",
+        "drop_count": 19,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "席兒維絲翠‧暮歌",
+        "boss_en": "Sylvestris Dusksong",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/sylvestris_dusksong.webp",
+        "imageUrl": "https://mmonster.co/media/ef/68/b9/1796987759/wow-forever-hyjal-summit-sylvestris-dusksong-fa3cbe.webp",
+        "drop_count": 19,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "老幽潛者",
+        "boss_en": "Old Gloomlurker",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/old_gloomlurker.webp",
+        "imageUrl": "https://mmonster.co/media/22/69/3a/1796987758/wow-forever-hyjal-summit-old-gloomlurker-06f589.webp",
+        "drop_count": 18,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "『深淵』嘉拉利斯",
+        "boss_en": "Gharalis the Abyssal",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/gharalis_the_abyssal.webp",
+        "imageUrl": "https://mmonster.co/media/33/ab/52/1796987732/wow-forever-hyjal-summit-gharalis-the-abyssal-ac5578.webp",
+        "drop_count": 18,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "陰森的卡思莉絲",
+        "boss_en": "Kathris the Haunted",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/kathris_the_haunted.webp",
+        "imageUrl": "https://mmonster.co/media/78/18/56/1796987755/wow-forever-hyjal-summit-kathris-the-haunted-696a6d.webp",
+        "drop_count": 11,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "安娜拉‧冰風",
+        "boss_en": "Anara Chillwind",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/anara_chillwind.webp",
+        "imageUrl": "https://mmonster.co/media/3e/13/d9/1796987724/wow-forever-hyjal-summit-anara-chillwind-97102a.webp",
+        "drop_count": 18,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "明德瑞",
+        "boss_en": "Elder Minderel",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/elder_minderel.webp",
+        "imageUrl": "https://mmonster.co/media/37/b6/24/1796987731/wow-forever-hyjal-summit-elder-minderel-a4baae.webp",
+        "drop_count": 18,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "追蹤者靜風",
+        "boss_en": "Tracker Stillwind",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/tracker_stillwind.webp",
+        "imageUrl": "https://mmonster.co/media/aa/27/55/1796987765/wow-forever-hyjal-summit-tracker-stillwind-ee4a75.webp",
+        "drop_count": 12,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "荊棘議會",
+        "boss_en": "Council of Thorns",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/council_of_thorns.webp",
+        "imageUrl": "https://mmonster.co/media/76/2a/42/1796987729/wow-forever-hyjal-summit-council-of-thorns-a9a371.webp",
+        "drop_count": 12,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "『夢縛者』奈瑟斯",
+        "boss_en": "Nythus the Dreambound",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/nythus_the_dreambound.webp",
+        "imageUrl": "https://mmonster.co/media/3a/a0/5d/1796987756/wow-forever-hyjal-summit-nythus-the-dreambound-13c546.webp",
+        "drop_count": 10,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "荒野之王",
+        "boss_en": "The Wild King",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/the_wild_king.webp",
+        "imageUrl": "https://mmonster.co/media/d6/28/d3/1796987761/wow-forever-hyjal-summit-the-wild-king-b33d7f.webp",
+        "drop_count": 11,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      }
+    ],
+    "total_drops": 205
+  },
+  "barrow_deeps": {
+    "dungeon_zh": "地深獸穴",
+    "dungeon_en": "The Barrow Deeps",
+    "site_problem": "8隻英文名正確，缺繁中名、頭像與掉落；另缺隱藏第9隻Umbrinoth（暫譯昂布里諾斯）。門後3隻與Umbrinoth掉落已於2026-12-21併入v2清單（歸屬衝突逐筆標notes）。",
+    "bosses": [
+      {
+        "boss_zh": "寒嘯",
+        "boss_en": "Chillhowl",
+        "boss_zh_source": "official",
+        "npc_id": 259867,
+        "imageUrl_local": "images_complete/259867.webp",
+        "imageUrl": "https://mmonster.co/media/bb/2f/51/1796987771/wow-forever-the-barrow-deeps-deepscar-matriarch-0154fa.webp",
+        "drop_count": 11,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "纏爪長者",
+        "boss_en": "Elder Tangleclaw",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/elder_tangleclaw.webp",
+        "imageUrl": "https://mmonster.co/media/85/d2/48/1796987774/wow-forever-the-barrow-deeps-elder-tangleclaw-99c952.webp",
+        "drop_count": 11,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "『驚懼紡織者』卡利斯",
+        "boss_en": "Khalith the Dreadspinner",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/khalith_the_dreadspinner.webp",
+        "imageUrl": "https://mmonster.co/media/7a/c9/1f/1796987789/wow-forever-the-barrow-deeps-khalith-the-dreadspinner-a928e5.webp",
+        "drop_count": 11,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "悲傷之井",
+        "boss_en": "Well of Sorrow",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/well_of_sorrow.webp",
+        "imageUrl": "https://mmonster.co/media/77/4b/4e/1796987794/wow-forever-the-barrow-deeps-well-of-sorrow-1813af.webp",
+        "drop_count": 11,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "紫晶雷克斯",
+        "boss_en": "Amethrax",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/amethrax.webp",
+        "imageUrl": "https://mmonster.co/media/4d/bc/3b/1796987770/wow-forever-the-barrow-deeps-amethrax-b6d467.webp",
+        "drop_count": 11,
+        "loot_file": "raid_loot_hyjal_barrow_full_zh.json"
+      },
+      {
+        "boss_zh": "德萊納‧歌木",
+        "boss_en": "Del'lynar Songwood",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/del_lynar_songwood.webp",
+        "imageUrl": "https://mmonster.co/media/12/d6/d9/1796987773/wow-forever-the-barrow-deeps-dellynar-songwood-690fca.webp",
+        "drop_count": 10,
+        "loot_file": "raid_loot_hyjal_barrow_v2_zh.json"
+      },
+      {
+        "boss_zh": "拉弗斯和妲莉莎",
+        "boss_en": "Ravus and Darlissa",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/ravus_and_darlissa.webp",
+        "imageUrl": "https://mmonster.co/media/fc/07/d9/1796987791/wow-forever-the-barrow-deeps-ravus-and-darlissa-b2fba7.webp",
+        "drop_count": 13,
+        "loot_file": "raid_loot_hyjal_barrow_v2_zh.json"
+      },
+      {
+        "boss_zh": "宋雅‧暗聖",
+        "boss_en": "Sonya Darkhallow",
+        "boss_zh_source": "official",
+        "npc_id": null,
+        "imageUrl_local": "images_complete/sonya_darkhallow.webp",
+        "imageUrl": "https://mmonster.co/media/98/41/49/1796987792/wow-forever-the-barrow-deeps-sonya-darkhallow-1bcae0.webp",
+        "drop_count": 15,
+        "loot_file": "raid_loot_hyjal_barrow_v2_zh.json"
+      },
+      {
+        "boss_zh": "昂布里諾斯",
+        "boss_en": "Umbrinoth",
+        "boss_zh_source": "translated",
+        "npc_id": 259913,
+        "imageUrl_local": null,
+        "imageUrl": "https://umbralmarket.com/forever/art/boss-fig/umbrinoth.webp?v=6b1a0714",
+        "image_note": "候選圖未驗證；隱藏第9隻，復活宋雅・暗聖開門；完整掉落表未知，21筆為多來源聯集含歸屬衝突",
+        "drop_count": 21,
+        "loot_file": "raid_loot_hyjal_barrow_v2_zh.json"
+      }
+    ],
+    "total_drops": 114
+  },
+  "dungeon_name_zh": {
+    "english_on_site": [
+      {
+        "dungeon_en": "City of Dalaran",
+        "dungeon_zh": "達拉然城",
+        "source": "official（本地資料集）"
+      },
+      {
+        "dungeon_en": "Excavation Site: Wetlands",
+        "dungeon_zh": "挖掘場：濕地",
+        "source": "official（本地資料集）"
+      },
+      {
+        "dungeon_en": "Ruins of Lordaeron",
+        "dungeon_zh": "羅德隆廢墟",
+        "source": "official（本地資料集）"
+      },
+      {
+        "dungeon_en": "The Hall of Thanes",
+        "dungeon_zh": "索瑞森大廳",
+        "source": "official（本地資料集，本地英文名作Hall of Thanes）"
+      },
+      {
+        "dungeon_en": "Manor Mistmantle",
+        "dungeon_zh": "米斯特曼托莊園",
+        "source": "translated（暫譯；Mistmantle沿用官方斯塔文‧米斯特曼托譯法，莊園為意譯）"
+      }
+    ],
+    "missing_on_site": [
+      {
+        "dungeon_en": "The Drowned City",
+        "dungeon_zh": "沉沒之城",
+        "boss_count": 6,
+        "bosses": [
+          {
+            "boss_zh": "祖爾阿萊",
+            "boss_en": "Zul'Alai",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/258905.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_258905_3d_hd_20261107_nobg_7543e4a27b.png"
+          },
+          {
+            "boss_zh": "伐塔卡",
+            "boss_en": "Var'Taka",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/258924.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_258924_3d_hd_20261107_nobg_32f48f9a67.png"
+          },
+          {
+            "boss_zh": "懼湧船長",
+            "boss_en": "Captain Dreadrise",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/260042.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_260042_3d_hd_20261107_nobg_5ead644a03.png"
+          },
+          {
+            "boss_zh": "不死守護者",
+            "boss_en": "Deathless Guardians",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/269586.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_269586_3d_hd_transparent_20261107_65c0c07328.png"
+          },
+          {
+            "boss_zh": "原初元素",
+            "boss_en": "Primeval Elemental",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/263886.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_263886_3d_hd_transparent_20261113_a8546eff75.png"
+          },
+          {
+            "boss_zh": "聖蛇米洛斯",
+            "boss_en": "Min'loth the Serpent",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/267852.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_267852_3d_hd_transparent_20261107_825f4516a6.png"
+          }
+        ],
+        "notes": "網站無此副本卡片（依34=25+9與已知卡片推定，見README）；首領名與圖片本地齊全，掉落需另行整理（攻略站有loot表）。"
+      },
+      {
+        "dungeon_en": "Krol'dok Stronghold",
+        "dungeon_zh": "克羅多克要塞",
+        "boss_count": 6,
+        "bosses": [
+          {
+            "boss_zh": "碎奴者古羅斯",
+            "boss_en": "Slavecrusher Grox",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/258966.png",
+            "imageUrl": "https://wow.gg/uploads/kroldok_boss_258966_3d_transparent_ba6a225cdb.png"
+          },
+          {
+            "boss_zh": "暮光指揮官札莫克",
+            "boss_en": "Twilight Commander Zarmok",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/258972.png",
+            "imageUrl": "https://wow.gg/uploads/kroldok_boss_258972_3d_transparent_63019ad5d6.png"
+          },
+          {
+            "boss_zh": "馴獸師阿什卡",
+            "boss_en": "Handler Ashka",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/259281.png",
+            "imageUrl": "https://wow.gg/uploads/kroldok_boss_259281_3d_transparent_e0d1fd5d59.png"
+          },
+          {
+            "boss_zh": "納古克",
+            "boss_en": "Nar'gurk",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/258964.png",
+            "imageUrl": "https://wow.gg/uploads/kroldok_boss_258964_3d_transparent_4376a61e2f.png"
+          },
+          {
+            "boss_zh": "Bossman Toof",
+            "boss_en": "Bossman Toof",
+            "boss_zh_source": "missing",
+            "imageUrl_local": "images_complete/264773.png",
+            "imageUrl": "https://wow.gg/uploads/kroldok_boss_264773_3d_transparent_1a472be78a.png"
+          },
+          {
+            "boss_zh": "監工莫格",
+            "boss_en": "Overseer Mugg",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/258968.png",
+            "imageUrl": "https://wow.gg/uploads/kroldok_boss_258968_3d_transparent_d44cd8e9e1.png"
+          }
+        ],
+        "notes": "網站無此副本卡片（依34=25+9與已知卡片推定，見README）；首領名與圖片本地齊全，掉落需另行整理（攻略站有loot表）。"
+      },
+      {
+        "dungeon_en": "Alcaz Prison",
+        "dungeon_zh": "奧卡茲監獄",
+        "boss_count": 5,
+        "bosses": [
+          {
+            "boss_zh": "監督者瑞克斯",
+            "boss_en": "Overseer Wrex",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/255391.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_255391_3d_hd_transparent_20261126_b9561c0d90.png"
+          },
+          {
+            "boss_zh": "卡薩絲小姐",
+            "boss_en": "Tidemistress Ca'zass",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/255997.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_255997_3d_hd_transparent_20261126_782082ca8e.png"
+          },
+          {
+            "boss_zh": "『清潔者』卡特莉娜",
+            "boss_en": "Katerina the Cleaner",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/257016.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_257016_3d_hd_transparent_20261126_714f85a640.png"
+          },
+          {
+            "boss_zh": "審問者",
+            "boss_en": "The Questioner",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/256236.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_256236_3d_hd_transparent_20261126_099a3d1b3f.png"
+          },
+          {
+            "boss_zh": "燃吼",
+            "boss_en": "Blazeroar",
+            "boss_zh_source": "official",
+            "imageUrl_local": "images_complete/255702.png",
+            "imageUrl": "https://cdn.mobalytics.gg/cdn-cgi/image/format=auto,width=665.5347290039062/uploads/images/wowfor/Alcaz%20Prison%20-%20Blazeroar-fa983d3c-cf77-4ade-b12f-737ad45a3d6c.png"
+          }
+        ],
+        "notes": "網站無此副本卡片（依34=25+9與已知卡片推定，見README）；首領名與圖片本地齊全，掉落需另行整理（攻略站有loot表）。"
+      },
+      {
+        "dungeon_en": "Shaper's Terrace",
+        "dungeon_zh": "塑形者露臺",
+        "boss_count": 11,
+        "bosses": [
+          {
+            "boss_zh": "泰坦巨龍",
+            "boss_en": "Titanosaur",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/253201.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_253201_3d_hd_clean_transparent_20261126_106a4eac5d.png"
+          },
+          {
+            "boss_zh": "暴掠龍獵手",
+            "boss_en": "Ravasaur Hunters",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/261811.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_261811_3d_hd_transparent_20261126_290e0a7ba9.png"
+          },
+          {
+            "boss_zh": "雷蹄",
+            "boss_en": "Thunderhoof",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/261812.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_261812_3d_hd_transparent_20261126_ffec4bed6d.png"
+          },
+          {
+            "boss_zh": "毒脊",
+            "boss_en": "Venomridge",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/261813.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_261813_3d_hd_transparent_20261126_a9b9dd98c8.png"
+          },
+          {
+            "boss_zh": "恐角龍母",
+            "boss_en": "Direhorn Matriarch",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/262127.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_262127_3d_hd_transparent_20261126_b4f42d1133.png"
+          },
+          {
+            "boss_zh": "烈火",
+            "boss_en": "Cinder",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/261974.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_261974_3d_hd_transparent_20261126_0329bea27a.png"
+          },
+          {
+            "boss_zh": "奧普國王",
+            "boss_en": "King Op",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/king_op.webp",
+            "imageUrl": "https://mmonster.co/media/ef/bb/93/1794341025/wow-forever-shapers-terrace-king-op-6679b8.webp"
+          },
+          {
+            "boss_zh": "雪爪",
+            "boss_en": "Snowtalon",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/262297.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_262297_3d_hd_transparent_20261126_656af18ca8.png"
+          },
+          {
+            "boss_zh": "霹靂",
+            "boss_en": "Bolt",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/262081.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_262081_3d_hd_transparent_20261126_9182624a7e.png"
+          },
+          {
+            "boss_zh": "翠鱗",
+            "boss_en": "Vitrix",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/272561.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_272561_3d_hd_transparent_20261126_4d6145d945.png"
+          },
+          {
+            "boss_zh": "娜娜亞",
+            "boss_en": "Nanaya",
+            "boss_zh_source": "translated",
+            "imageUrl_local": "images_complete/261809.png",
+            "imageUrl": "https://wow.gg/uploads/forever_boss_261809_3d_hd_transparent_20261126_d27894f3d8.png"
+          }
+        ],
+        "notes": "網站無此副本卡片（依34=25+9與已知卡片推定，見README）；首領名與圖片本地齊全，掉落需另行整理（攻略站有loot表）。"
+      }
+    ],
+    "missing_basis": "推定：網站25張副本卡＝經典副本合併切分（血色修道院4區合1、厄運之槌3區合1、黑石塔上下合1，本地25區→19卡）＋新副本6卡（達拉然城/挖掘場/羅德隆廢墟/索瑞森大廳/黑喉要塞/Manor Mistmantle）。本地9個新副本中其餘4個（沉沒之城/克羅多克要塞/奧卡茲監獄/塑形者露臺）網站應無卡片；上站前請以網站實際卡片清單核對此推定。"
+  },
+  "english_bosses": [
+    {
+      "site_dungeon": "祖爾格拉布",
+      "boss_en": "Edge of Madness",
+      "boss_zh": "瘋狂之緣",
+      "boss_zh_source": "official",
+      "local_boss_en": "Edge of Madness",
+      "imageUrl_local": "images_complete/edge_of_madness.webp",
+      "imageUrl": "https://mmonster.co/media/d2/a5/50/1790437094/mmg-raids-zulgurub-heads-edge-of-madness-922fd8.webp",
+      "drops_status": "event_no_own_loot_table",
+      "notes": "瘋狂之緣是召喚事件（4隻隨機召喚首領），掉落歸召喚出的首領；網站此格0掉落屬正常，建議改繁中名並註明事件性質，或併入召喚首領。"
+    },
+    {
+      "site_dungeon": "熔火之心",
+      "boss_en": "Majordomo Executus",
+      "boss_zh": "管理者埃克索圖斯",
+      "boss_zh_source": "official",
+      "local_boss_en": "Majordomo Executus",
+      "imageUrl_local": "images_complete/12018.webp",
+      "imageUrl": "https://mmonster.co/media/f5/75/f6/1790437089/mmg-raids-molten-core-heads-majordomo-executus-e2c201.webp",
+      "drops_status": "classic_loot_exists",
+      "notes": "經典首領，掉落為經典版參考資料；改繁中名即可，圖片本地有。"
+    },
+    {
+      "site_dungeon": "熔火之心",
+      "boss_en": "The Molten Core",
+      "boss_zh": null,
+      "boss_zh_source": null,
+      "local_boss_en": null,
+      "imageUrl_local": null,
+      "imageUrl": null,
+      "drops_status": "not_a_boss_remove_or_hide",
+      "notes": "這是副本本身、不是首領（本地資料計10隻不含此格）。建議刪除或隱藏此格，不要補圖補掉落。"
+    },
+    {
+      "site_dungeon": "安其拉廢墟",
+      "boss_en": "General Rajaxx",
+      "boss_zh": "拉賈克斯將軍",
+      "boss_zh_source": "official",
+      "local_boss_en": "General Rajaxx",
+      "imageUrl_local": "images_complete/15341.webp",
+      "imageUrl": "https://mmonster.co/media/dd/11/4d/1790437092/mmg-raids-ruins-of-ahnqiraj-heads-rajaxx-89b7e1.webp",
+      "drops_status": "classic_loot_exists",
+      "notes": "經典首領，改繁中名即可。"
+    },
+    {
+      "site_dungeon": "安其拉神廟",
+      "boss_en": "Silithid Royalty",
+      "boss_zh": "異種蠍皇族",
+      "boss_zh_source": "official",
+      "local_boss_en": "Silithid Royalty",
+      "imageUrl_local": "images_complete/15511.webp",
+      "imageUrl": "https://mmonster.co/media/86/ff/a4/1790437092/mmg-raids-temple-of-ahnqiraj-heads-bug-trio-0ab9ff.webp",
+      "drops_status": "classic_loot_exists",
+      "notes": "三隻異種蠍皇族共用一格的遭遇戰，掉落歸此格。"
+    },
+    {
+      "site_dungeon": "安其拉神廟",
+      "boss_en": "Twin Emperors",
+      "boss_zh": "雙子帝王",
+      "boss_zh_source": "official",
+      "local_boss_en": "Twin Emperors",
+      "imageUrl_local": "images_complete/15276.webp",
+      "imageUrl": "https://mmonster.co/media/10/10/d4/1790437093/mmg-raids-temple-of-ahnqiraj-heads-twin-emperors-94049b.webp",
+      "drops_status": "classic_loot_exists",
+      "notes": "雙子帝王共用一格，掉落歸此格。"
+    },
+    {
+      "site_dungeon": "安其拉神廟",
+      "boss_en": "C'thun",
+      "boss_zh": "克蘇恩",
+      "boss_zh_source": "official",
+      "local_boss_en": "C'Thun",
+      "imageUrl_local": "images_complete/15727.webp",
+      "imageUrl": "https://mmonster.co/media/fa/3e/ea/1790437092/mmg-raids-temple-of-ahnqiraj-heads-cthun-eecfa8.webp",
+      "drops_status": "duplicate_of_zh_entry",
+      "notes": "網站已有「克蘇恩」格且有掉落，此英文格疑重複，建議刪除英文格、保留克蘇恩格。"
+    },
+    {
+      "site_dungeon": "納克薩瑪斯",
+      "boss_en": "Four Horsemen",
+      "boss_zh": "四騎士",
+      "boss_zh_source": "official",
+      "local_boss_en": "The Four Horsemen",
+      "imageUrl_local": "images_complete/16064.webp",
+      "imageUrl": "https://mmonster.co/media/ec/52/25/1790437090/mmg-raids-naxxramas-heads-four-horsemen-0e66cd.webp",
+      "drops_status": "classic_loot_exists",
+      "notes": "四騎士共用一格遭遇戰，掉落歸此格。"
+    },
+    {
+      "site_dungeon": "通靈學院",
+      "boss_en": "Kirtonos",
+      "boss_zh": "基爾圖諾斯",
+      "boss_zh_source": "official",
+      "local_boss_en": "Kirtonos the Herald",
+      "imageUrl_local": "images_complete/10506.png",
+      "imageUrl": "https://wow.gg/uploads/forever_boss_10506_3d_hd_transparent_20261107_e178d6ab20.png",
+      "drops_status": "classic_loot_exists",
+      "notes": "全名 Kirtonos the Herald，繁中基爾圖諾斯。"
+    },
+    {
+      "site_dungeon": "通靈學院",
+      "boss_en": "Ras Frostwhisperer",
+      "boss_zh": "萊斯‧霜語",
+      "boss_zh_source": "official",
+      "local_boss_en": "Ras Frostwhisper",
+      "imageUrl_local": "images_complete/10508.png",
+      "imageUrl": "https://wow.gg/uploads/forever_boss_10508_3d_hd_transparent_20261107_aa9f6c2469.png",
+      "drops_status": "classic_loot_exists_spelling_fix",
+      "notes": "網站拼法多一個 er，官方為 Ras Frostwhisper，繁中萊斯‧霜語。"
+    },
+    {
+      "site_dungeon": "斯坦索姆",
+      "boss_en": "Ezra Grimm",
+      "boss_zh": "艾茲拉‧格里姆",
+      "boss_zh_source": "official",
+      "local_boss_en": "Ezra Grimm",
+      "imageUrl_local": "images_complete/11058.png",
+      "imageUrl": "https://wow.gg/uploads/forever_boss_11058_3d_hd_transparent_20261107_dddd8b7ed6.png",
+      "drops_status": "classic_loot_exists",
+      "notes": "經典首領，改繁中名即可。"
+    },
+    {
+      "site_dungeon": "黑石深淵",
+      "boss_en": "Ring of Law",
+      "boss_zh": "秩序競技場",
+      "boss_zh_source": "official",
+      "local_boss_en": "Ring of Law",
+      "imageUrl_local": "images_complete/9027.png",
+      "imageUrl": "https://wow.gg/uploads/forever_boss_9027_3d_hd_transparent_20261107_8d2328de27.png",
+      "drops_status": "event_loot_from_arena_bosses",
+      "notes": "秩序競技場是競技場事件，掉落來自隨機出場的競技場首領；本地有圖。"
+    },
+    {
+      "site_dungeon": "黑石深淵",
+      "boss_en": "The Vault",
+      "boss_zh": "銀行",
+      "boss_zh_source": "official",
+      "local_boss_en": "The Vault",
+      "imageUrl_local": null,
+      "imageUrl": null,
+      "drops_status": "event_room_no_image",
+      "notes": "銀行是開門事件/房間、非單一NPC，本地亦無驗證圖（325隻唯一缺圖），建議用預設圖；掉落為銀行內箱子物品。"
+    },
+    {
+      "site_dungeon": "黑石深淵",
+      "boss_en": "The Seven",
+      "boss_zh": "七賢",
+      "boss_zh_source": "official",
+      "local_boss_en": "The Seven",
+      "imageUrl_local": "images_complete/9039.png",
+      "imageUrl": "https://wow.gg/uploads/forever_boss_9039_3d_hd_transparent_20261107_5165053131.png",
+      "drops_status": "classic_loot_exists",
+      "notes": "七賢共用一格遭遇戰。"
+    },
+    {
+      "site_dungeon": "奧達曼",
+      "boss_en": "The Lost Dwarves",
+      "boss_zh": "失蹤的矮人",
+      "boss_zh_source": "translated",
+      "local_boss_en": "The Lost Dwarves",
+      "imageUrl_local": "images_complete/6906.png",
+      "imageUrl": "https://wow.gg/uploads/forever_boss_6906_3d_hd_20261107_nobg_9e5b2cf7d3.png",
+      "drops_status": "classic_loot_exists",
+      "notes": "三名失蹤矮人共用一格；繁中為暫譯（本地標translated）。"
+    },
+    {
+      "site_dungeon": "達拉然城",
+      "boss_en": "Mana Elemental",
+      "boss_zh": "法力元素",
+      "boss_zh_source": "official",
+      "local_boss_en": "Mana Elemental",
+      "imageUrl_local": "images_complete/246016.png",
+      "imageUrl": "https://wow.gg/uploads/Snimok_ekrana_2026_11_03_035419_Photoroom_16d0def0e0.png",
+      "drops_status": "new_dungeon_loot_online",
+      "notes": "Forever新副本首領，掉落可由攻略站補（wow.gg/mmonster/Icy Veins皆有新副本loot表）。"
+    },
+    {
+      "site_dungeon": "達拉然城",
+      "boss_en": "Mana Wraith",
+      "boss_zh": "法力怨靈",
+      "boss_zh_source": "official",
+      "local_boss_en": "Mana Wraith",
+      "imageUrl_local": "images_complete/mana_wraith.webp",
+      "imageUrl": "https://mmonster.co/media/e1/71/6d/1791669830/wow-forever-city-of-dalaran-mana-wraith-d044c9.webp",
+      "drops_status": "new_dungeon_loot_online",
+      "notes": "同上；本地有圖（mana_wraith.webp），npc_id缺。"
+    },
+    {
+      "site_dungeon": "黑暗深淵",
+      "boss_en": "Geilhast",
+      "boss_zh": "格里哈斯特",
+      "boss_zh_source": "official",
+      "local_boss_en": "Gelihast",
+      "imageUrl_local": "images_complete/6243.png",
+      "imageUrl": "https://wow.gg/uploads/forever_boss_6243_3d_nobg_30f05efe1b.png",
+      "drops_status": "duplicate_spelling_variant",
+      "notes": "Geilhast是Forever客戶端encounter表拼法，實際首領即Gelihast格里哈斯特（掉落Reef Axe/Algae Fists/Cursed Murloc Eye等）。網站若已有格里哈斯特格，此格為重複，建議刪除；若只有此格，改名格里哈斯特並補掉落。"
+    },
+    {
+      "site_dungeon": "黑喉要塞",
+      "boss_en": "黑喉巨獸",
+      "boss_zh": "黑喉巨獸",
+      "boss_zh_source": "official",
+      "local_boss_en": "Blackmaw Behemoth",
+      "imageUrl_local": "images_complete/247207.png",
+      "imageUrl": "https://wow.gg/uploads/forever_boss_247207_3d_hd_transparent_20261126_7320d22860.png",
+      "drops_status": "new_dungeon_loot_online",
+      "notes": "與Clawbert雙人遭遇戰。掉落3件藍裝：Behemoth Bones、Trousers of the Ebon Giant、Blackmaw Chain Belt（Icy Veins/dsgamix攻略，2026-12-07/10）。網站0掉落可直接補這3件，物品繁中需暫譯。"
+    }
+  ],
+  "manor_mistmantle": {
+    "dungeon_en": "Manor Mistmantle",
+    "dungeon_zh": "米斯特曼托莊園",
+    "dungeon_zh_source": "translated",
+    "status": "unannounced_empty_shell",
+    "findings": "Forever客戶端內的5人副本地圖（暮色森林，舊米斯特曼托家族莊園、夜色鎮北方），但暴雪未宣布；live client（1.60.1.70959）無首領、無掉落、無等級範圍、佔位載入畫面、無副本搜尋器條目。網站0首領0掉落是正確狀態，不是資料缺漏；建議保留卡片但標「未開放/資料挖掘」，或先隱藏，勿填猜測首領。",
+    "bosses": [],
+    "drops": [],
+    "sources": [
+      "https://mmonster.co/wow-forever/guides/articles/unannounced-dungeons",
+      "https://wowgoldfarms.com/guides/forever/manor-mistmantle-wow-forever/",
+      "https://forever-codex.com/dungeons/manor-mistmantle/"
+    ]
+  },
+  "item_name_zh_assessment": {
+    "hyjal_barrow_ready": "260件已有繁中名（256暫譯＋4官方）與完整tooltip，可直接上站，見raid_loot_hyjal_barrow_full_zh.json",
+    "official_db": "Forever新增物品在繁中客戶端仍顯示英文名，無官方繁中物品資料庫可整批對照（2026-12-15查證）；經典物品可查Wowhead繁中/x1x.tw等資料庫取得官方名。",
+    "scale_estimate": "新副本9本59首領、每首領約3件藍裝＋小怪掉落，約200件上下；網站經典副本招牌裝備英文名數量未盤點。260件暫譯實作經驗顯示此規模可批次完成，需先建術語表並標暫譯。"
+  },
+  "update_2026_12_21": {
+    "barrow_bosses": "8→9（含Umbrinoth）",
+    "barrow_drops": "55→114",
+    "loot_file": "raid_loot_hyjal_barrow_v2_zh.json",
+    "boss_file": "complete_bosses_v2_local.json",
+    "note": "其餘章節沿用2026-12-16版未改"
+  }
+}

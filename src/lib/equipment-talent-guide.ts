@@ -1,0 +1,32 @@
+import {equipmentClass,type EquipmentSpec} from './equipment-classes';
+const summaries:Record<string,string>={
+ arms:'以雙手武器的重擊為特色，偏向單次攻擊威力與近戰壓制。',
+ fury:'以雙持武器連續攻擊為特色，偏向持續近戰輸出。',
+ protection:'以劍盾承受攻擊為特色，偏向防禦與穩定承傷。',
+ 'paladin-holy':'以神聖法術支援隊友，偏向治療與續航。',
+ 'paladin-protection':'以盾牌與神聖防護承受攻擊，偏向坦克職能。',
+ retribution:'以近戰攻擊搭配神聖力量，偏向近戰輸出。',
+ 'beast-mastery':'以寵物協同作戰為特色，配裝參考遠程輸出屬性。',
+ marksmanship:'以遠程武器射擊為特色，偏向射擊傷害。',
+ 'hunter-survival':'以陷阱、控制與應變為特色，配裝仍以遠程輸出為主。',
+ assassination:'以毒藥與近身攻擊為特色，偏向近戰傷害。',
+ combat:'以正面交鋒與連續武器攻擊為特色，偏向持續近戰輸出。',
+ subtlety:'以潛行、控制與突襲為特色，偏向靈活的近戰玩法。',
+ discipline:'以護盾與治療支援為特色，此方向採治療配裝。',
+ 'priest-holy':'以直接治療隊友為特色，偏向治療量與續航。',
+ shadow:'以暗影法術攻擊為特色，偏向法術輸出。',
+ elemental:'以元素法術攻擊為特色，偏向遠距法術輸出。',
+ enhancement:'以武器攻擊搭配元素力量，偏向近戰輸出。',
+ 'shaman-restoration':'以治療法術支援隊友，偏向治療量與回魔續航。',
+ arcane:'以秘法法術攻擊為特色，偏向法術輸出。',
+ fire:'以火焰法術攻擊為特色，配裝參考法術傷害屬性。',
+ frost:'以冰霜法術與控制為特色，配裝參考法術輸出屬性。',
+ affliction:'以詛咒與持續傷害為特色，偏向法術輸出。',
+ demonology:'以惡魔夥伴與強化自身為特色，配裝參考法術輸出屬性。',
+ destruction:'以直接傷害法術為特色，偏向法術輸出。',
+ balance:'以自然與秘法法術攻擊為特色，偏向法術輸出。',
+ feral:'以野性形態近身作戰為特色，此方向目前採近戰輸出配裝。',
+ 'druid-restoration':'以自然治療支援隊友，偏向治療與續航。',
+};
+const focus=(spec:EquipmentSpec)=>spec.id==='arms'?'力量、雙手武器傷害、命中':spec.id==='fury'?'力量、攻擊強度、命中':spec.role==='tank'?'耐力、護甲、防禦屬性':spec.role==='healer'?'治療加成、智力、回魔':spec.role==='caster'?'法術傷害、智力、命中':spec.role==='ranged'?'敏捷、遠程武器傷害、命中':'力量／敏捷、攻擊強度、命中';
+export function equipmentTalentGuide(classId:number|null|undefined){return (equipmentClass(classId??0)?.specs??[]).map(spec=>({...spec,description:summaries[spec.id]??'依所選天賦職能推薦裝備。',focus:focus(spec)}));}

@@ -1,0 +1,122 @@
+{
+  "dwarf-arms": {
+    "sheet": "/equipment/actions/dwarf-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "dwarf-fury": {
+    "sheet": "/equipment/actions/dwarf-fury.png",
+    "aspect": 0.6666666666666666
+  },
+  "dwarf-protection": {
+    "sheet": "/equipment/actions/dwarf-protection.png",
+    "aspect": 0.6666666666666666
+  },
+  "gnome-arms": {
+    "sheet": "/equipment/actions/gnome-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "gnome-fury": {
+    "sheet": "/equipment/actions/gnome-fury.png",
+    "aspect": 1
+  },
+  "gnome-protection": {
+    "sheet": "/equipment/actions/gnome-protection.png",
+    "aspect": 0.6666666666666666
+  },
+  "high-order-skyborne-arms": {
+    "sheet": "/equipment/actions/high-order-skyborne-arms.png",
+    "aspect": 1
+  },
+  "high-order-skyborne-fury": {
+    "sheet": "/equipment/actions/high-order-skyborne-fury.png",
+    "aspect": 0.6666666666666666
+  },
+  "high-order-skyborne-protection": {
+    "sheet": "/equipment/actions/high-order-skyborne-protection.png",
+    "aspect": 0.6666666666666666
+  },
+  "human-arms": {
+    "sheet": "/equipment/actions/human-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "human-fury": {
+    "sheet": "/equipment/actions/human-fury.png",
+    "aspect": 0.6666666666666666
+  },
+  "human-protection": {
+    "sheet": "/equipment/actions/human-protection.png",
+    "aspect": 0.6666666666666666
+  },
+  "night-elf-arms": {
+    "sheet": "/equipment/actions/night-elf-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "night-elf-fury": {
+    "sheet": "/equipment/actions/night-elf-fury.png",
+    "aspect": 0.6666666666666666
+  },
+  "night-elf-protection": {
+    "sheet": "/equipment/actions/night-elf-protection.png",
+    "aspect": 0.6666666666666666
+  },
+  "orc-arms": {
+    "sheet": "/equipment/actions/orc-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "orc-fury": {
+    "sheet": "/equipment/actions/orc-fury.png",
+    "aspect": 0.6666666666666666
+  },
+  "orc-protection": {
+    "sheet": "/equipment/actions/orc-protection.png",
+    "aspect": 0.6666666666666666
+  },
+  "tauren-arms": {
+    "sheet": "/equipment/actions/tauren-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "tauren-fury": {
+    "sheet": "/equipment/actions/tauren-fury.png",
+    "aspect": 0.6666666666666666
+  },
+  "tauren-protection": {
+    "sheet": "/equipment/actions/tauren-protection.png",
+    "aspect": 0.6666666666666666
+  },
+  "troll-arms": {
+    "sheet": "/equipment/actions/troll-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "troll-fury": {
+    "sheet": "/equipment/actions/troll-fury.png",
+    "aspect": 1
+  },
+  "troll-protection": {
+    "sheet": "/equipment/actions/troll-protection.png",
+    "aspect": 0.6666666666666666
+  },
+  "undead-arms": {
+    "sheet": "/equipment/actions/undead-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "undead-fury": {
+    "sheet": "/equipment/actions/undead-fury.png",
+    "aspect": 0.75
+  },
+  "undead-protection": {
+    "sheet": "/equipment/actions/undead-protection.png",
+    "aspect": 1
+  },
+  "windshaper-skyborne-arms": {
+    "sheet": "/equipment/actions/windshaper-skyborne-arms.png",
+    "aspect": 0.6666666666666666
+  },
+  "windshaper-skyborne-fury": {
+    "sheet": "/equipment/actions/windshaper-skyborne-fury.png",
+    "aspect": 1
+  },
+  "windshaper-skyborne-protection": {
+    "sheet": "/equipment/actions/windshaper-skyborne-protection.png",
+    "aspect": 0.6666666666666666
+  }
+}

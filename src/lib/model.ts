@@ -21,4 +21,4 @@ export function money(value: number) { const copper = Math.ceil(value); return `
 
 export type TradePeriod={marketId:string;itemId:number;auctionType:'commodity'|'item';windowStart:string;windowEnd:string;quantity:number;value:number;avgUnitPrice:number;minUnitPrice:number;maxUnitPrice:number;quantityDecreaseUnits:number;algorithm:string};
 
-export type TradeAverage=Pick<TradePeriod,'avgUnitPrice'|'quantity'|'value'|'windowStart'|'windowEnd'>;
+export type TradeAverage=Pick<TradePeriod,'avgUnitPrice'|'quantity'|'value'|'windowStart'|'windowEnd'>&{activeHours?:number};

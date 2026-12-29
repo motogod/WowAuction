@@ -1,6 +1,47 @@
 import type {Locale} from './locales';
 // Stable source phrases are also used by imported category labels; game item names use official locale data.
 const rows=`
+掉落資料尚未收錄|Loot data not yet recorded|아직 전리품 정보가 등록되지 않았습니다
+
+混合來源|Mixed sources|다양한 출처
+掉落怪物|Dropped by|드롭 몬스터
+
+回到副本介紹|Back to instance details|인스턴스 소개로
+
+全部展開|Expand all|모두 펼치기
+全部收合|Collapse all|모두 접기
+
+暫未收錄|Not yet recorded|아직 등록되지 않음
+
+返回副本列表|Back to instances|인스턴스 목록으로
+首領清單|Boss list|우두머리 목록
+首領|Bosses|우두머리
+額外收錄首領|Additional recorded boss|추가 기록된 우두머리
+件符合物品|matching items|일치하는 아이템
+
+依副本與首領查詢掉落物品；搜尋物品可標示對應的副本與首領。|Browse loot by instance and boss; item searches highlight matching instances and bosses.|인스턴스와 우두머리별 전리품을 확인하고 아이템 검색으로 해당 위치를 찾으세요.
+搜尋所有副本的掉落物品|Search loot across all instances|모든 인스턴스 전리품 검색
+符合的副本|Matching instances|일치하는 인스턴스
+亮框代表搜尋命中，實色代表目前選取|Outlines mark matches; solid color marks the current selection|테두리는 검색 결과, 단색은 현재 선택을 나타냅니다
+地下城|Dungeons|던전
+搜尋副本名稱|Search instance names|인스턴스 이름 검색
+找不到符合條件的副本|No matching instances|일치하는 인스턴스가 없습니다
+適合等級|Recommended level|권장 레벨
+人數|Players|인원
+尚未提供|Not provided|정보 없음
+永恆新增|New in Forever|영원 신규
+開放狀態待確認|Availability unconfirmed|개방 여부 미확인
+掉落確認與掉落率分開標示；經典版參考率不代表永恆實際機率。|Drop confirmation and rates are separate; Classic reference rates may differ in Forever.|드롭 확인 여부와 확률은 별개이며 클래식 참고 확률은 영원의 실제 확률과 다를 수 있습니다.
+搜尋此副本的掉落物品|Search loot in this instance|이 인스턴스 전리품 검색
+首領篩選|Boss filter|우두머리 필터
+全部首領與怪物|All bosses and creatures|모든 우두머리와 몬스터
+其他怪物掉落|Other creature drops|기타 몬스터 전리품
+筆掉落紀錄|drop records|드롭 기록
+筆掉落|drops|드롭
+目前沒有符合條件的掉落紀錄|No matching drop records|일치하는 드롭 기록이 없습니다
+未收錄不代表遊戲內不會掉落。|Missing records do not mean the item cannot drop in game.|기록이 없다고 게임에서 드롭되지 않는 것은 아닙니다.
+掉落率未提供|Drop rate not provided|드롭 확률 정보 없음
+來源提供|Source-reported|출처 제공
 搜尋所有聲望勢力下的獎勵|Search rewards across all reputations|모든 평판 보상 검색
 發亮外框表示搜尋命中，實心底色表示目前查看的勢力。|Glowing outlines mark matches; a solid background marks the faction being viewed.|빛나는 테두리는 검색 결과, 단색 배경은 현재 보고 있는 세력을 나타냅니다.
 找不到符合的聲望獎勵|No matching reputation rewards|일치하는 평판 보상이 없습니다
@@ -367,6 +408,7 @@ motogod19 的貓咪頭像|motogod19’s cat avatar|motogod19의 고양이 프로
 永恆拍賣行|Forever Auction|영원 경매장
 市場總覽|Market overview|시장 개요
 拍賣場|Auction house|경매장
+拍賣場/配方|Auction house/Recipes|경매장/제작법
 拍賣行情|Auction prices|경매 시세
 依伺服器與陣營查詢物品價格。|Browse item prices by server type and faction.|서버 유형과 진영별 아이템 가격을 확인하세요.
 伺服器類型|Server type|서버 유형
@@ -398,6 +440,7 @@ motogod19 的貓咪頭像|motogod19’s cat avatar|motogod19의 고양이 프로
 拍賣中|Available|판매 중
 我的追蹤|My watchlist|관심 목록
 現價|Current price|현재가
+現價載入中…|Loading current price…|현재 가격 불러오는 중…
 點價格設提醒|Click price to set alert|가격을 눌러 알림 설정
 成交均價|Average sale price|평균 거래가
 最後成交|Latest sale|최근 거래
@@ -517,6 +560,14 @@ motogod19 的貓咪頭像|motogod19’s cat avatar|motogod19의 고양이 프로
 市場焦點與熱門交易|Market focus and popular items|시장 주요 품목 및 인기 거래
 焦點商品行情|Featured item|주요 아이템 시세
 熱門交易商品|Most traded items|인기 거래 아이템
+今日天價|Highest prices today|오늘의 최고가
+目前刊登|Current listings|현재 경매
+商品／最低直購單價|Item / lowest buyout per unit|아이템 / 최저 즉시 구매 단가
+目前沒有可直購的刊登商品。|No buyout listings available.|즉시 구매 경매가 없습니다.
+依目前市場各商品最低直購單價排序，並非成交價格。|Ranked by each item's lowest current buyout per unit, not sale prices.|각 아이템의 현재 최저 즉시 구매 단가 순이며 거래 가격이 아닙니다.
+市場熱門商品|Trending market items|시장 인기 아이템
+熱度指數|Activity score|인기도 지수
+依近 24 小時估算成交活躍時數、金額與數量綜合排序，非遊戲內搜尋次數。|Ranked by estimated active trading hours, value and quantity over 24h; not in-game searches.|최근 24시간 추정 거래 활성 시간, 금액 및 수량 기준이며 게임 내 검색 횟수가 아닙니다.
 近 24 小時熱門交易|Most traded in 24h|최근 24시간 인기 거래
 依目前伺服器與陣營的成交數量排序。|Ranked by sale quantity in the selected market.|선택한 시장의 거래 수량 순입니다.
 依拍賣資料估算成交|Sales estimated from data|경매 자료 기반 거래 추정
@@ -556,7 +607,7 @@ motogod19 的貓咪頭像|motogod19’s cat avatar|motogod19의 고양이 프로
 依刊登數量變化、價格與剩餘時間，可能包含撤單；不是實際成交紀錄。|Estimated from listing changes, price and remaining time; cancellations may be included.|등록 수량 변화, 가격, 잔여 시간으로 추정하며 취소된 등록이 포함될 수 있습니다.
 僅顯示真實資料紀錄。連線表示前後有效價格點的變化，不代表中間時段有成交；資料不足時不顯示均線。|Live data only. Lines connect valid price points, not trades during missing periods. Averages require sufficient data.|실제 자료만 표시합니다. 선은 유효 가격점을 연결하며 빈 구간의 거래를 뜻하지 않습니다. 데이터가 충분해야 이동평균을 표시합니다.
 更新失敗，目前顯示上次讀取的快取資料。可按「重新整理」重試。|Update failed. Showing cached data; refresh to retry.|업데이트 실패. 캐시된 데이터를 표시합니다. 새로고침으로 재시도하세요.
-資料已超過 2 小時未更新，交易前請以遊戲內價格為準。|Data is over 2 hours old. Check in-game prices before trading.|데이터가 2시간 이상 지났습니다. 거래 전 게임 내 가격을 확인하세요.
+資料已超過 2 小時未更新，精確價格請以遊戲內當下價格為準。|Data is over 2 hours old. For exact prices, refer to the current in-game prices.|데이터가 2시간 이상 갱신되지 않았습니다. 정확한 가격은 현재 게임 내 가격을 기준으로 확인하세요.
 目前為示範模式，價格與市場均為模擬資料。|Demo mode: prices and markets are simulated.|예시 모드: 가격과 시장은 모의 데이터입니다.
 示範資料|Demo data|예시 데이터
 含示範歷史|Includes demo history|예시 기록 포함
@@ -743,6 +794,7 @@ PvP 消耗品|PvP consumables|PvP 소비용품
 暫時無法取得行情，請稍後重試。|Prices are temporarily unavailable. Please try again.|시세를 일시적으로 불러올 수 없습니다. 다시 시도하세요.
 行情讀取超過 30 秒，請按重新嘗試。|Loading exceeded 30 seconds. Please retry.|불러오는 데 30초를 초과했습니다. 다시 시도하세요.
 官方目前沒有此物品的詳細資料。|Official details for this item are unavailable.|이 아이템의 공식 상세 정보가 없습니다.
+此物品由官方目錄與配方產物補足基本資料；完整物品說明尚未收錄。|Basic details come from the official catalog and recipe output; the full item tooltip is not yet available.|기본 정보는 공식 목록과 제작법 결과에서 가져왔으며, 전체 아이템 설명은 아직 제공되지 않습니다.
 物品介紹暫時無法載入，請稍後重試。|Item details are temporarily unavailable. Please retry.|아이템 정보를 불러올 수 없습니다. 다시 시도하세요.
 物品名稱待補齊|Item name unavailable|아이템 이름 없음
 施法材料|Reagents|재료
@@ -794,6 +846,22 @@ PvP 消耗品|PvP consumables|PvP 소비용품
 點擊商品現價設定到價提醒。|Click an item's current price to set an alert.|아이템의 현재가를 눌러 가격 알림을 설정하세요.
 設定儲存在這個瀏覽器，網頁開啟時會檢查並顯示站內通知。|Saved in this browser. While the page is open, matching prices trigger in-app notifications.|이 브라우저에 저장되며 페이지가 열려 있을 때 조건에 맞는 가격을 사이트 내 알림으로 표시합니다.
 已設定站內提醒，點擊修改|In-app alert enabled. Click to edit.|사이트 내 알림 설정됨. 클릭하여 수정하세요.
+顯示經典版任務／兌換參考|Show Classic quest / exchange references|클래식 퀘스트 / 교환 참고 표시
+參考資料不代表永恆目前已開放|Reference data does not confirm current Forever availability.|참고 자료는 현재 영원에서 획득 가능함을 보장하지 않습니다.
+尚未確認的任務獎勵已隱藏，可開啟上方參考資料開關查看。|Unconfirmed quest rewards are hidden. Enable the reference switch above to view them.|확인되지 않은 퀘스트 보상은 숨겨져 있습니다. 위의 참고 자료 스위치를 켜서 확인하세요.
+任務／兌換條件|Quest / exchange requirements|퀘스트 / 교환 조건
+任務／兌換|Quest / exchange|퀘스트 / 교환
+獎勵來源|Reward source|보상 획득처
+格容器|bag slots|칸 가방
+起可取得| onward|부터 획득 가능
+多件獎勵擇一|Choose one reward|보상 중 하나 선택
+查看兌換條件|View exchange requirements|교환 조건 보기
+任務前置關聯|Related prerequisite quest|관련 선행 퀘스트
+技能需求|Skill requirement|기술 요구 사항
+另有接取條件，請以遊戲內為準|Additional requirements apply; check in game.|추가 조건은 게임 내에서 확인하세요.
+數量與條件為經典版參考，實際取得請以遊戲內為準。|Quantities and requirements are Classic references; verify acquisition in game.|수량과 조건은 클래식 참고 자료이며 게임 내에서 확인하세요.
+無道具需求|No item requirements|요구 아이템 없음
+未收錄|Not recorded|미수록
 `.trim();
 export const messages:Record<string,[string,string]>=Object.fromEntries(rows.split('\n').filter(row=>row.trim().length>0).map(row=>{const [source,en,ko]=row.split('|');return [source,[en,ko]];}));
 const phrases=Object.keys(messages).sort((a,b)=>b.length-a.length);

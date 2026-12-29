@@ -1,0 +1,175 @@
+.dungeon-chips{display:flex;flex-wrap:wrap;gap:6px;min-width:0}
+.dungeon-chip{display:inline-flex;align-items:center;gap:8px;border:1px solid var(--chakra-colors-border);border-radius:999px;padding:7px 12px;font-size:13px;max-width:100%;overflow-wrap:anywhere;cursor:pointer;color:var(--chakra-colors-fg);transition:background .18s,border-color .18s,box-shadow .18s}
+.dungeon-chip small{font-size:11px;opacity:.8;font-variant-numeric:tabular-nums}
+.dungeon-chip:hover{background:var(--chakra-colors-teal-subtle);border-color:var(--chakra-colors-teal-500)}
+.dungeon-chip[data-match=true]{border-color:var(--chakra-colors-teal-500);box-shadow:0 0 0 1px var(--chakra-colors-teal-500)}
+.dungeon-chip[data-dim=true]{opacity:.45}
+.dungeon-chip[aria-pressed=true]{background:#2c7a7b;border-color:#2c7a7b;color:white;opacity:1}
+.dungeon-chip:focus-visible,.dungeon-item:focus-visible{outline:2px solid var(--chakra-colors-teal-500);outline-offset:3px}
+.dungeon-controls{position:sticky;top:var(--site-header-height,56px);z-index:20;border-bottom:1px solid var(--chakra-colors-border);margin-bottom:0}
+/* Cover fractional-pixel rounding between the measured site header and sticky controls. */
+.dungeon-controls::before{content:"";position:absolute;top:-2px;left:0;right:0;height:2px;background:var(--chakra-colors-bg);pointer-events:none}
+.dungeon-bosses{margin-bottom:16px}
+.dungeon-loot{display:grid;grid-template-columns:minmax(0,1fr);gap:12px}
+.dungeon-item{display:grid;grid-template-columns:38px minmax(0,1fr);align-content:start;gap:10px;border:1px solid var(--chakra-colors-border);border-radius:10px;padding:14px;min-width:0;cursor:pointer;transition:background-color .18s,border-color .18s}
+.dungeon-item img{border-radius:5px;object-fit:cover}
+.dungeon-item-details{grid-column:1/-1;overflow-wrap:anywhere}
+@media(min-width:360px){.dungeon-loot{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(min-width:960px){.dungeon-loot{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(min-width:1280px){.dungeon-loot{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(prefers-reduced-motion:reduce){.dungeon-chip,.dungeon-item{transition:none}}
+.dungeon-overview{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:14px}
+.dungeon-cover{position:relative;display:block;isolation:isolate;overflow:hidden;min-height:155px;--dungeon-accent:#718b91;border:1px solid color-mix(in srgb,var(--dungeon-accent) 40%,#393b3b);border-radius:12px;text-align:left;color:#fff3d9;background:#21180f;cursor:pointer;transition:border-color .2s,box-shadow .2s,transform .2s}
+.dungeon-cover-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center;z-index:-3;transition:transform .5s ease}
+.dungeon-cover-shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(12,8,4,.94),rgba(20,12,6,.7) 52%,rgba(12,8,4,.2));z-index:-2}
+.dungeon-cover-content{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:9px;padding:22px;text-shadow:0 1px 4px #000}
+.dungeon-cover-content>small{font-size:10px;font-weight:600;letter-spacing:.16em;color:#e7c783;text-transform:uppercase}
+.dungeon-cover-content>strong,.dungeon-cover-content>h1{font-size:25px;line-height:1.25;font-weight:750;overflow-wrap:anywhere}
+.dungeon-cover-content>span{font-size:12px;color:#e4d8c4}
+.dungeon-cover:hover{border-color:var(--dungeon-accent);box-shadow:0 0 18px color-mix(in srgb,var(--dungeon-accent) 18%,transparent);transform:translateY(-2px)}
+.dungeon-cover:hover .dungeon-cover-art{transform:scale(1.04)}
+.dungeon-cover[data-match=true]{border-color:var(--chakra-colors-teal-500);box-shadow:0 0 0 2px var(--chakra-colors-teal-500)}
+.dungeon-cover[data-dim=true]{opacity:.5}
+.dungeon-cover:focus-visible{outline:2px solid var(--chakra-colors-teal-500);outline-offset:3px}
+.dungeon-cover .dungeon-cover-matches{color:#9df4e6;font-weight:600}
+.dungeon-detail-cover{min-height:175px;cursor:default;animation:dungeon-enter .35s ease both}
+.dungeon-detail-cover:hover{transform:none;box-shadow:none}
+.dungeon-detail-cover .dungeon-cover-content>h1{font-size:32px}
+.dungeon-detail-layout{display:grid;grid-template-columns:270px minmax(0,1fr);gap:22px;align-items:start;animation:dungeon-enter .35s ease both}
+.dungeon-boss-list{display:flex;flex-direction:column;border:1px solid var(--chakra-colors-border);border-radius:10px;overflow:auto;max-height:70dvh;position:sticky;top:calc(var(--site-header-height,56px) + 100px);scrollbar-width:thin;overscroll-behavior:contain}
+.dungeon-boss-row{display:flex;align-items:center;gap:9px;min-height:65px;padding:9px 10px;text-align:left;border-bottom:1px solid var(--chakra-colors-border);cursor:pointer;transition:background .18s}
+.dungeon-boss-row:last-child{border-bottom:0}
+.dungeon-boss-row:hover,.dungeon-boss-row[aria-pressed=true]{background:var(--chakra-colors-teal-subtle);color:var(--chakra-colors-teal-fg)}
+.dungeon-boss-row[data-match=true]{box-shadow:inset 0 0 0 1px var(--chakra-colors-teal-500)}
+.dungeon-boss-row:focus-visible{outline:2px solid var(--chakra-colors-teal-500);outline-offset:-2px}
+.dungeon-boss-number{font-size:12px;font-variant-numeric:tabular-nums;width:18px;flex-shrink:0;color:var(--chakra-colors-fg-muted)}
+.dungeon-boss-name,.dungeon-boss-row>strong{flex:1;min-width:0;font-size:13px;font-weight:600;overflow-wrap:anywhere}
+.dungeon-boss-row small{font-size:11px;color:var(--chakra-colors-fg-muted)}
+.dungeon-boss-name>small{display:block;margin-top:4px;font-weight:400}
+.dungeon-portrait{display:flex;align-items:center;justify-content:center;width:42px;height:42px;flex-shrink:0;background:var(--chakra-colors-bg-muted);border:1px solid var(--chakra-colors-border);border-radius:50%;overflow:hidden;color:var(--chakra-colors-fg-muted)}
+.dungeon-portrait img{width:100%;height:100%;object-fit:cover}
+.dungeon-boss-loot{min-width:0}
+.dungeon-boss-loot .dungeon-loot{grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr))}
+@keyframes dungeon-enter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:767px){.dungeon-detail-layout{grid-template-columns:minmax(0,1fr);gap:16px}.dungeon-boss-list{position:static;max-height:320px}.dungeon-boss-loot .dungeon-loot{grid-template-columns:repeat(2,minmax(0,1fr))}.dungeon-cover-content{padding:20px}.dungeon-cover-content>strong{font-size:23px}.dungeon-detail-cover .dungeon-cover-content>h1{font-size:28px}}
+@media(max-width:359px){.dungeon-boss-loot .dungeon-loot{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.dungeon-cover,.dungeon-cover-art,.dungeon-boss-row{transition:none}.dungeon-detail-cover,.dungeon-detail-layout{animation:none}}
+.dungeon-level-group{margin-top:24px}
+.dungeon-level-heading{position:sticky;top:var(--site-header-height,56px);z-index:10;padding:12px 0;background:var(--chakra-colors-bg);overflow:clip}
+.dungeon-level-heading-content{display:flex;align-items:center;gap:12px;animation:dungeon-level-enter 480ms cubic-bezier(.22,1,.36,1) both}
+.dungeon-level-heading-content::after{content:"";height:1px;flex:1;background:var(--chakra-colors-border)}
+@keyframes dungeon-level-enter{from{opacity:0;transform:translateX(60px)}to{opacity:1;transform:translateX(0)}}
+@media(prefers-reduced-motion:reduce){.dungeon-level-heading-content{animation:none}}
+.dungeon-portrait{position:relative}
+.dungeon-portrait[data-kind=headshot] img{object-fit:contain;transform:scale(1.15);transform-origin:50% 45%}
+.dungeon-portrait[data-kind=model] img{position:absolute;width:110px;height:110px;max-width:none;left:50%;top:-4px;transform:translateX(-50%);object-fit:cover;object-position:50% 0%}
+.dungeon-boss-cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));align-items:start;gap:18px;min-width:0;overflow-anchor:none}
+.dungeon-boss-card{container:boss-loot / inline-size;border:1px solid var(--chakra-colors-border);border-radius:12px;min-width:0;background:var(--chakra-colors-bg);transition:border-color .2s,box-shadow .2s}
+.dungeon-boss-card[data-selected=true]{border-color:var(--chakra-colors-teal-500);box-shadow:0 0 0 1px var(--chakra-colors-teal-500)}
+.dungeon-boss-card-header{display:flex;align-items:center;gap:10px;padding:14px 16px;border-bottom:1px solid var(--chakra-colors-border);border-radius:12px 12px 0 0;background:var(--chakra-colors-bg-subtle)}
+.dungeon-boss-card[data-selected=true] .dungeon-boss-card-header{background:var(--chakra-colors-teal-subtle)}
+.dungeon-boss-card-items{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;padding:14px}
+@media(max-width:767px){.dungeon-boss-card-items{grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:8px}.dungeon-boss-card-header{padding:12px;gap:8px}.dungeon-boss-card-header .dungeon-portrait{width:36px;height:36px}.dungeon-boss-card-header .dungeon-boss-number{width:14px}}
+@media(max-width:359px){.dungeon-boss-card-items{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){.dungeon-boss-card{transition:none}}
+.dungeon-drop-list{display:flex;flex-direction:column}
+.dungeon-drop-row:not(:last-child){border-bottom:1px solid var(--chakra-colors-border)}
+.dungeon-drop-heading{display:flex;align-items:center;gap:4px;padding:4px 10px;transition:background-color .18s}
+.dungeon-drop-heading:hover{background:var(--chakra-colors-teal-subtle)}
+.dungeon-drop-summary{display:flex;align-items:center;gap:10px;flex:1;min-width:0;padding:6px 2px;text-align:left;cursor:pointer}
+.dungeon-drop-summary>img{width:34px;height:34px;flex-shrink:0;border-radius:4px;object-fit:cover}
+.dungeon-drop-name{min-width:0;flex:1;overflow-wrap:anywhere}
+.dungeon-drop-rate{flex-shrink:0;margin-left:auto}
+.dungeon-drop-summary:focus-visible{outline:2px solid var(--chakra-colors-teal-500);outline-offset:2px;border-radius:4px}
+.dungeon-drop-properties{padding:14px 16px 18px;border-top:1px solid var(--chakra-colors-border);background:var(--chakra-colors-bg-subtle)}
+@media(max-width:767px){.dungeon-drop-rate{display:none}.dungeon-drop-heading{padding:4px 8px}.dungeon-drop-properties{padding:12px}}
+@media(prefers-reduced-motion:reduce){.dungeon-drop-heading{transition:none}.dungeon-drop-heading svg,.dungeon-boss-card-header svg{transition:none!important}.dungeon-drop-row [data-state]{animation-duration:0ms!important}}
+
+.dungeon-drop-properties p{overflow-wrap:anywhere}
+@container boss-loot (max-width:520px){
+ .dungeon-drop-summary{display:grid;grid-template-columns:34px minmax(0,1fr);column-gap:10px;row-gap:2px}
+ .dungeon-drop-summary>img{grid-column:1;grid-row:1/3;align-self:start}
+ .dungeon-drop-name{grid-column:2}
+ .dungeon-drop-rate{display:block;grid-column:2;margin-left:0;white-space:normal;overflow-wrap:anywhere}
+}
+.dungeon-boss-cards[data-masonry=true]{display:block;position:relative}
+
+/* Quiet boss headings keep emphasis on names and the loot below them. */
+.dungeon-boss-card{border-radius:8px}
+.dungeon-boss-card-header{min-height:64px;background:#f7f8fa;border-bottom-color:#e0e5eb;border-radius:8px 8px 0 0;gap:10px;padding:10px 14px}
+.dungeon-boss-card-header .dungeon-boss-title-name{font-size:15px;font-weight:600;line-height:1.4;color:#273545;overflow-wrap:anywhere}
+.dungeon-boss-card-header .dungeon-boss-title-count{color:#75808d;font-size:11px;margin-top:2px}
+.dungeon-boss-card-header .dungeon-portrait{width:36px;height:36px;border-radius:6px;border-color:#d7dee6;background:#edf0f4;color:#75808d}
+.dark .dungeon-boss-card-header{background:#202328;border-bottom-color:#353b44}
+.dark .dungeon-boss-card-header .dungeon-boss-title-name{color:#dde5ed}
+.dark .dungeon-boss-card-header .dungeon-boss-title-count{color:#9ca6b3}
+.dark .dungeon-boss-card-header .dungeon-portrait{background:#181c21;border-color:#3c4550;color:#9ca6b3}
+.dungeon-boss-card[data-selected=true] .dungeon-boss-card-header{background:#edf3f8;border-bottom-color:#c8d9e7}
+.dungeon-boss-card[data-selected=true] .dungeon-boss-title-name{color:#273545}
+.dark .dungeon-boss-card[data-selected=true] .dungeon-boss-card-header{background:#242e39;border-bottom-color:#465c70}
+.dark .dungeon-boss-card[data-selected=true] .dungeon-boss-title-name{color:#dde5ed}
+.dungeon-boss-card-header .dungeon-boss-toggle{color:#7a8591;border-radius:4px;transition:color 150ms ease,background-color 150ms ease}
+.dungeon-boss-card-header .dungeon-boss-toggle:hover{color:#386b91;background:#386b910d}
+.dark .dungeon-boss-card-header .dungeon-boss-toggle{color:#9ca6b3}
+.dark .dungeon-boss-card-header .dungeon-boss-toggle:hover{color:#b5d3e9;background:#8bb9db12}
+@media(max-width:767px){.dungeon-boss-card-header{padding:10px 12px;gap:9px}}
+/* Each masonry column keeps its current boss visible below the shared filters. */
+.dungeon-boss-card-header{position:sticky;top:calc(var(--site-header-height,56px) + var(--dungeon-controls-height,56px));z-index:2}
+.dungeon-boss-card-header[data-pinned=true]{border-top-left-radius:0;border-top-right-radius:0}
+/* Opaque backing closes the rounded corners while the header sticks over scrolled loot. */
+.dungeon-boss-card-header::before,.dungeon-boss-card-header::after{content:"";position:absolute;pointer-events:none;z-index:-1}
+.dungeon-boss-card-header::before{inset:-1px -1px 0;background:var(--chakra-colors-bg)}
+.dungeon-boss-card-header::after{inset:0;border-radius:inherit;background:inherit}
+
+.dungeon-filter-grid{display:grid;grid-template-columns:160px auto auto minmax(0,1fr) auto;grid-template-areas:"boss count badge quality back" "type type type type type";align-items:center;gap:12px}
+.dungeon-primary-select{grid-area:boss;min-width:0}
+.dungeon-filter-count{grid-area:count}
+.dungeon-filter-context{grid-area:badge;min-width:0}
+.dungeon-filter-back{grid-area:back;justify-self:end}
+.dungeon-filter-quality{grid-area:quality;justify-self:end}
+.dungeon-filter-type{grid-area:type;justify-self:end}
+@media(max-width:767px){.dungeon-filter-grid{grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"boss back" "count count" "quality quality" "type type";gap:10px}.dungeon-filter-context{display:none}.dungeon-filter-quality{justify-self:start}.dungeon-primary-select{max-width:160px}}
+@media(min-width:768px) and (max-width:1100px){.dungeon-filter-grid{grid-template-columns:160px minmax(0,1fr) auto;grid-template-areas:"boss count back" "badge quality quality" "type type type"}}
+.dungeon-name-search{flex:1;min-width:0}
+@media(max-width:767px){.dungeon-name-search{flex:0 0 100%;width:100%;min-width:0}.dungeon-filter-back{display:block;min-width:0;z-index:1}.dungeon-filter-back button{white-space:nowrap}}
+.dungeon-drop-source-details{font-size:12px;margin-top:10px;color:var(--chakra-colors-fg-muted)}
+.dungeon-drop-source-details summary{cursor:pointer}
+.dungeon-drop-source-details>div{max-height:220px;overflow:auto;margin-top:6px;overscroll-behavior:contain}
+
+/* Supplemental transparent full-body renders should stay inside the portrait, without headshot cropping. */
+.dungeon-portrait[data-kind=render] img{position:static;width:100%;height:100%;max-width:100%;transform:none;object-fit:contain;object-position:center}
+
+/* Match the surrounding panel instead of a separate black level-title strip. */
+.dungeon-search-panel {--dungeon-heading-surface:#fff;}
+html.dark .dungeon-search-panel {--dungeon-heading-surface:#1b1c20;}
+.dungeon-level-heading {
+  top:calc(var(--site-header-height,56px) - 1px);
+  background:var(--dungeon-heading-surface,var(--hero-page-color));
+  overflow:visible;
+}
+.dungeon-level-heading::before,
+.dungeon-level-heading::after {
+  content:'';position:absolute;left:-1px;right:-1px;pointer-events:none;
+  background:var(--dungeon-heading-surface,var(--hero-page-color));
+}
+.dungeon-level-heading::before {top:-3px;height:4px;}
+.dungeon-level-heading::after {bottom:-12px;height:12px;}
+
+/* Content filters are quieter than the primary navigation. */
+.dungeon-kind-tabs button{background:transparent;color:#596674;border:1px solid transparent;border-radius:5px;font-weight:500;box-shadow:none;transition:background-color 160ms ease,color 160ms ease;}
+.dungeon-kind-tabs button:hover{background:rgba(83,112,137,.08);color:#354d62;}
+.dungeon-kind-tabs button[aria-pressed=true],.dungeon-kind-tabs button[aria-pressed=true]:hover{background:transparent;color:#fff;}
+.dungeon-kind-tabs .dungeon-kind-count{opacity:.65;font-weight:400;font-variant-numeric:tabular-nums;}
+.dungeon-kind-tabs button[aria-pressed=true] .dungeon-kind-count{opacity:.78;}
+.dungeon-kind-tabs button:focus-visible{outline:2px solid #83a8c4;outline-offset:2px;}
+html.dark .dungeon-kind-tabs button{color:#adb8c5;}
+html.dark .dungeon-kind-tabs button:hover{background:rgba(131,159,183,.08);color:#d0d9e2;}
+html.dark .dungeon-kind-tabs button[aria-pressed=true],html.dark .dungeon-kind-tabs button[aria-pressed=true]:hover{background:transparent;color:#f4f7fa;}
+@media(prefers-reduced-motion:reduce){.dungeon-kind-tabs button{transition:none;}}
+
+.dungeon-kind-tabs{position:relative;isolation:isolate;}
+.dungeon-kind-tabs button{position:relative;z-index:1;}
+.dungeon-kind-tabs .filter-moving-topic{position:absolute;left:0;top:0;z-index:0;pointer-events:none;opacity:0;border-radius:5px;background:#47677f;transition:transform 320ms cubic-bezier(.22,1,.36,1),width 320ms cubic-bezier(.22,1,.36,1),height 320ms ease;}
+.dungeon-kind-tabs .filter-moving-topic[data-ready=true]{opacity:1;}
+html.dark .dungeon-kind-tabs .filter-moving-topic{background:#35536a;}
+@media(prefers-reduced-motion:reduce){.dungeon-kind-tabs .filter-moving-topic{transition:none;}}

@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {buildRecipeList,filterRecipeList,withRecipeSources} from '../src/lib/recipe-list';
+import {supplementRecipeBookReagents} from '../src/lib/recipe-book-reagents';
 import type {CraftingCatalog} from '../src/lib/crafting';
 import type {GrowthCatalog} from '../src/lib/growth-catalog';
 
@@ -53,6 +54,24 @@ test('book-only data works without a crafting catalog; no fabricated skill from 
  assert.equal(result.recipes.find(row=>row.book?.id===12)?.itemLevel,60);
  assert.equal(result.booksComplete,false);
  assert.deepEqual(buildRecipeList(null,null,[],'en').recipes,[]);
+});
+test('verified enchant formula without a crafted item shows its official reagents',()=>{
+ const formula={id:274401,n:'公式：附魔護腕 - 強效法術能量',c:9,sc:8,rs:[333,300],il:1};
+ const result=buildRecipeList(null,{...catalog,items:[formula]},[],'zh-TW');
+ const row=result.recipes.find(recipe=>recipe.book?.id===274401);
+ assert.equal(row?.profession,'附魔');
+ assert.deepEqual(row?.reagents.map(reagent=>[reagent.item.id,reagent.quantity]),[[16203,3],[16204,9],[12808,12],[8831,2]]);
+});
+test('remote recipe response gains verified materials without replacing existing ones',()=>{
+ const local=buildRecipeList(null,{...catalog,items:[{id:274401,n:'Formula: Enchant Bracer - Greater Spellpower',c:9,sc:8,rs:[333,300]}]},[],'zh-TW');
+ const remote={...local,recipes:local.recipes.map(recipe=>({...recipe,reagents:[]}))};
+ const updated=supplementRecipeBookReagents(remote);
+ assert.deepEqual(updated.recipes[0].reagents.map(entry=>entry.quantity),[3,9,12,2]);
+ assert.deepEqual(supplementRecipeBookReagents(updated).recipes[0].reagents,updated.recipes[0].reagents);
+});
+test('another enchant formula uses its own verified material quantity',()=>{
+ const remote=buildRecipeList(null,{...catalog,items:[{id:16251,n:'Formula: Enchant Bracer - Superior Stamina',c:9,sc:8,rs:[333,300]}]},[],'zh-TW');
+ assert.deepEqual(remote.recipes[0].reagents.map(({item,quantity})=>[item.id,quantity]),[[16204,15]]);
 });
 
 test('quality filtering follows the displayed book, supports multiple qualities, and retains unknowns only in all',()=>{

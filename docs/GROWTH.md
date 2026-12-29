@@ -86,3 +86,17 @@ NODE_USE_SYSTEM_CA=1 npm run sync:reputations
 - 若要重建：既有 `.data/source-import` 的固定 revision SQL、`upstream.json`、授權及名稱參照檔，還有 `.data/multilang-cache`
 
 資料來源：CMaNGOS Classic DB（依補充檔 source.revision）、Blizzard 官方 API；少量門檻交叉核對：https://wowamobi.com/sets?v=rep 。保留既有 CMaNGOS／名稱資料授權檔及其來源，補充檔不移除原資料的來源聲明。
+
+## 專業商人聲望販售補充（2026-12-11）
+
+聲望頁除了物品本身的 `rep` 與既有 ranks，也讀取 `src/data/reputation-vendor-reference.json` 的商人販售參考。來源是本機 DungeonsForever 2.2.48 `Sources.lua` 的 `vendorOffers`，並保存來源檔 SHA-256、商人位置與物品繁中名稱。重建指令：
+
+```sh
+python3 jobs/reputation-data/extract-vendor-reference.py /path/to/DungeonsForeverProf/Data
+```
+
+僅納入明確聲望條件，或白名單貿易營地商人以 Merchant's Favor（currency 3402）販售的物品。不以商人的折扣聲望 faction 推測整間商店都是聲望獎勵，不捲入一般金幣商品；不複製缺少 catalog 本體的物品，不匯入資料庫，也不改寫 catalog 或原有聲望參考快取。無法完整表示的複合成本與額外條件不採用。輸出中的 skipped 保存缺物品本體的候選項（250996，兩個陣營商人）。
+
+商人條件 `minStanding` 為 1–8，轉為本站 0–7；未提供者為 -1，不視為中立。灰熊藥劑配方 250387 的尊敬門檻另以 https://www.azebott.com/recipe/1250800-elixir-of-the-grizzly 交叉核對，兩陣營各需 240 商人貢獻點；其餘不憑價格或專業技能等級推測聲望。現有明確門檻及既有翻譯優先，插件只補缺。補入紀錄標示商人販售參考，不冒稱官方／實測確認。
+
+貨幣 ID 與物品 ID 分開處理。以貨幣購買時不用物品 API 的一般 purchase_price 冒充實際金幣售價；商品卡顯示貨幣成本及對應販售者，商人清單各自保留位置。參考資料不保證完整現行庫存，實際售價與可購條件仍以遊戲內為準。

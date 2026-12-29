@@ -10,3 +10,13 @@ test('global reward search finds all matching factions without combining selecte
  assert.equal(matchesReputationReward(reward,'1'),true);
  assert.deepEqual([...reputationSearchCounts(factions,'')],[[10,2],[20,1],[30,1]]);
 });
+
+test('global counts and individual rewards ignore punctuation, whitespace and width like auction search',()=>{
+ const item={id:13494,name:'配方：強效火焰防護藥水',english:'Recipe: Greater Fire Protection Potion'};
+ for(const term of ['配方強效','配方 強效','配方:強效','ＲＥＣＩＰＥ ＧＲＥＡＴＥＲ']){
+  assert(matchesReputationReward(item,term),term);
+  assert.equal(reputationSearchCounts([{id:529,rewards:[item]}],term).get(529),1);
+ }
+ assert(!matchesReputationReward(item,'配方強效冰霜'));
+ assert(!matchesReputationReward(item,'：'));
+});

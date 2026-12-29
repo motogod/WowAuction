@@ -100,3 +100,12 @@
 }
 .recipe-profession-button:focus-visible{outline:2px solid var(--profession-color);outline-offset:3px}
 @media(prefers-reduced-motion:reduce){.recipe-profession-button,.recipe-profession-art{transition:none}}
+.recipe-profession-button[data-search-match=true]{border-color:var(--profession-color);background:color-mix(in srgb,var(--profession-color) 20%,var(--chakra-colors-bg));box-shadow:0 0 0 1px color-mix(in srgb,var(--profession-color) 65%,transparent),0 0 16px color-mix(in srgb,var(--profession-color) 38%,transparent)}
+.recipe-profession-button[data-search-match=true] .recipe-profession-art{opacity:.75;filter:brightness(1.18)}
+.recipe-profession-button[data-search-match=true][aria-pressed=true]{background:var(--profession-color)}
+.recipe-profession-options [role=status]{padding:5px 9px;border-radius:4px;line-height:1.5}
+.dark .recipe-profession-options:has([data-search-match=true]) .recipe-profession-button[data-search-match=false]{opacity:.58}
+.dark .recipe-profession-button[data-search-match=true]{border-color:#67e8f9;background:color-mix(in srgb,var(--profession-color) 33%,#172938);box-shadow:inset 0 0 0 1px #a5f3fc99,0 0 0 1px #67e8f9,0 0 15px #22d3ee88;color:#f0fdff}
+.dark .recipe-profession-button[data-search-match=true] .recipe-profession-count{opacity:1;color:#a5f3fc;font-weight:700}
+.dark .recipe-profession-button[data-search-match=true][aria-pressed=true]{background:var(--profession-color);box-shadow:inset 0 0 0 1px #ffffff99,0 0 0 2px #67e8f9,0 0 18px #22d3eeaa}
+.dark .recipe-profession-button[data-search-match=true][aria-pressed=true] .recipe-profession-count{color:#fff}

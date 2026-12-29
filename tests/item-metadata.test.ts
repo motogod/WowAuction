@@ -23,3 +23,18 @@ test('missing English translation does not replace a valid Forever name with a C
  }};
  const item=await resolveItem(client,2915);assert.equal(item.name,'永恆名稱');assert.equal(item.nameSource,'forever');assert.equal(item.english,'');
 });
+test('missing item endpoint still preserves independently available official media',async()=>{
+ const client:Parameters<typeof resolveItem>[0]={region:'tw',async get(path){
+ if(path.includes('/media/'))return {modified:null,data:{assets:[{key:'icon',value:'https://render.worldofwarcraft.com/forever-tw/icons/56/133047.jpg'}]}};
+ throw new BlizzardError(404,path);
+ }};
+ const item=await resolveItem(client,278991);
+ assert.equal(item.nameSource,'missing');assert.equal(item.icon,'https://render.worldofwarcraft.com/forever-tw/icons/56/133047.jpg');
+});
+test('English-only items retain their translations, quality and independent icon',async()=>{
+ const client:Parameters<typeof resolveItem>[0]={region:'tw',async get(path,_kind,_locale,version){
+ if(version==='classic1x')throw new BlizzardError(404,path);
+ return {modified:null,data:path.includes('/media/')?{assets:[{key:'icon',value:'https://example.com/item.jpg'}]}:{name:{en_US:'New Item'},quality:{type:'RARE'},item_class:{id:7,name:'商品'},item_subclass:{id:1,name:'零件'}}};
+ }};
+ const item=await resolveItem(client,999999);assert.equal(item.english,'New Item');assert.equal(item.localized?.en?.name,'New Item');assert.equal(item.quality,'RARE');assert.equal(item.icon,'https://example.com/item.jpg');assert.equal(item.nameSource,'missing');
+});

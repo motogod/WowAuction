@@ -1,0 +1,11 @@
+[Unit]
+Description=Verify and retain WowAuction market history
+After=docker.service
+Requires=docker.service
+
+[Service]
+Type=oneshot
+User=linuxuser
+WorkingDirectory=/home/linuxuser/WowAuction
+ExecStart=/bin/bash jobs/run-market-retention.sh
+TimeoutStartSec=3h

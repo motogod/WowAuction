@@ -1,0 +1,3 @@
+export function EquipmentCandidateSkeleton({count=4}:{count?:number}){
+ return <div className="eq-candidate-skeleton-list" role="status" aria-label="正在更新候選裝備"><span className="eq-loading-label">正在更新候選裝備…</span><div aria-hidden="true">{Array.from({length:count},(_,index)=><div className="eq-candidate-skeleton" key={index}><div className="eq-skeleton-heading"><span className="eq-skeleton-block eq-skeleton-icon"/><div><span className="eq-skeleton-block eq-skeleton-name"/><span className="eq-skeleton-block eq-skeleton-caption"/></div><span className="eq-skeleton-block eq-skeleton-action"/></div><span className="eq-skeleton-block eq-skeleton-stats"/><span className="eq-skeleton-block eq-skeleton-source"/></div>)}</div></div>;
+}

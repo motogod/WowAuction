@@ -1,0 +1,4 @@
+Game artwork: Blizzard Entertainment. Source: ForeverDB.net dungeon pages and loading/NPC images.
+https://foreverdb.net/about#data-sources-and-licences
+Parsed roster-to-portrait associations retain ForeverDB attribution (GPL-3.0). See .data/growth/dungeon-art.json for source URLs.
+Additional game Dungeon Journal headshots: Blizzard Entertainment artwork, delivered by Wowhead/ZAM (https://wow.zamimg.com/images/wow/journal/). Exact per-image URLs and check times are preserved in .data/growth/dungeon-art.json portraitSources. These images are visual references; Forever gameplay data is unchanged.

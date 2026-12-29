@@ -5,8 +5,8 @@ type Point={x:number;y:number};
 function curve(a:Point,b:Point,c:Point,d:Point,t:number):Point{
  const u=1-t;return {x:u*u*u*a.x+3*u*u*t*b.x+3*u*t*t*c.x+t*t*t*d.x,y:u*u*u*a.y+3*u*u*t*b.y+3*u*t*t*c.y+t*t*t*d.y};
 }
-export function watchParticles(source:HTMLElement|DOMRectReadOnly,glyph?:'star'|'bell'):()=>void{
- const target=document.querySelector<HTMLElement>('[data-scope="watch"]');
+export function watchParticles(source:HTMLElement|DOMRectReadOnly,glyph?:'star'|'bell',destinationTarget?:HTMLElement):()=>void{
+ const target=destinationTarget??document.querySelector<HTMLElement>('[data-scope="watch"]');
  if(!target||window.matchMedia('(prefers-reduced-motion: reduce)').matches)return ()=>{};
  while(activeEffects.size>=3)activeEffects.values().next().value?.();
  const group=target.parentElement;

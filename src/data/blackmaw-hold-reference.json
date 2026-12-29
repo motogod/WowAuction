@@ -1,0 +1,106 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-11T04:25:16.588701+00:00",
+  "sourceFiles": {
+    "Data_InstanceMap.lua": "49f75107683a2f46b9b8b1db6a95f58eee27ec3e7fe633f8a2d3e58dbd187e8d",
+    "Data_Dungeons.lua": "7b8c35d6de4eefae2723a757cb439c30fac57599a99d4958621e7ecdff4196fb",
+    "Data_DungeonLoot.lua": "7c9455f63f49e084301c5066676d45737fe7025abb4410e4c42db0a8e94aba4a"
+  },
+  "sourceUrl": "https://forevermastery.com/en/dungeons/blackmaw-hold",
+  "dungeons": [
+    {
+      "id": 2974,
+      "n": "Blackmaw Hold",
+      "kind": "dungeon",
+      "status": "forever",
+      "new": true,
+      "players": 5,
+      "range": [
+        55,
+        60
+      ],
+      "bosses": [
+        "Withermaw",
+        "Impaan the Imprisoner",
+        "Elder Shaman Bloodmane",
+        "Bonesnout the Unbroken",
+        "Varrox Bleakhoof",
+        "Blackmaw Behemoth",
+        "Unbound Spirit"
+      ],
+      "bossEntries": [
+        {
+          "name": "Withermaw",
+          "id": 247195,
+          "zhTW": "枯萎之喉"
+        },
+        {
+          "name": "Impaan the Imprisoner",
+          "id": 247206,
+          "zhTW": "『小鬼禁錮者』鬼潘"
+        },
+        {
+          "name": "Elder Shaman Bloodmane",
+          "id": 247209,
+          "zhTW": "薩滿長老血鬃"
+        },
+        {
+          "name": "Bonesnout the Unbroken",
+          "id": 247198,
+          "zhTW": "『不屈者』骨鼻"
+        },
+        {
+          "name": "Varrox Bleakhoof",
+          "id": 247234,
+          "zhTW": "瓦洛仕‧荒蹄"
+        },
+        {
+          "name": "Blackmaw Behemoth",
+          "id": 247207,
+          "zhTW": "黑喉巨獸"
+        },
+        {
+          "name": "Unbound Spirit",
+          "id": 247231,
+          "zhTW": "無縛之靈"
+        }
+      ],
+      "sourceUrl": "https://forevermastery.com/en/dungeons/blackmaw-hold",
+      "rosterReference": "community-reference",
+      "checkedAt": "2026-12-11T04:25:16.588701+00:00"
+    }
+  ],
+  "otherCreatures": [
+    {
+      "id": 247996,
+      "name": "Clawbert",
+      "zhTW": "克勞伯特"
+    },
+    {
+      "id": 269104,
+      "name": "Moontouched Wanderer",
+      "zhTW": "月光漫步者"
+    },
+    {
+      "id": 269111,
+      "name": "Gortek the Apprentice",
+      "zhTW": "學徒戈泰克"
+    },
+    {
+      "id": 247412,
+      "name": "Mopes",
+      "zhTW": "莫普斯"
+    },
+    {
+      "id": 250034,
+      "name": "Tunnelweb Matriarch",
+      "zhTW": "洞網蜘蛛母"
+    },
+    {
+      "id": 269151,
+      "name": "Sabella No-Eyes",
+      "zhTW": "無眼薩貝拉"
+    }
+  ],
+  "notice": "Only existing catalog drop records are linked by exact NPC ID. No new item, drop chance, or availability evidence is imported. Other creatures are grouped separately from the seven main bosses. Chinese names are supplied community references."
+}

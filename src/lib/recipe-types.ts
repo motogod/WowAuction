@@ -7,7 +7,8 @@ export function recipeType(recipe:RecipeEntry):{id:string;label:string}{
  const item=recipe.craftedItem,c=item?.classification;
  if(!item||!c)return {id:'unknown',label:'未分類'};
  const slot=c.classId===4&&accessorySlots.has(c.inventoryType??'')?`:${c.inventoryType}`:'';
- return {id:`${c.classId}:${c.subclassId}${slot}`,label:craftingType(item)};
+ const label=craftingType(item);
+ return {id:label==='其他'?'other':`${c.classId}:${c.subclassId}${slot}`,label};
 }
 export function matchesRecipeType(recipe:RecipeEntry,selected:string):boolean{return selected==='all'||recipeType(recipe).id===selected;}
 export function recipeTypeOptions(recipes:RecipeEntry[]):RecipeTypeOption[]{

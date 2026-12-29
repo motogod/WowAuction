@@ -4,6 +4,7 @@
   "private": true,
   "scripts": {
     "dev": "next dev --webpack",
+    "dev:remote": "node --use-system-ca node_modules/next/dist/bin/next dev --webpack",
     "build": "next build --webpack",
     "start": "next start",
     "typecheck": "tsc --noEmit",
@@ -11,6 +12,7 @@
     "db:setup": "node --env-file=.env.local --import tsx jobs/setup-db.ts",
     "sync": "node --env-file=.env.local --import tsx jobs/sync-auctions.ts",
     "api:probe": "node --env-file=.env.local --import tsx jobs/probe.ts",
+    "sync:news": "node --import tsx jobs/sync-news.ts",
     "sync:items": "node --env-file=.env.local --import tsx jobs/sync-items.ts",
     "db:check": "node --env-file=.env.local --import tsx jobs/check-db.ts",
     "db:import": "node --env-file=.env.local --import tsx jobs/import-local.ts",

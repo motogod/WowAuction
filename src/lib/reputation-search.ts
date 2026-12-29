@@ -1,7 +1,7 @@
 import type {ReputationReward} from './reputation';
-const normalize=(value:string)=>value.normalize('NFKC').trim().toLocaleLowerCase();
+import {matchesItemSearch} from './item-search';
 export function matchesReputationReward(item:Pick<ReputationReward,'id'|'name'|'english'>,query:string):boolean{
- const value=normalize(query);return !value||[item.name,item.english,String(item.id)].some(field=>normalize(field).includes(value));
+ return matchesItemSearch({name:item.name,english:item.english,itemId:item.id},query);
 }
 /** Counts are per faction: a shared reward can legitimately match several factions. */
 export function reputationSearchCounts(factions:{id:number;rewards:Pick<ReputationReward,'id'|'name'|'english'>[]}[],query:string){

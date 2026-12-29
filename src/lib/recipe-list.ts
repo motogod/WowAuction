@@ -6,6 +6,7 @@ import type {Locale} from './locales';
 import {matchesQuality,type FilterQuality} from './quality-filter';
 import {parseItemQuality} from './item-quality';
 import {buildReputations,type ReputationReference} from './reputation';
+import {recipeBookReagents} from './recipe-book-reagents';
 
 export type RecipeEntry={
  key:string;name:string;english:string;profession:string;skill:number|null;itemLevel:number|null;
@@ -66,7 +67,9 @@ export function buildRecipeList(crafting:CraftingCatalog|null,catalog:GrowthCata
   const subclass=upstream?.sc??value.classification?.subclassId;
   const profession=skillProfessions[upstream?.rs?.[0]]??subclassProfessions[subclass]??'其他技能書';
   const key=`book:${id}`;
-  entries.set(key,{key,name:book.name,english:book.english||book.name,profession,skill:validSkill(upstream?.rs?.[1]),itemLevel:upstream?.il??null,book,reagents:[],quantity:null,source:upstream?.src==='c'?'classic1x':'forever',sources:sources(id)});
+  const supplement=recipeBookReagents[id];
+  const reagents=supplement?.reagents.map(({id:reagentId,name:reagentName,quantity})=>({item:item({id:reagentId,name:saved.get(reagentId)?.name||raw.get(reagentId)?.n||reagentName}),quantity}))??[];
+  entries.set(key,{key,name:book.name,english:book.english||book.name,profession,skill:validSkill(upstream?.rs?.[1]),itemLevel:upstream?.il??null,book,reagents,quantity:null,source:upstream?.src==='c'?'classic1x':'forever',sources:sources(id)});
  }
  return {recipes:[...entries.values()],checkedAt:crafting?.checkedAt??catalog?.checkedAt??null,booksComplete:crafting?.booksComplete??false};
 }

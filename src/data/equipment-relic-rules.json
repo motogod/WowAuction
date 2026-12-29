@@ -1,0 +1,368 @@
+{
+  "version": 1,
+  "description": "Relic affinity points are heuristic priorities, not damage, healing, or simulated DPS. Only exact supported effect templates apply. Strength bonus capped at 20.",
+  "sources": [
+    "https://foreverdb.net/item/22395-totem-of-rage",
+    "https://foreverdb.net/item/23199-totem-of-the-storm"
+  ],
+  "rules": [
+    {
+      "classId": 7,
+      "pattern": "^Increases the damage of your Shock spells by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "震擊法術傷害 +$1%",
+      "affinity": {
+        "enhancement": 100,
+        "elemental": 40
+      },
+      "scale": 5
+    },
+    {
+      "classId": 7,
+      "pattern": "^Increases damage done by Chain Lightning and Lightning Bolt by up to (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "閃電鏈與閃電箭傷害 +$1",
+      "affinity": {
+        "elemental": 100,
+        "enhancement": 25
+      },
+      "scale": 0.3
+    },
+    {
+      "classId": 7,
+      "pattern": "^Increases the duration of your Flame Shock ability by (\\d+(?:\\.\\d+)?) sec\\.$",
+      "label": "烈焰震擊持續時間 +$1 秒",
+      "affinity": {
+        "enhancement": 100,
+        "elemental": 40
+      },
+      "scale": 3
+    },
+    {
+      "classId": 7,
+      "pattern": "^Reduces the mana cost of Flame Shock and Lightning Bolt by (\\d+(?:\\.\\d+)?) Mana\\.$",
+      "label": "烈焰震擊與閃電箭耗魔 -$1",
+      "affinity": {
+        "enhancement": 30,
+        "elemental": 30
+      },
+      "scale": 0.1
+    },
+    {
+      "classId": 7,
+      "pattern": "^Increases healing done by Lesser Healing Wave by up to (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "次級治療波治療量 +$1",
+      "affinity": {
+        "shaman-restoration": 100
+      },
+      "scale": 0.2
+    },
+    {
+      "classId": 7,
+      "pattern": "^Regain up to (\\d+(?:\\.\\d+)?) mana each time you cast Lesser Healing Wave\\.$",
+      "label": "次級治療波回魔 +$1",
+      "affinity": {
+        "shaman-restoration": 70
+      },
+      "scale": 0.5
+    },
+    {
+      "classId": 7,
+      "pattern": "^Reduces the Mana cost of (Riptide|your Healing Wave ability) by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "治療技能耗魔 -$2%",
+      "affinity": {
+        "shaman-restoration": 90
+      },
+      "scale": 1
+    },
+    {
+      "classId": 7,
+      "pattern": "^Increases the critical strike chance of your Lesser Healing Wave spell by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "次級治療波致命機率 +$1%",
+      "affinity": {
+        "shaman-restoration": 100
+      },
+      "scale": 3
+    },
+    {
+      "classId": 7,
+      "pattern": "^Increases the maximum number of charges on your Water Shield by (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "水之盾使用次數 +$1",
+      "affinity": {
+        "shaman-restoration": 40,
+        "elemental": 15,
+        "enhancement": 10
+      },
+      "scale": 2
+    },
+    {
+      "classId": 7,
+      "pattern": "^Allows (\\d+(?:\\.\\d+)?)% of your Mana regeneration to continue while casting\\.$",
+      "label": "施法時保留 $1% 法力恢復",
+      "affinity": {
+        "shaman-restoration": 40,
+        "elemental": 25,
+        "enhancement": 10
+      },
+      "scale": 0.2
+    },
+    {
+      "classId": 7,
+      "pattern": "^Reduces the cooldown of Grounding Totem by (\\d+(?:\\.\\d+)?) sec\\.$",
+      "label": "根基圖騰冷卻 -$1 秒",
+      "affinity": {
+        "shaman-restoration": 10,
+        "elemental": 10,
+        "enhancement": 10
+      },
+      "scale": 1
+    },
+    {
+      "classId": 7,
+      "pattern": "^Reduces the mana cost of your totems by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "圖騰耗魔 -$1%",
+      "affinity": {
+        "shaman-restoration": 15,
+        "elemental": 15,
+        "enhancement": 15
+      },
+      "scale": 0.2
+    },
+    {
+      "classId": 11,
+      "pattern": "^Reduces the energy cost of Claw and Rake by (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "爪擊與掃擊能量消耗 -$1",
+      "affinity": {
+        "feral": 100
+      },
+      "scale": 3
+    },
+    {
+      "classId": 11,
+      "pattern": "^Increases the duration of Rip by (\\d+(?:\\.\\d+)?) sec\\.$",
+      "label": "撕扯持續時間 +$1 秒",
+      "affinity": {
+        "feral": 100
+      },
+      "scale": 3
+    },
+    {
+      "classId": 11,
+      "pattern": "^Reduces the Rage cost of Maul and Swipe by (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "槌擊與揮擊怒氣消耗 -$1",
+      "affinity": {
+        "feral": 40
+      },
+      "scale": 3
+    },
+    {
+      "classId": 11,
+      "pattern": "^Increases the damage of your Moonfire spell by up to (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "月火術傷害 +$1",
+      "affinity": {
+        "balance": 100
+      },
+      "scale": 0.3
+    },
+    {
+      "classId": 11,
+      "pattern": "^Increases the duration of your Insect Swarm ability by (\\d+(?:\\.\\d+)?) sec\\.$",
+      "label": "蟲群持續時間 +$1 秒",
+      "affinity": {
+        "balance": 100
+      },
+      "scale": 3
+    },
+    {
+      "classId": 11,
+      "pattern": "^Increases the initial healing of Regrowth by (\\d+(?:\\.\\d+)?)% when cast on a target affected by your Rejuvenation\\.$",
+      "label": "回春術目標的癒合初始治療量 +$1%",
+      "affinity": {
+        "druid-restoration": 100
+      },
+      "scale": 2
+    },
+    {
+      "classId": 11,
+      "pattern": "^Reduces the casting time of your Healing Touch spell by (\\d+(?:\\.\\d+)?) sec\\.$",
+      "label": "治療之觸施法時間 -$1 秒",
+      "affinity": {
+        "druid-restoration": 100
+      },
+      "scale": 20
+    },
+    {
+      "classId": 11,
+      "pattern": "^Gain up to (\\d+(?:\\.\\d+)?) mana each time you cast Healing Touch\\.$",
+      "label": "治療之觸回魔 +$1",
+      "affinity": {
+        "druid-restoration": 70
+      },
+      "scale": 0.3
+    },
+    {
+      "classId": 11,
+      "pattern": "^Reduces the cooldown of your Swiftmend spell by (\\d+(?:\\.\\d+)?) sec\\.$",
+      "label": "迅癒冷卻 -$1 秒",
+      "affinity": {
+        "druid-restoration": 100
+      },
+      "scale": 3
+    },
+    {
+      "classId": 11,
+      "pattern": "^Increases Spirit by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "精神 +$1%",
+      "affinity": {
+        "druid-restoration": 40,
+        "balance": 15
+      },
+      "scale": 1
+    },
+    {
+      "classId": 11,
+      "pattern": "^Reduces the mana cost of shapeshifting spells by (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "變形法術耗魔 -$1",
+      "affinity": {
+        "feral": 15,
+        "balance": 5,
+        "druid-restoration": 5
+      },
+      "scale": 0.1
+    },
+    {
+      "classId": 2,
+      "pattern": "^Increases healing done by Flash of Light by up to (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "聖光閃現治療量 +$1",
+      "affinity": {
+        "paladin-holy": 100
+      },
+      "scale": 0.2
+    },
+    {
+      "classId": 2,
+      "pattern": "^Causes Judgement to heal all nearby party members for (\\d+) to (\\d+)\\.$",
+      "label": "審判使附近隊友恢復 $1–$2 生命",
+      "affinity": {
+        "paladin-holy": 50,
+        "paladin-protection": 10,
+        "retribution": 10
+      },
+      "scale": 0.2
+    },
+    {
+      "classId": 2,
+      "pattern": "^Increases the melee attack power bonus of your Seal of the Crusader by (\\d+) and the Holy damage increase of your Judgement of the Crusader by (\\d+)\\.$",
+      "label": "十字軍聖印攻強 +$1；十字軍審判神聖傷害 +$2",
+      "affinity": {
+        "retribution": 100,
+        "paladin-protection": 25
+      },
+      "scale": 0.2
+    },
+    {
+      "classId": 2,
+      "pattern": "^Increases the damage of your Judgement ability by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "審判傷害 +$1%",
+      "affinity": {
+        "retribution": 100,
+        "paladin-protection": 75
+      },
+      "scale": 3
+    },
+    {
+      "classId": 2,
+      "pattern": "^Reduces the mana cost of your Seal spells by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "聖印耗魔 -$1%",
+      "affinity": {
+        "retribution": 40,
+        "paladin-protection": 30
+      },
+      "scale": 1
+    },
+    {
+      "classId": 2,
+      "pattern": "^Increases the duration of your Seal spells by (\\d+(?:\\.\\d+)?) sec\\.$",
+      "label": "聖印持續時間 +$1 秒",
+      "affinity": {
+        "retribution": 30,
+        "paladin-protection": 20
+      },
+      "scale": 1
+    },
+    {
+      "classId": 2,
+      "pattern": "^Increases the Block Value of your shield by (\\d+(?:\\.\\d+)?)% while Holy Shield is active\\.$",
+      "label": "神聖之盾期間盾牌格擋值 +$1%",
+      "affinity": {
+        "paladin-protection": 100
+      },
+      "scale": 0.3
+    },
+    {
+      "classId": 2,
+      "pattern": "^Increases the critical strike chance of your Holy Shock spell by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "神聖震擊致命機率 +$1%",
+      "affinity": {
+        "paladin-holy": 100
+      },
+      "scale": 3
+    },
+    {
+      "classId": 2,
+      "pattern": "^Reduces the Mana cost of your Holy Light ability by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "聖光術耗魔 -$1%",
+      "affinity": {
+        "paladin-holy": 90
+      },
+      "scale": 2
+    },
+    {
+      "classId": 2,
+      "pattern": "^Causes Holy Shock to reduce the cast time of your next Holy Light cast within (\\d+) sec by (\\d+(?:\\.\\d+)?) sec\\.$",
+      "label": "神聖震擊後，$1 秒內下一次聖光術施法時間 -$2 秒",
+      "affinity": {
+        "paladin-holy": 100
+      },
+      "scale": 1
+    },
+    {
+      "classId": 2,
+      "pattern": "^Reduces the Mana cost of Purify and Cleanse by (\\d+(?:\\.\\d+)?)%\\.$",
+      "label": "純淨術與淨化術耗魔 -$1%",
+      "affinity": {
+        "paladin-holy": 20,
+        "paladin-protection": 10,
+        "retribution": 10
+      },
+      "scale": 0.2
+    },
+    {
+      "classId": 2,
+      "pattern": "^Reduces the mana cost of your Cleanse spell by (\\d+(?:\\.\\d+)?)\\.$",
+      "label": "淨化術耗魔 -$1",
+      "affinity": {
+        "paladin-holy": 20,
+        "paladin-protection": 10,
+        "retribution": 10
+      },
+      "scale": 0.1
+    },
+    {
+      "classId": 11,
+      "pattern": "^Causes Wrath to have a (\\d+(?:\\.\\d+)?)% chance to restore (\\d+) Mana\\.$",
+      "label": "憤怒有 $1% 機率恢復 $2 法力",
+      "affinity": {
+        "balance": 60
+      },
+      "scale": 0.1
+    },
+    {
+      "classId": 11,
+      "pattern": "^Your Lacerate hits have a (\\d+(?:\\.\\d+)?)% chance to reset the cooldown on Primal Bite\\.$",
+      "label": "割裂命中有 $1% 機率重置原始撕咬冷卻",
+      "affinity": {
+        "feral": 35
+      },
+      "scale": 0.1
+    }
+  ]
+}

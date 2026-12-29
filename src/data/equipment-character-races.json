@@ -1,0 +1,139 @@
+[
+  {
+    "id": "human",
+    "name": "人類",
+    "faction": "alliance",
+    "classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      9
+    ],
+    "appearance": "human, natural warm skin, rounded ears, brown hair"
+  },
+  {
+    "id": "dwarf",
+    "name": "矮人",
+    "faction": "alliance",
+    "classes": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      8,
+      7
+    ],
+    "appearance": "dwarf, very short broad stocky adult body, large hands, braided copper hair, male thick braided beard, female braided hair and no beard"
+  },
+  {
+    "id": "night-elf",
+    "name": "夜精靈",
+    "faction": "alliance",
+    "classes": [
+      1,
+      3,
+      4,
+      5,
+      11
+    ],
+    "appearance": "night elf, tall athletic, lavender purple skin, very long pointed ears, silver glowing eyes, dark teal hair, facial markings"
+  },
+  {
+    "id": "gnome",
+    "name": "地精",
+    "faction": "alliance",
+    "classes": [
+      1,
+      4,
+      5,
+      8,
+      9
+    ],
+    "appearance": "gnome, tiny adult with oversized head, short limbs, large pointed ears, bright pink hair, male small beard, female twin buns, NOT a human child"
+  },
+  {
+    "id": "high-order-skyborne",
+    "name": "High Order Skyborne",
+    "faction": "alliance",
+    "classes": [
+      1,
+      3,
+      4,
+      8,
+      11
+    ],
+    "appearance": "High Order Skyborne, tall slender sky elf, long pointed ears, pale cool skin, luminous gold eyes, white blue hair with feathers, azure and gold geometric tattoos, regal sky culture"
+  },
+  {
+    "id": "orc",
+    "name": "獸人",
+    "faction": "horde",
+    "classes": [
+      1,
+      3,
+      4,
+      7,
+      8,
+      9
+    ],
+    "appearance": "orc, green skin, powerful broad muscular build, lower tusks, heavy brow, dark braided hair, distinct masculine and feminine adult faces"
+  },
+  {
+    "id": "undead",
+    "name": "不死族",
+    "faction": "horde",
+    "classes": [
+      1,
+      2,
+      4,
+      5,
+      8,
+      9
+    ],
+    "appearance": "undead humanoid, gaunt angular face, pale gray green skin, glowing yellow eyes, visible skeletal elbows and knees, tattered but complete clothing, no gore"
+  },
+  {
+    "id": "tauren",
+    "name": "牛頭人",
+    "faction": "horde",
+    "classes": [
+      1,
+      3,
+      7,
+      11
+    ],
+    "appearance": "tauren bovine humanoid, broad bull muzzle, horns, dark brown fur, hooves instead of human feet, long tail, huge build, male heavy mane and female softer face smaller horns; BOTH male AND female have fully bovine cow faces with projecting broad muzzle, large black cow nose, nostrils and fur, NEVER a human woman face with horns"
+  },
+  {
+    "id": "troll",
+    "name": "食人妖",
+    "faction": "horde",
+    "classes": [
+      1,
+      3,
+      4,
+      5,
+      7,
+      8,
+      9
+    ],
+    "appearance": "troll, tall lean blue skin, very long pointed ears, prominent curved tusks, orange mohawk, long arms, two large toes on bare feet, male and female distinct adult faces"
+  },
+  {
+    "id": "windshaper-skyborne",
+    "name": "Windshaper Skyborne",
+    "faction": "horde",
+    "classes": [
+      1,
+      3,
+      4,
+      7,
+      11
+    ],
+    "appearance": "Windshaper Skyborne, slender athletic sky elf, long pointed ears, tan cool skin, luminous blue eyes, dark teal hair woven with feathers, turquoise wind tattoos, nomadic sky culture"
+  }
+]

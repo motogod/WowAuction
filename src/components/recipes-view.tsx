@@ -1,9 +1,11 @@
 'use client';
+import {RecipeProfit} from './craft-profit';
 import {createPortal} from 'react-dom';
 import {useEffect,useLayoutEffect,useId,useMemo,useRef,useState,type CSSProperties} from 'react';
 import {Badge,Box,Button,Container,Flex,HStack,IconButton,Input,Portal,Skeleton,Stack,Text} from '@chakra-ui/react';
 import {ArrowLeft,ArrowUp,BookOpen,ChevronDown,ChevronLeft,ChevronRight,PackageSearch,Search,X} from 'lucide-react';
 import {SiteHeader} from '@/components/site-header';
+import {ParchmentBackButton} from '@/components/parchment-back-button';
 import '@/app/recipes/recipes.css';
 import {ItemInfoDialog} from '@/components/item-info-dialog';
 import {QualityFilter} from '@/components/quality-filter';
@@ -44,15 +46,16 @@ function RecipeRow({recipe,onInspect,expanded,onToggle}:{recipe:RecipeEntry;onIn
   </div>
  </article>;
 }
-function RecipeDetails({recipe,onInspect,listed,onMarket}:{recipe:RecipeEntry;onInspect:(item:CraftItem)=>void;listed:boolean;onMarket:(item:CraftItem)=>void}){
+function RecipeDetails({market,recipe,onInspect,listed,onMarket}:{market:string;recipe:RecipeEntry;onInspect:(item:CraftItem)=>void;listed:boolean;onMarket:(item:CraftItem)=>void}){
  const {t}=useI18n();
  const primary=recipe.book??recipe.craftedItem!;
  return <Stack id={`details-${recipe.key}`} className="recipe-details" gap="3">
    <Box><div className="recipe-detail-heading"><Text fontSize="sm" fontWeight="600" flexShrink={0}>{t('合成材料')}</Text>{listed&&<Button className="recipe-market-reveal" size="xs" variant="outline" colorPalette="teal" onClick={()=>onMarket(primary)}>{t('拍賣場')}</Button>}</div>{recipe.reagents.length?<div className="recipe-materials">{recipe.reagents.map((reagent,index)=><button type="button" className="recipe-material" style={{'--material-delay':`${180+Math.min(index,8)*55}ms`} as CSSProperties} key={`${reagent.item.id}:${index}`} onClick={()=>onInspect(reagent.item)}><RecipeIcon item={reagent.item} small/><span className="recipe-material-name"><ItemName item={reagent.item}/></span><span className="recipe-material-quantity">× {reagent.quantity}</span></button>)}</div>:<Text fontSize="sm" color="fg.muted">{t('材料明細尚未收錄。')}</Text>}</Box>
+   {recipe.reagents.length>0&&<Box maxW="480px" w="full" mx="auto"><RecipeProfit key={market} recipe={recipe} market={market}/></Box>}
   </Stack>;
 }
 
-function RecipeGroup({recipes,columns,expandedKey,onToggle,onInspect,listedIds,onMarket}:{listedIds:ReadonlySet<number>;onMarket:(item:CraftItem)=>void;recipes:RecipeEntry[];columns:number;expandedKey:string|null;onToggle:(key:string)=>void;onInspect:(item:CraftItem)=>void}){
+function RecipeGroup({market,recipes,columns,expandedKey,onToggle,onInspect,listedIds,onMarket}:{market:string;listedIds:ReadonlySet<number>;onMarket:(item:CraftItem)=>void;recipes:RecipeEntry[];columns:number;expandedKey:string|null;onToggle:(key:string)=>void;onInspect:(item:CraftItem)=>void}){
  const selected=recipes.find(recipe=>recipe.key===expandedKey);
  const [previous,setPrevious]=useState<RecipeEntry|undefined>(selected);
  useEffect(()=>{if(selected)setPrevious(selected);},[selected]);
@@ -64,7 +67,7 @@ function RecipeGroup({recipes,columns,expandedKey,onToggle,onInspect,listedIds,o
   <div className="recipe-expansion" data-open={!!selected} aria-hidden={!selected} inert={!selected}>
    <div className="recipe-expansion-clip">
     {displayed&&<div className="recipe-detail-panel" data-first={index===0} data-last={index===columns-1}>
-     <div className="recipe-detail-content" key={displayed.key}><RecipeDetails recipe={displayed} onInspect={onInspect} listed={listedIds.has((displayed.book??displayed.craftedItem!).id)} onMarket={onMarket}/></div>
+     <div className="recipe-detail-content" key={displayed.key}><RecipeDetails market={market} recipe={displayed} onInspect={onInspect} listed={listedIds.has((displayed.book??displayed.craftedItem!).id)} onMarket={onMarket}/></div>
     </div>}
    </div>
   </div>
@@ -88,7 +91,14 @@ export default function RecipesView({initialMarket,onBack,onMarket,active=true,e
  },[active]);
  const professionCutoutId=`profession-cutout-${useId().replaceAll(':','')}`;
  const [data,setData]=useState<RecipeList|null>(null),[loading,setLoading]=useState(true),[error,setError]=useState(false),[retry,setRetry]=useState(0);
+ const resetScrollOnProfessionChange=useRef(false);
  const [profession,setProfession]=useState('鍊金術'),[localQuery,setLocalQuery]=useState(''),[page,setPage]=useState(1),[info,setInfo]=useState<Listing|null>(null),[market,setMarket]=useState(initialMarket??'tw-house-110');
+ useLayoutEffect(()=>{
+  if(!resetScrollOnProfessionChange.current)return;
+  resetScrollOnProfessionChange.current=false;
+  window.scrollTo({top:0,behavior:'instant'});
+ },[profession]);
+
  useLayoutEffect(()=>{
   if(!active||!pinned||matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const destinations=[...(controls.current?.querySelectorAll<HTMLElement>('[data-docked-profession]')??[]),...(floatingProfession.current?.querySelectorAll<HTMLElement>('[data-docked-profession]')??[])];
@@ -146,10 +156,12 @@ export default function RecipesView({initialMarket,onBack,onMarket,active=true,e
  useEffect(()=>{if(initialMarket){setMarket(initialMarket);return;}let active=true;initialPreferences().then(settings=>{if(active)setMarket(normalizeMarketId(new URLSearchParams(location.search).get('market')||rememberedMarket()||`${settings.region}-house-110`));});return()=>{active=false;};},[initialMarket]);
  useEffect(()=>{
   const controller=new AbortController();setLoading(true);setError(false);
-  fetch(`/api/recipes?locale=${locale}&v=catalog-book-links-v3`,{signal:controller.signal}).then(async response=>{if(!response.ok)throw Error();return response.json() as Promise<RecipeList>;}).then(value=>{if(!controller.signal.aborted)setData(value);}).catch(()=>{if(!controller.signal.aborted)setError(true);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
+  fetch(`/api/recipes?locale=${locale}&v=catalog-book-links-v4`,{signal:controller.signal}).then(async response=>{if(!response.ok)throw Error();return response.json() as Promise<RecipeList>;}).then(value=>{if(!controller.signal.aborted)setData(value);}).catch(()=>{if(!controller.signal.aborted)setError(true);}).finally(()=>{if(!controller.signal.aborted)setLoading(false);});
   return()=>controller.abort();
  },[locale,retry]);
  const counts=useMemo(()=>{const result=new Map<string,number>();for(const recipe of data?.recipes??[])result.set(recipe.profession,(result.get(recipe.profession)??0)+1);return result;},[data]);
+ const searchCounts=useMemo(()=>{const result=new Map<string,number>();if(!query.trim())return result;for(const recipe of filterRecipeList(data?.recipes??[],'all',query,locale,qualities))result.set(recipe.profession,(result.get(recipe.profession)??0)+1);return result;},[data,query,locale,qualities]);
+ const searchTotal=[...searchCounts.values()].reduce((sum,count)=>sum+count,0);
  const options=[...professions.filter(value=>counts.has(value)),...[...counts.keys()].filter(value=>!professions.includes(value))];
  const professionRecipes=useMemo(()=>filterRecipeList(data?.recipes??[],profession,'',locale),[data,profession,locale]);
  const typeOptions=useMemo(()=>recipeTypeOptions(professionRecipes),[professionRecipes]);
@@ -165,11 +177,11 @@ export default function RecipesView({initialMarket,onBack,onMarket,active=true,e
  const professionBadge=<Button data-docked-profession="" size="xs" h="7" minW="14" pl="2.5" pr="6" position="relative" overflow="hidden" bg={appearance.color} color="white" _hover={{filter:'brightness(1.15)'}} onClick={returnToProfessions} aria-label={`${t('專業分類')} · ${t(profession)}`}><img src={appearance.icon} alt="" width={36} height={36} style={{position:'absolute',right:-12,top:-4,objectFit:'cover',opacity:.65,filter:`url(#${professionCutoutId})`}}/><Box as="span" position="relative">{t(profession)}</Box></Button>;
  const categories=<Flex className="recipe-profession-options" data-ready={options.length>0} role="group" aria-label={t('專業分類')} gap="2" wrap="wrap"><svg width="0" height="0" aria-hidden="true" focusable="false" style={{position:'absolute',pointerEvents:'none'}}><defs><filter id={professionCutoutId} colorInterpolationFilters="sRGB" x="0" y="0" width="100%" height="100%"><feColorMatrix in="SourceGraphic" type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  3 3 3 0 -0.36" result="backgroundMask"/><feComposite in="SourceGraphic" in2="backgroundMask" operator="in"/></filter></defs></svg>{options.map(value=>{
   const appearance=professionAppearance(value);
-  return <Button key={value} className="recipe-profession-button" style={{'--profession-color':appearance.color} as CSSProperties} size="sm" variant="plain" aria-pressed={profession===value} onClick={()=>{if(value!==profession){setQuery('');setTypeFilter('all');setQualities([]);}setProfession(value);setPage(1);setExpandedKey(null);}}>
+  return <Button key={value} className="recipe-profession-button" data-search-match={!!searchCounts.get(value)} style={{'--profession-color':appearance.color} as CSSProperties} size="sm" variant="plain" aria-pressed={profession===value} onClick={()=>{if(value!==profession){resetScrollOnProfessionChange.current=true;setTypeFilter('all');if(!query.trim())setQualities([]);}setProfession(value);setPage(1);setExpandedKey(null);}}>
    <span className="recipe-profession-art" aria-hidden="true"><img src={appearance.icon} alt="" width={56} height={56} style={{filter:`url(#${professionCutoutId})`}}/></span>
-   <span className="recipe-profession-label">{t(value)}</span><span className="recipe-profession-count">{counts.get(value)}</span>
+   <span className="recipe-profession-label">{t(value)}</span><span className="recipe-profession-count">{query.trim()?searchCounts.get(value)??0:counts.get(value)}</span>
   </Button>;
- })}</Flex>;
+ })}{query.trim()&&<Text flexBasis="100%" fontSize="xs" color="fg.muted" role="status">{locale==='zh-TW'?`所有專業共找到 ${searchTotal} 筆；發亮的專業有符合配方，點擊查看。`:locale==='ko'?`전체 전문 기술에서 ${searchTotal}개를 찾았습니다. 강조된 전문 기술을 선택해 확인하세요.`:`${searchTotal} matches across all professions. Select a highlighted profession to view them.`}</Text>}</Flex>;
  return <Box minH={embedded?undefined:"100vh"} bg="bg" color="fg">{!embedded&&<SiteHeader active="recipes" marketId={market} onRegionChange={region=>{const next=switchRegion([],classifyMarket({id:market,label:'',faction:'alliance'}),region);setMarket(next.id);rememberMarket(next.id);}}/>}
   <Container as={embedded?"div":"main"} maxW={embedded?"full":"1440px"} py={embedded?0:{base:6,md:9}} px={embedded?0:{base:4,md:7}}>
    {!embedded&&onBack&&<Button mb="5" variant="outline" size="sm" onClick={onBack}><ArrowLeft size={16}/>{t('回拍賣場')}</Button>}
@@ -178,15 +190,15 @@ export default function RecipesView({initialMarket,onBack,onMarket,active=true,e
     <Flex gap="4" justify="space-between" wrap="wrap" align="center" mb="4"><Text fontWeight="600" fontSize="sm">{t('專業分類')}</Text><Box position="relative" w={{base:'full',md:'360px'}}><Box position="absolute" left="3" top="50%" transform="translateY(-50%)" color={query.trim()?'teal.fg':'fg.muted'} _dark={{color:query.trim()?'teal.300':'#d4d4d8'}} transition="color 150ms ease" pointerEvents="none" zIndex={1}><Search size={17}/></Box><Input type="search" pl="10" pr="10" value={query} borderWidth="1px" borderColor={query.trim()?'teal.600':'border'} bg={query.trim()?'teal.50':'bg'} _dark={{borderColor:query.trim()?'teal.400':'#71717a',bg:query.trim()?'#0b2422':'#141416'}} _hover={{borderColor:query.trim()?'teal.500':'border.emphasized'}} _focusVisible={{outline:'none',borderColor:'teal.500',boxShadow:'0 0 0 3px var(--chakra-colors-teal-subtle)',_dark:{borderColor:'teal.300'}}} transition="border-color 150ms ease, background-color 150ms ease, box-shadow 150ms ease" _motionReduce={{transition:'none'}} onChange={event=>{setQuery(event.target.value);setPage(1);setExpandedKey(null);}} placeholder={t('搜尋配方、成品或物品')} aria-label={t('搜尋配方、成品或物品')}/>{query&&<IconButton aria-label={t('清除搜尋')} title={t('清除搜尋條件')} size="xs" variant="ghost" colorPalette="teal" color="teal.fg" _hover={{bg:'teal.subtle'}} position="absolute" right="1.5" top="1.5" onClick={()=>{setQuery('');setPage(1);setExpandedKey(null);}}><X size={14}/></IconButton>}</Box></Flex>
     {categories}
    </Box></>}
-   <Flex ref={controls} position="sticky" top="var(--site-header-height, 56px)" zIndex="20" bg="bg" py="2" mb="3" align="center" gap="3" wrap="wrap" justify="space-between" aria-live="polite" boxShadow={pinned?'0 1px 0 var(--chakra-colors-border)':undefined}><HStack gap="3" wrap="wrap"><Text fontSize="sm" color="fg.muted">{t('符合條件')} {loading?'—':filtered.length.toLocaleString()} {t('筆配方')}</Text><RecipeTypeFilter options={typeOptions} counts={typeCounts} selected={typeFilter} onChange={value=>{if(value!==typeFilter)setQuery('');setTypeFilter(value);setPage(1);setExpandedKey(null);}}/><Box display={{base:'none',md:'block'}} opacity={pinned?1:0} transform={pinned?'translateY(0)':'translateY(-8px)'} pointerEvents={pinned?'auto':'none'} visibility={pinned?'visible':'hidden'} transition="opacity 300ms ease, transform 400ms ease" _motionReduce={{transition:'none'}}>{professionBadge}</Box></HStack><Flex align="center" gap="3" wrap="wrap"><Text fontSize="xs" color="fg.muted">{t('技能需求由高到低；未收錄等級排最後。')}</Text><QualityFilter selected={qualities} onChange={value=>{setQualities(value);setPage(1);setExpandedKey(null);}}/></Flex></Flex>
-   {loading?<div className="recipe-list">{[0,1,2,3,4,5,6,7].map(value=><Skeleton key={value} h="170px" borderRadius="lg"/>)}</div>:error?<Box role="alert" borderWidth="1px" borderRadius="lg" p="6"><Text>{t('配方資料暫時無法載入。')}</Text><Button mt="3" size="sm" onClick={()=>setRetry(value=>value+1)}>{t('重新嘗試')}</Button></Box>:!filtered.length?<Box textAlign="center" py="16" borderWidth="1px" borderRadius="lg"><PackageSearch size={28} style={{margin:'auto'}}/><Text mt="4">{t('找不到符合條件的配方')}</Text>{(qualities.length>0||typeFilter!=='all')&&<Text fontSize="sm" color="fg.muted">{t('目前的品質或類別篩選沒有符合配方，請調整條件或清除篩選。')}</Text>}<Button mt="3" size="sm" variant="outline" onClick={()=>{setQuery('');setQualities([]);setTypeFilter('all');setPage(1);setExpandedKey(null);}}>{t('清除篩選')}</Button></Box>:<>
+   <Flex ref={controls} position="sticky" top="var(--site-header-height, 56px)" zIndex="20" bg="bg" py="2" mb="3" align="center" gap="3" wrap="wrap" justify="space-between" aria-live="polite" boxShadow={pinned?'0 1px 0 var(--chakra-colors-border)':undefined}><HStack gap="3" wrap="wrap" flex="1" minW="0"><RecipeTypeFilter options={typeOptions} counts={typeCounts} selected={typeFilter} onChange={value=>{if(value!==typeFilter)setQuery('');setTypeFilter(value);setPage(1);setExpandedKey(null);}}/><Box ml="auto" opacity={pinned?1:0} visibility={pinned?'visible':'hidden'} pointerEvents={pinned?'auto':'none'} aria-hidden={!pinned} inert={!pinned} order={{base:0,md:1}}><ParchmentBackButton label={t('回拍賣場')} onClick={()=>onBack?onBack():location.assign(auctionLink(market))}/></Box><Text fontSize="sm" color="fg.muted" w={{base:'full',md:'auto'}}>{locale==='en'?`Matching ${t(profession)} recipes`:locale==='ko'?`${t(profession)} 조건에 맞는 제조법`:`符合${t(profession)}條件`} {loading?'—':filtered.length.toLocaleString()} {locale==='zh-TW'?t('筆配方'):''}</Text><Box display={{base:'none',md:'block'}} opacity={pinned?1:0} transform={pinned?'translateY(0)':'translateY(-8px)'} pointerEvents={pinned?'auto':'none'} visibility={pinned?'visible':'hidden'} transition="opacity 300ms ease, transform 400ms ease" _motionReduce={{transition:'none'}}>{professionBadge}</Box></HStack><Flex align="center" gap="3" wrap="wrap"><Text fontSize="xs" color="fg.muted">{t('技能需求由高到低；未收錄等級排最後。')}</Text><QualityFilter selected={qualities} onChange={value=>{setQualities(value);setPage(1);setExpandedKey(null);}}/></Flex></Flex>
+   {loading?<div className="recipe-list">{[0,1,2,3,4,5,6,7].map(value=><Skeleton key={value} h="170px" borderRadius="lg"/>)}</div>:error?<Box role="alert" borderWidth="1px" borderRadius="lg" p="6"><Text>{t('配方資料暫時無法載入。')}</Text><Button mt="3" size="sm" onClick={()=>setRetry(value=>value+1)}>{t('重新嘗試')}</Button></Box>:!filtered.length?<Box textAlign="center" py="16" borderWidth="1px" borderRadius="lg"><PackageSearch size={28} style={{margin:'auto'}}/><Text mt="4">{query.trim()&&searchTotal>0?locale==='zh-TW'?'這個專業沒有符合配方；請點選上方發亮的專業。':locale==='ko'?'이 전문 기술에는 일치하는 제조법이 없습니다. 위에서 강조된 전문 기술을 선택하세요.':'No matches in this profession. Select a highlighted profession above.':t('找不到符合條件的配方')}</Text>{(qualities.length>0||typeFilter!=='all')&&<Text fontSize="sm" color="fg.muted">{t('目前的品質或類別篩選沒有符合配方，請調整條件或清除篩選。')}</Text>}<Button mt="3" size="sm" variant="outline" onClick={()=>{setQuery('');setQualities([]);setTypeFilter('all');setPage(1);setExpandedKey(null);}}>{t('清除篩選')}</Button></Box>:<>
     <div className="recipe-list" style={{'--recipe-columns':columns} as CSSProperties}>{Array.from({length:Math.ceil(Math.min(pageSize,filtered.length-start)/columns)},(_,index)=>{
      const group=filtered.slice(start+index*columns,Math.min(start+(index+1)*columns,start+pageSize));
-     return <RecipeGroup key={`${locale}:${group[0].key}`} recipes={group} listedIds={listedIds} onMarket={viewMarket} columns={columns} expandedKey={expandedKey} onToggle={key=>setExpandedKey(previous=>previous===key?null:key)} onInspect={item=>setInfo(asListing(item))}/>;
+     return <RecipeGroup market={market} key={`${locale}:${group[0].key}`} recipes={group} listedIds={listedIds} onMarket={viewMarket} columns={columns} expandedKey={expandedKey} onToggle={key=>setExpandedKey(previous=>previous===key?null:key)} onInspect={item=>setInfo(asListing(item))}/>;
     })}</div>
     <Flex justify="space-between" align="center" gap="3" wrap="wrap" mt="5"><Text fontSize="xs" color="fg.muted">{start+1}–{Math.min(start+pageSize,filtered.length)} / {filtered.length.toLocaleString()}</Text><HStack gap="3" as="nav" aria-label={t('配方分頁')}><Button size="sm" variant="outline" disabled={currentPage===1} aria-label={t('上一頁')} onClick={()=>{setPage(currentPage-1);setExpandedKey(null);}}><ChevronLeft size={16}/></Button><Text fontSize="sm" aria-live="polite">{currentPage} / {pages}</Text><Button size="sm" variant="outline" disabled={currentPage===pages} aria-label={t('下一頁')} onClick={()=>{setPage(currentPage+1);setExpandedKey(null);}}><ChevronRight size={16}/></Button></HStack></Flex>
    </>}
    <Stack as="footer" gap="2" mt="7" pt="5" borderTopWidth="1px" color="fg.muted" fontSize="xs"><Text>{t('收錄範圍依現有資料；技能需求、材料或來源缺漏時不推算。')}</Text><Text>{t('「其他技能書」包含尚無專業分類的技能書。')}</Text>{data&&!data.booksComplete&&<Text>{t('配方書與製作紀錄尚未全部對應，僅整併已確認的關係。')}</Text>}{data?.checkedAt&&<Text>{t('製作資料更新')} · {new Intl.DateTimeFormat(locale,{dateStyle:'medium',timeZone:'Asia/Taipei'}).format(new Date(data.checkedAt))}</Text>}</Stack>
-  </Container><Portal><Box ref={floatingProfession} display={{base:'block',md:'none'}} position="fixed" right="4" bottom="calc(env(safe-area-inset-bottom, 0px) + 20px)" zIndex="30" opacity={active&&pinned?1:0} visibility={active&&pinned?'visible':'hidden'} transform={pinned?'translateY(0)':'translateY(18px)'} pointerEvents={active&&pinned?'auto':'none'} transition="opacity 260ms ease, transform 420ms ease, visibility 260ms" _motionReduce={{transition:'none'}}><Box p="1.5" bg="bg" borderWidth="1px" borderRadius="xl" boxShadow="lg"><Flex gap="1.5" align="center">{professionBadge}<Box color="fg.muted" pointerEvents="none"><ArrowUp size={14}/></Box></Flex></Box></Box></Portal><ItemInfoDialog item={info} onClose={()=>setInfo(null)} canViewMarket={item=>listedIds.has(item.itemId)} onViewMarket={viewMarket}/>
+  </Container><Portal><Box ref={floatingProfession} display={{base:'block',md:'none'}} position="fixed" right="4" bottom="calc(env(safe-area-inset-bottom, 0px) + 20px)" zIndex="30" opacity={active&&pinned?1:0} visibility={active&&pinned?'visible':'hidden'} transform={pinned?'translateY(0)':'translateY(18px)'} pointerEvents={active&&pinned?'auto':'none'} transition="opacity 260ms ease, transform 420ms ease, visibility 260ms" _motionReduce={{transition:'none'}}><Box p="1.5" bg="bg" borderWidth="1px" borderRadius="xl" boxShadow="lg"><Flex gap="1.5" align="center">{professionBadge}<Box color="fg.muted" pointerEvents="none"><ArrowUp size={14}/></Box></Flex></Box></Box></Portal><ItemInfoDialog marketId={market} item={info} onClose={()=>setInfo(null)} canViewMarket={item=>listedIds.has(item.itemId)} onViewMarket={viewMarket}/>
  </Box>;
 }

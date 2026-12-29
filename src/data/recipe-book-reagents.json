@@ -1,0 +1,2077 @@
+{
+  "6342": {
+    "recipeId": 4297,
+    "reagents": [
+      {
+        "id": 10938,
+        "name": "次級魔法精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "6344": {
+    "recipeId": 4360,
+    "reagents": [
+      {
+        "id": 10938,
+        "name": "次級魔法精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "6346": {
+    "recipeId": 4363,
+    "reagents": [
+      {
+        "id": 10938,
+        "name": "次級魔法精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "6347": {
+    "recipeId": 4365,
+    "reagents": [
+      {
+        "id": 10940,
+        "name": "奇異之塵",
+        "quantity": 3
+      }
+    ]
+  },
+  "6348": {
+    "recipeId": 4366,
+    "reagents": [
+      {
+        "id": 10940,
+        "name": "奇異之塵",
+        "quantity": 2
+      },
+      {
+        "id": 10939,
+        "name": "強效魔法精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "6349": {
+    "recipeId": 4369,
+    "reagents": [
+      {
+        "id": 10938,
+        "name": "次級魔法精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "6375": {
+    "recipeId": 4400,
+    "reagents": [
+      {
+        "id": 10998,
+        "name": "次級星界精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "6377": {
+    "recipeId": 4404,
+    "reagents": [
+      {
+        "id": 10940,
+        "name": "奇異之塵",
+        "quantity": 3
+      },
+      {
+        "id": 10998,
+        "name": "次級星界精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "11038": {
+    "recipeId": 7357,
+    "reagents": [
+      {
+        "id": 10998,
+        "name": "次級星界精華",
+        "quantity": 1
+      },
+      {
+        "id": 10940,
+        "name": "奇異之塵",
+        "quantity": 3
+      }
+    ]
+  },
+  "11039": {
+    "recipeId": 7376,
+    "reagents": [
+      {
+        "id": 10998,
+        "name": "次級星界精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "11081": {
+    "recipeId": 7416,
+    "reagents": [
+      {
+        "id": 10940,
+        "name": "奇異之塵",
+        "quantity": 1
+      },
+      {
+        "id": 10978,
+        "name": "小塊微光碎片",
+        "quantity": 1
+      }
+    ]
+  },
+  "11098": {
+    "recipeId": 7436,
+    "reagents": [
+      {
+        "id": 10998,
+        "name": "次級星界精華",
+        "quantity": 1
+      },
+      {
+        "id": 6048,
+        "name": "暗影防護藥水",
+        "quantity": 1
+      }
+    ]
+  },
+  "11101": {
+    "recipeId": 7456,
+    "reagents": [
+      {
+        "id": 11083,
+        "name": "靈魂之塵",
+        "quantity": 1
+      }
+    ]
+  },
+  "11150": {
+    "recipeId": 7497,
+    "reagents": [
+      {
+        "id": 11083,
+        "name": "靈魂之塵",
+        "quantity": 1
+      },
+      {
+        "id": 2772,
+        "name": "鐵礦石",
+        "quantity": 1
+      }
+    ]
+  },
+  "11151": {
+    "recipeId": 7498,
+    "reagents": [
+      {
+        "id": 11083,
+        "name": "靈魂之塵",
+        "quantity": 1
+      },
+      {
+        "id": 3356,
+        "name": "皇血草",
+        "quantity": 1
+      }
+    ]
+  },
+  "11152": {
+    "recipeId": 7499,
+    "reagents": [
+      {
+        "id": 11083,
+        "name": "靈魂之塵",
+        "quantity": 1
+      },
+      {
+        "id": 6370,
+        "name": "黑口魚油",
+        "quantity": 1
+      }
+    ]
+  },
+  "11163": {
+    "recipeId": 7509,
+    "reagents": [
+      {
+        "id": 11134,
+        "name": "次級秘法精華",
+        "quantity": 1
+      },
+      {
+        "id": 11083,
+        "name": "靈魂之塵",
+        "quantity": 1
+      }
+    ]
+  },
+  "11164": {
+    "recipeId": 7511,
+    "reagents": [
+      {
+        "id": 5637,
+        "name": "大牙齒",
+        "quantity": 1
+      },
+      {
+        "id": 11138,
+        "name": "小塊閃光碎片",
+        "quantity": 1
+      }
+    ]
+  },
+  "11165": {
+    "recipeId": 7512,
+    "reagents": [
+      {
+        "id": 7067,
+        "name": "元素之土",
+        "quantity": 1
+      },
+      {
+        "id": 11138,
+        "name": "小塊閃光碎片",
+        "quantity": 1
+      }
+    ]
+  },
+  "11166": {
+    "recipeId": 7531,
+    "reagents": [
+      {
+        "id": 11137,
+        "name": "幻象之塵",
+        "quantity": 1
+      },
+      {
+        "id": 7392,
+        "name": "綠色幼龍鱗片",
+        "quantity": 1
+      }
+    ]
+  },
+  "11167": {
+    "recipeId": 7524,
+    "reagents": [
+      {
+        "id": 11134,
+        "name": "次級秘法精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "11168": {
+    "recipeId": 7528,
+    "reagents": [
+      {
+        "id": 11135,
+        "name": "強效秘法精華",
+        "quantity": 1
+      },
+      {
+        "id": 11137,
+        "name": "幻象之塵",
+        "quantity": 1
+      },
+      {
+        "id": 11139,
+        "name": "大塊閃光碎片",
+        "quantity": 1
+      }
+    ]
+  },
+  "11202": {
+    "recipeId": 7660,
+    "reagents": [
+      {
+        "id": 11137,
+        "name": "幻象之塵",
+        "quantity": 2
+      }
+    ]
+  },
+  "11203": {
+    "recipeId": 7663,
+    "reagents": [
+      {
+        "id": 11137,
+        "name": "幻象之塵",
+        "quantity": 2
+      },
+      {
+        "id": 6037,
+        "name": "真銀錠",
+        "quantity": 1
+      }
+    ]
+  },
+  "11204": {
+    "recipeId": 7664,
+    "reagents": [
+      {
+        "id": 11174,
+        "name": "次級虛空精華",
+        "quantity": 1
+      },
+      {
+        "id": 11137,
+        "name": "幻象之塵",
+        "quantity": 1
+      }
+    ]
+  },
+  "11205": {
+    "recipeId": 7666,
+    "reagents": [
+      {
+        "id": 11137,
+        "name": "幻象之塵",
+        "quantity": 2
+      },
+      {
+        "id": 8838,
+        "name": "太陽草",
+        "quantity": 1
+      }
+    ]
+  },
+  "11206": {
+    "recipeId": 7667,
+    "reagents": [
+      {
+        "id": 11174,
+        "name": "次級虛空精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "11207": {
+    "recipeId": 7670,
+    "reagents": [
+      {
+        "id": 11177,
+        "name": "小塊強光碎片",
+        "quantity": 2
+      },
+      {
+        "id": 7078,
+        "name": "火焰精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "11208": {
+    "recipeId": 7672,
+    "reagents": [
+      {
+        "id": 11177,
+        "name": "小塊強光碎片",
+        "quantity": 1
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 1
+      },
+      {
+        "id": 9224,
+        "name": "屠魔藥水",
+        "quantity": 1
+      }
+    ]
+  },
+  "11223": {
+    "recipeId": 7676,
+    "reagents": [
+      {
+        "id": 11174,
+        "name": "次級虛空精華",
+        "quantity": 2
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 1
+      }
+    ]
+  },
+  "11224": {
+    "recipeId": 7677,
+    "reagents": [
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 1
+      },
+      {
+        "id": 3829,
+        "name": "冰霜之油",
+        "quantity": 1
+      }
+    ]
+  },
+  "11225": {
+    "recipeId": 7683,
+    "reagents": [
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 3
+      }
+    ]
+  },
+  "11226": {
+    "recipeId": 7684,
+    "reagents": [
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 1
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 2
+      }
+    ]
+  },
+  "16214": {
+    "recipeId": 11373,
+    "reagents": [
+      {
+        "id": 16202,
+        "name": "次級不滅精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "16215": {
+    "recipeId": 11374,
+    "reagents": [
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 6
+      }
+    ]
+  },
+  "16216": {
+    "recipeId": 11375,
+    "reagents": [
+      {
+        "id": 16202,
+        "name": "次級不滅精華",
+        "quantity": 1
+      },
+      {
+        "id": 7077,
+        "name": "火焰之心",
+        "quantity": 1
+      },
+      {
+        "id": 7075,
+        "name": "大地之核",
+        "quantity": 1
+      },
+      {
+        "id": 7079,
+        "name": "純水之球",
+        "quantity": 1
+      },
+      {
+        "id": 7081,
+        "name": "風之氣息",
+        "quantity": 1
+      },
+      {
+        "id": 7972,
+        "name": "亡靈腐液",
+        "quantity": 1
+      }
+    ]
+  },
+  "16217": {
+    "recipeId": 11376,
+    "reagents": [
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 6
+      }
+    ]
+  },
+  "16218": {
+    "recipeId": 11377,
+    "reagents": [
+      {
+        "id": 16202,
+        "name": "次級不滅精華",
+        "quantity": 2
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 7
+      }
+    ]
+  },
+  "16219": {
+    "recipeId": 11378,
+    "reagents": [
+      {
+        "id": 16202,
+        "name": "次級不滅精華",
+        "quantity": 2
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 2
+      }
+    ]
+  },
+  "16220": {
+    "recipeId": 11379,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 2
+      },
+      {
+        "id": 16202,
+        "name": "次級不滅精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "16221": {
+    "recipeId": 11380,
+    "reagents": [
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 6
+      },
+      {
+        "id": 14343,
+        "name": "小塊魔光碎片",
+        "quantity": 1
+      }
+    ]
+  },
+  "16222": {
+    "recipeId": 11381,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 2
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 4
+      }
+    ]
+  },
+  "16223": {
+    "recipeId": 11382,
+    "reagents": [
+      {
+        "id": 14343,
+        "name": "小塊魔光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 7080,
+        "name": "水之精華",
+        "quantity": 1
+      },
+      {
+        "id": 7082,
+        "name": "空氣精華",
+        "quantity": 1
+      },
+      {
+        "id": 13467,
+        "name": "冰蓋草",
+        "quantity": 1
+      }
+    ]
+  },
+  "16224": {
+    "recipeId": 11383,
+    "reagents": [
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 8
+      }
+    ]
+  },
+  "16242": {
+    "recipeId": 11384,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 3
+      },
+      {
+        "id": 14343,
+        "name": "小塊魔光碎片",
+        "quantity": 1
+      }
+    ]
+  },
+  "16244": {
+    "recipeId": 11386,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 4
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 4
+      }
+    ]
+  },
+  "16245": {
+    "recipeId": 11387,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 8
+      }
+    ]
+  },
+  "16246": {
+    "recipeId": 11388,
+    "reagents": [
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 6
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 6
+      }
+    ]
+  },
+  "16247": {
+    "recipeId": 11389,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 10
+      }
+    ]
+  },
+  "16248": {
+    "recipeId": 11390,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 12808,
+        "name": "死靈精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "16249": {
+    "recipeId": 11391,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 12
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 2
+      }
+    ]
+  },
+  "16250": {
+    "recipeId": 11392,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 2
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 10
+      }
+    ]
+  },
+  "16251": {
+    "recipeId": 11393,
+    "reagents": [
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 15
+      }
+    ]
+  },
+  "16252": {
+    "recipeId": 11394,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 12811,
+        "name": "正義寶珠",
+        "quantity": 2
+      }
+    ]
+  },
+  "16253": {
+    "recipeId": 11395,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 15
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 10
+      }
+    ]
+  },
+  "16254": {
+    "recipeId": 11396,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 6
+      },
+      {
+        "id": 12808,
+        "name": "死靈精華",
+        "quantity": 6
+      },
+      {
+        "id": 12803,
+        "name": "生命精華",
+        "quantity": 6
+      }
+    ]
+  },
+  "16255": {
+    "recipeId": 11397,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 12
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 2
+      }
+    ]
+  },
+  "17725": {
+    "recipeId": 12138,
+    "reagents": [
+      {
+        "id": 11135,
+        "name": "強效秘法精華",
+        "quantity": 1
+      },
+      {
+        "id": 11137,
+        "name": "幻象之塵",
+        "quantity": 1
+      },
+      {
+        "id": 11139,
+        "name": "大塊閃光碎片",
+        "quantity": 1
+      },
+      {
+        "id": 3819,
+        "name": "冬刺草",
+        "quantity": 1
+      }
+    ]
+  },
+  "18259": {
+    "recipeId": 12300,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 12
+      },
+      {
+        "id": 7078,
+        "name": "火焰精華",
+        "quantity": 4
+      },
+      {
+        "id": 7080,
+        "name": "水之精華",
+        "quantity": 4
+      },
+      {
+        "id": 7082,
+        "name": "空氣精華",
+        "quantity": 4
+      },
+      {
+        "id": 13926,
+        "name": "金珍珠",
+        "quantity": 2
+      }
+    ]
+  },
+  "18260": {
+    "recipeId": 12301,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 8
+      },
+      {
+        "id": 12803,
+        "name": "生命精華",
+        "quantity": 6
+      },
+      {
+        "id": 7080,
+        "name": "水之精華",
+        "quantity": 6
+      },
+      {
+        "id": 12811,
+        "name": "正義寶珠",
+        "quantity": 1
+      }
+    ]
+  },
+  "19444": {
+    "recipeId": 12717,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 6
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 6
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 4
+      },
+      {
+        "id": 7076,
+        "name": "大地精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "19445": {
+    "recipeId": 12718,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 6
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 6
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 4
+      },
+      {
+        "id": 7082,
+        "name": "空氣精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "19446": {
+    "recipeId": 12719,
+    "reagents": [
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 16
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 4
+      },
+      {
+        "id": 7080,
+        "name": "水之精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "19447": {
+    "recipeId": 12720,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 2
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 20
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 4
+      },
+      {
+        "id": 12803,
+        "name": "生命精華",
+        "quantity": 6
+      }
+    ]
+  },
+  "19448": {
+    "recipeId": 12721,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 10
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 8
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 15
+      }
+    ]
+  },
+  "19449": {
+    "recipeId": 12722,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 15
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 12
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 20
+      }
+    ]
+  },
+  "20726": {
+    "recipeId": 13121,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 4
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 6
+      },
+      {
+        "id": 18512,
+        "name": "幼蟲酸液",
+        "quantity": 8
+      }
+    ]
+  },
+  "20727": {
+    "recipeId": 13122,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 10
+      },
+      {
+        "id": 12808,
+        "name": "死靈精華",
+        "quantity": 6
+      }
+    ]
+  },
+  "20728": {
+    "recipeId": 13123,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 10
+      },
+      {
+        "id": 7080,
+        "name": "水之精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "20729": {
+    "recipeId": 13124,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 2
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 10
+      },
+      {
+        "id": 7078,
+        "name": "火焰精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "20730": {
+    "recipeId": 13125,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 12811,
+        "name": "正義寶珠",
+        "quantity": 1
+      }
+    ]
+  },
+  "20731": {
+    "recipeId": 13126,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 7082,
+        "name": "空氣精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "20732": {
+    "recipeId": 13127,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 7078,
+        "name": "火焰精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "20733": {
+    "recipeId": 13128,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 2
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 12803,
+        "name": "生命精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "20734": {
+    "recipeId": 13129,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 13468,
+        "name": "黑蓮花",
+        "quantity": 2
+      }
+    ]
+  },
+  "20735": {
+    "recipeId": 13130,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 4
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 6
+      },
+      {
+        "id": 11754,
+        "name": "黑鑽石",
+        "quantity": 2
+      }
+    ]
+  },
+  "20736": {
+    "recipeId": 13131,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 12809,
+        "name": "守護之石",
+        "quantity": 8
+      }
+    ]
+  },
+  "22392": {
+    "recipeId": 13845,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 10
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 6
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 14
+      },
+      {
+        "id": 7082,
+        "name": "空氣精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "215129": {
+    "recipeId": 49816,
+    "reagents": [
+      {
+        "id": 11174,
+        "name": "次級虛空精華",
+        "quantity": 4
+      },
+      {
+        "id": 5637,
+        "name": "大牙齒",
+        "quantity": 2
+      },
+      {
+        "id": 11177,
+        "name": "小塊強光碎片",
+        "quantity": 2
+      }
+    ]
+  },
+  "215138": {
+    "recipeId": 49854,
+    "reagents": [
+      {
+        "id": 11177,
+        "name": "小塊強光碎片",
+        "quantity": 1
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 2
+      }
+    ]
+  },
+  "228982": {
+    "recipeId": 51427,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 12
+      },
+      {
+        "id": 7078,
+        "name": "火焰精華",
+        "quantity": 4
+      },
+      {
+        "id": 7080,
+        "name": "水之精華",
+        "quantity": 4
+      },
+      {
+        "id": 7076,
+        "name": "大地精華",
+        "quantity": 1
+      },
+      {
+        "id": 12811,
+        "name": "正義寶珠",
+        "quantity": 1
+      }
+    ]
+  },
+  "229008": {
+    "recipeId": 13127,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 7078,
+        "name": "火焰精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "229009": {
+    "recipeId": 13128,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 2
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 12803,
+        "name": "生命精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "249474": {
+    "recipeId": 54401,
+    "reagents": [
+      {
+        "id": 10938,
+        "name": "次級魔法精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "249475": {
+    "recipeId": 54402,
+    "reagents": [
+      {
+        "id": 10938,
+        "name": "次級魔法精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "249479": {
+    "recipeId": 54406,
+    "reagents": [
+      {
+        "id": 10940,
+        "name": "奇異之塵",
+        "quantity": 10
+      },
+      {
+        "id": 11084,
+        "name": "大塊微光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 11082,
+        "name": "強效星界精華",
+        "quantity": 4
+      },
+      {
+        "id": 249391,
+        "name": "黃鐵",
+        "quantity": 4
+      },
+      {
+        "id": 249399,
+        "name": "褶邊地衣",
+        "quantity": 4
+      }
+    ]
+  },
+  "249480": {
+    "recipeId": 54407,
+    "reagents": [
+      {
+        "id": 11083,
+        "name": "靈魂之塵",
+        "quantity": 6
+      },
+      {
+        "id": 11084,
+        "name": "大塊微光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 11082,
+        "name": "強效星界精華",
+        "quantity": 6
+      },
+      {
+        "id": 249391,
+        "name": "黃鐵",
+        "quantity": 4
+      },
+      {
+        "id": 2775,
+        "name": "銀礦石",
+        "quantity": 4
+      }
+    ]
+  },
+  "249481": {
+    "recipeId": 54408,
+    "reagents": [
+      {
+        "id": 11083,
+        "name": "靈魂之塵",
+        "quantity": 8
+      },
+      {
+        "id": 11084,
+        "name": "大塊微光碎片",
+        "quantity": 6
+      },
+      {
+        "id": 11082,
+        "name": "強效星界精華",
+        "quantity": 2
+      },
+      {
+        "id": 249409,
+        "name": "天藍染料",
+        "quantity": 4
+      },
+      {
+        "id": 249410,
+        "name": "硫酸",
+        "quantity": 4
+      }
+    ]
+  },
+  "249486": {
+    "recipeId": 54450,
+    "reagents": [
+      {
+        "id": 11134,
+        "name": "次級秘法精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "249489": {
+    "recipeId": 54451,
+    "reagents": [
+      {
+        "id": 11134,
+        "name": "次級秘法精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "249496": {
+    "recipeId": 54418,
+    "reagents": [
+      {
+        "id": 11175,
+        "name": "強效虛空精華",
+        "quantity": 4
+      },
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 4
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 10
+      },
+      {
+        "id": 249410,
+        "name": "硫酸",
+        "quantity": 4
+      },
+      {
+        "id": 249425,
+        "name": "鋁土礦",
+        "quantity": 4
+      }
+    ]
+  },
+  "249502": {
+    "recipeId": 54419,
+    "reagents": [
+      {
+        "id": 11175,
+        "name": "強效虛空精華",
+        "quantity": 5
+      },
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 3
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 8
+      },
+      {
+        "id": 249409,
+        "name": "天藍染料",
+        "quantity": 4
+      },
+      {
+        "id": 249430,
+        "name": "洋紅染料",
+        "quantity": 4
+      }
+    ]
+  },
+  "249503": {
+    "recipeId": 54420,
+    "reagents": [
+      {
+        "id": 11175,
+        "name": "強效虛空精華",
+        "quantity": 3
+      },
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 5
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 4
+      },
+      {
+        "id": 249391,
+        "name": "黃鐵",
+        "quantity": 4
+      },
+      {
+        "id": 249424,
+        "name": "玫瑰冠草",
+        "quantity": 4
+      }
+    ]
+  },
+  "249504": {
+    "recipeId": 54422,
+    "reagents": [
+      {
+        "id": 11175,
+        "name": "強效虛空精華",
+        "quantity": 2
+      },
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 8
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 6
+      },
+      {
+        "id": 249410,
+        "name": "硫酸",
+        "quantity": 4
+      },
+      {
+        "id": 249430,
+        "name": "洋紅染料",
+        "quantity": 4
+      }
+    ]
+  },
+  "249505": {
+    "recipeId": 54423,
+    "reagents": [
+      {
+        "id": 11175,
+        "name": "強效虛空精華",
+        "quantity": 8
+      },
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 2
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 2
+      },
+      {
+        "id": 249409,
+        "name": "天藍染料",
+        "quantity": 4
+      },
+      {
+        "id": 249430,
+        "name": "洋紅染料",
+        "quantity": 4
+      }
+    ]
+  },
+  "249510": {
+    "recipeId": 54428,
+    "reagents": [
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 10
+      },
+      {
+        "id": 11175,
+        "name": "強效虛空精華",
+        "quantity": 4
+      },
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 2
+      }
+    ]
+  },
+  "249514": {
+    "recipeId": 54432,
+    "reagents": [
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 3
+      },
+      {
+        "id": 11174,
+        "name": "次級虛空精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "249516": {
+    "recipeId": 54434,
+    "reagents": [
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 2
+      },
+      {
+        "id": 15407,
+        "name": "熟化毛皮",
+        "quantity": 1
+      }
+    ]
+  },
+  "249524": {
+    "recipeId": 54440,
+    "reagents": [
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 3
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 3
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 1
+      }
+    ]
+  },
+  "249534": {
+    "recipeId": 51697,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 2
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 5
+      },
+      {
+        "id": 12753,
+        "name": "暗影之皮",
+        "quantity": 2
+      }
+    ]
+  },
+  "249535": {
+    "recipeId": 54446,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 2
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 5
+      },
+      {
+        "id": 248822,
+        "name": "死亡蓮花",
+        "quantity": 4
+      }
+    ]
+  },
+  "249536": {
+    "recipeId": 51696,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 2
+      },
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 5
+      },
+      {
+        "id": 13180,
+        "name": "斯坦索姆聖水",
+        "quantity": 5
+      },
+      {
+        "id": 12735,
+        "name": "磨損的憎惡縫合線",
+        "quantity": 2
+      }
+    ]
+  },
+  "249538": {
+    "recipeId": 54448,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 10
+      }
+    ]
+  },
+  "249539": {
+    "recipeId": 54449,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 3
+      }
+    ]
+  },
+  "274391": {
+    "recipeId": 51801,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 2
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 18
+      },
+      {
+        "id": 7082,
+        "name": "空氣精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "274392": {
+    "recipeId": 51802,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 2
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 18
+      },
+      {
+        "id": 7080,
+        "name": "水之精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "274393": {
+    "recipeId": 51803,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 6
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 18
+      },
+      {
+        "id": 7082,
+        "name": "空氣精華",
+        "quantity": 1
+      },
+      {
+        "id": 7080,
+        "name": "水之精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "274394": {
+    "recipeId": 51804,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 3
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 24
+      },
+      {
+        "id": 12938,
+        "name": "英雄之血",
+        "quantity": 1
+      },
+      {
+        "id": 8831,
+        "name": "紫蓮花",
+        "quantity": 6
+      }
+    ]
+  },
+  "274395": {
+    "recipeId": 51805,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 6
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 18
+      },
+      {
+        "id": 7076,
+        "name": "大地精華",
+        "quantity": 2
+      }
+    ]
+  },
+  "274398": {
+    "recipeId": 54452,
+    "reagents": [
+      {
+        "id": 20725,
+        "name": "聯結水晶",
+        "quantity": 4
+      },
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 8
+      },
+      {
+        "id": 7076,
+        "name": "大地精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "274399": {
+    "recipeId": 51809,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 3
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 9
+      },
+      {
+        "id": 7078,
+        "name": "火焰精華",
+        "quantity": 1
+      }
+    ]
+  },
+  "274400": {
+    "recipeId": 51806,
+    "reagents": [
+      {
+        "id": 14344,
+        "name": "大塊魔光碎片",
+        "quantity": 5
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 15
+      },
+      {
+        "id": 12938,
+        "name": "英雄之血",
+        "quantity": 1
+      }
+    ]
+  },
+  "274401": {
+    "recipeId": 51807,
+    "reagents": [
+      {
+        "id": 16203,
+        "name": "強效不滅精華",
+        "quantity": 3
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 9
+      },
+      {
+        "id": 12808,
+        "name": "死靈精華",
+        "quantity": 12
+      },
+      {
+        "id": 8831,
+        "name": "紫蓮花",
+        "quantity": 2
+      }
+    ]
+  },
+  "274424": {
+    "recipeId": 58428,
+    "reagents": [
+      {
+        "id": 248822,
+        "name": "死亡蓮花",
+        "quantity": 1
+      },
+      {
+        "id": 14343,
+        "name": "小塊魔光碎片",
+        "quantity": 2
+      },
+      {
+        "id": 16204,
+        "name": "幻影之塵",
+        "quantity": 12
+      },
+      {
+        "id": 16202,
+        "name": "次級不滅精華",
+        "quantity": 4
+      }
+    ]
+  },
+  "289560": {
+    "recipeId": 59890,
+    "reagents": [
+      {
+        "id": 11178,
+        "name": "大塊強光碎片",
+        "quantity": 2
+      },
+      {
+        "id": 11176,
+        "name": "夢境之塵",
+        "quantity": 8
+      },
+      {
+        "id": 11175,
+        "name": "強效虛空精華",
+        "quantity": 2
+      },
+      {
+        "id": 12361,
+        "name": "藍寶石",
+        "quantity": 1
+      }
+    ]
+  }
+}

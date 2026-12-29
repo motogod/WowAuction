@@ -1,0 +1,42 @@
+{
+  "version": "forever-equipment-v1",
+  "checkedAt": "2026-12-17",
+  "referenceCommit": "3889c9aa527ca6f21df97595e768053731debcf1",
+  "ratingPerPercent": {
+    "hit": 10,
+    "crit": 14,
+    "haste": 10,
+    "expertise": 10,
+    "dodge": 12,
+    "parry": 15,
+    "block": 5
+  },
+  "critPerAgilityAt60": {
+    "1": 0.05,
+    "2": 0.0506,
+    "3": 0.0189,
+    "4": 0.0345,
+    "5": 0.05,
+    "7": 0.0508,
+    "8": 0.0514,
+    "9": 0.05,
+    "11": 0.05
+  },
+  "critPerIntellectAt60": {
+    "1": 0.0,
+    "2": 0.0167,
+    "3": 0.0165,
+    "4": 0.0,
+    "5": 0.0168,
+    "7": 0.0169,
+    "8": 0.0168,
+    "9": 0.0165,
+    "11": 0.0167
+  },
+  "sources": [
+    "https://github.com/wowsims/forever/blob/3889c9aa527ca6f21df97595e768053731debcf1/assets/db_inputs/basestats-forever/CombatRatings.txt",
+    "https://github.com/wowsims/forever/blob/3889c9aa527ca6f21df97595e768053731debcf1/sim/core/base_stats_auto_gen.go",
+    "https://github.com/wowsims/forever/blob/3889c9aa527ca6f21df97595e768053731debcf1/sim/core/attack_table_test.go",
+    "https://github.com/wowsims/forever/blob/3889c9aa527ca6f21df97595e768053731debcf1/sim/core/character.go"
+  ]
+}

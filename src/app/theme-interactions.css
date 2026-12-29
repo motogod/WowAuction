@@ -1,0 +1,150 @@
+/* Shared interaction feedback for the themed homepage and auction controls. */
+html:has(:is(.sky-home,.sky-auctions)) {
+  --control-hover-bg:#e5eff7;
+  --control-hover-fg:#205c87;
+  --control-hover-edge:#659cc2;
+  --control-hover-ring:#3984b52b;
+}
+html.dark:has(:is(.sky-home,.sky-auctions)) {
+  --control-hover-bg:#293c4e;
+  --control-hover-fg:#daedfc;
+  --control-hover-edge:#8bb9db;
+  --control-hover-ring:#8bb9db30;
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) :is(#site-market-region,#site-display-language,nav a),
+:is(.sky-home,.sky-auctions) .market-selector [role=group] > button,
+.sky-auctions .auction-search-card .auction-mode-button,
+.sky-auctions .sky-market-controls :is(.sky-scope-tabs > button,.sky-topic-filter button[data-topic]) {
+  transition:background-color 160ms ease,color 160ms ease,border-color 160ms ease,box-shadow 160ms ease;
+}
+/* Higher specificity restores feedback covered by the static theme surfaces. */
+html header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) :is(#site-market-region,#site-display-language):is(:hover,:focus-visible):not(:disabled),
+html header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a:is(:hover,:focus-visible):not([aria-disabled=true]),
+html :is(.sky-home,.sky-auctions) .auction-search-card .market-selector [role=group] > button:is(:hover,:focus-visible):not(:disabled),
+html .sky-home .market-selector [role=group] > button:is(:hover,:focus-visible):not(:disabled),
+html .sky-auctions .auction-search-card .auction-mode-button:is(:hover,:focus-visible):not(:disabled),
+html .sky-auctions .sky-market-controls .sky-scope-tabs > button:is(:hover,:focus-visible):not(:disabled),
+html .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic]:is(:hover,:focus-visible):not(:disabled) {
+  color:var(--control-hover-fg);
+  background:var(--control-hover-bg);
+  border-color:var(--control-hover-edge);
+  box-shadow:inset 0 0 0 1px var(--control-hover-edge),0 0 9px var(--control-hover-ring);
+}
+/* Selected controls brighten too, while keeping their selected shape/underline. */
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page]:is(:hover,:focus-visible):not([aria-disabled=true]),
+html.dark .sky-auctions .auction-search-card .market-selector [role=group] > button[aria-pressed=true]:is(:hover,:focus-visible):not(:disabled),
+html.dark .sky-auctions .sky-market-controls .sky-scope-tabs > button[aria-pressed=true]:is(:hover,:focus-visible):not(:disabled),
+html.dark .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic][aria-pressed=true]:is(:hover,:focus-visible):not(:disabled) {
+  color:var(--control-hover-fg);
+  background:var(--control-hover-bg);
+  border-color:var(--control-hover-edge);
+  box-shadow:inset 0 0 0 1px var(--control-hover-edge),0 0 9px var(--control-hover-ring);
+}
+html .sky-auctions .sky-market-controls .sky-scope-tabs > button:is(:hover,:focus-visible):not(:disabled) {
+  box-shadow:0 3px 7px -4px var(--control-hover-edge);
+}
+html :is(.sky-home,.sky-auctions) .market-selector button:is(:hover,:focus-visible) [data-market-icon] {opacity:1;}
+@media(prefers-reduced-motion:reduce) {
+  header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) :is(#site-market-region,#site-display-language,nav a),
+  :is(.sky-home,.sky-auctions) .market-selector [role=group] > button,
+  .sky-auctions .auction-search-card .auction-mode-button,
+  .sky-auctions .sky-market-controls :is(.sky-scope-tabs > button,.sky-topic-filter button[data-topic]) {transition:none;}
+}
+/* One moving selection surface per group instead of swapping button fills. */
+:is(.sky-auctions,.market-ranking-tabs) .filter-moving-indicator {position:absolute;left:0;top:0;pointer-events:none;opacity:0;transition:transform 320ms cubic-bezier(.22,1,.36,1),width 320ms cubic-bezier(.22,1,.36,1),height 320ms ease;}
+:is(.sky-auctions,.market-ranking-tabs) .filter-moving-indicator[data-ready=true] {opacity:1;}
+:is(.sky-auctions,.market-ranking-tabs) .filter-moving-scope {background:#286f9e;border-radius:2px;z-index:2;}
+.sky-auctions .filter-moving-topic {background:#e0edf6;border-radius:999px;z-index:0;}
+html.dark :is(.sky-auctions,.market-ranking-tabs) .filter-moving-scope {background:#8fb6d7;}
+html.dark .sky-auctions .filter-moving-topic {background:#203345;}
+html .sky-auctions .sky-market-controls .sky-scope-tabs > button[aria-pressed=true] {border-bottom-color:transparent;}
+html .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic] {position:relative;z-index:1;}
+html .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic][aria-pressed=true]:not(:hover):not(:focus-visible) {background:transparent;}
+@media(prefers-reduced-motion:reduce){:is(.sky-auctions,.market-ranking-tabs) .filter-moving-indicator{transition:none;}}
+html.dark .sky-auctions .sky-market-controls .sky-scope-tabs > button[aria-pressed=true] {border-bottom-color:transparent;}
+
+/* Hover stays quieter than selection; keyboard focus keeps its clear ring. */
+html:has(:is(.sky-home,.sky-auctions)) {
+  --nav-quiet-hover:#30465c0a;
+  --nav-quiet-text:#52657a;
+  --nav-selected-text:#225f8d;
+  --nav-selected-fill:linear-gradient(#4b94bc,#266b9a);
+  --nav-selected-edge:#b29a63;
+}
+html.dark:has(:is(.sky-home,.sky-auctions)) {
+  --nav-quiet-hover:#ffffff06;
+  --nav-quiet-text:#bdc7d3;
+  --nav-selected-text:#b8d7ee;
+  --nav-selected-fill:linear-gradient(#3b6585,#203345);
+  --nav-selected-edge:#608bae;
+}
+html:is(.dark,:root) header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a:hover:not(:focus-visible):not([aria-disabled=true]) {
+  background:var(--nav-quiet-hover);color:var(--nav-quiet-text);border-color:transparent;box-shadow:none;
+}
+html:is(.dark,:root) header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page]:hover:not(:focus-visible):not([aria-disabled=true]) {
+  background:var(--nav-selected-fill);color:#eff6fc;border-color:var(--nav-selected-edge);box-shadow:none;
+}
+html:is(.dark,:root) .sky-auctions .sky-market-controls .sky-scope-tabs > button:hover:not(:focus-visible):not(:disabled),
+html:is(.dark,:root) .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic]:hover:not(:focus-visible):not(:disabled) {
+  background:var(--nav-quiet-hover);color:var(--nav-quiet-text);border-color:transparent;box-shadow:none;
+}
+html:is(.dark,:root) .sky-auctions .sky-market-controls .sky-scope-tabs > button[aria-pressed=true]:hover:not(:focus-visible):not(:disabled),
+html:is(.dark,:root) .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic][aria-pressed=true]:hover:not(:focus-visible):not(:disabled) {
+  background:transparent;color:var(--nav-selected-text);border-color:transparent;box-shadow:none;
+}
+/* The shared layout keeps this selection surface mounted across route changes. */
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav:has(.filter-moving-nav) {isolation:isolate;}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .filter-moving-nav {position:absolute;left:0;top:0;pointer-events:none;z-index:0;opacity:0;border-radius:11px 3px;background:var(--nav-selected-fill);border:1px solid var(--nav-selected-edge);transition:transform 320ms cubic-bezier(.22,1,.36,1),width 320ms cubic-bezier(.22,1,.36,1),height 320ms ease;}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .filter-moving-nav[data-ready=true] {opacity:1;}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav:has(.filter-moving-nav) a {position:relative;z-index:1;}
+html:is(.dark,:root) header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav:has(.filter-moving-nav) a[aria-current=page],
+html:is(.dark,:root) header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav:has(.filter-moving-nav) a[aria-current=page]:hover:not(:focus-visible):not([aria-disabled=true]) {background:transparent;box-shadow:none;border-color:transparent;}
+@media(prefers-reduced-motion:reduce){header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .filter-moving-nav{transition:none;}}
+/* Text follows the click immediately; only the selection surface travels. */
+html:is(.dark,:root) header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav:has(.filter-moving-nav) a[data-nav][data-nav-selected]:is(:any-link,:hover,:focus-visible) {
+  color:var(--nav-quiet-text);
+  transition-property:background-color,border-color,box-shadow;
+}
+html:is(.dark,:root) header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav:has(.filter-moving-nav) a[data-nav][data-nav-selected=true]:is(:any-link,:hover,:focus-visible) {color:#fff;}
+/* Item modal chrome has no separator; retain separators within the item details. */
+html .item-info-dialog [data-scope=dialog][data-part=header] {border-bottom:0;box-shadow:none;}
+html .item-info-dialog [data-scope=dialog][data-part=footer] {border-top:0;box-shadow:none;}
+/* Profession identity remains selected after the pointer leaves the button. */
+html:is(.dark,:root) .sky-auctions .recipe-profession-button[aria-pressed=true] {
+  background:var(--profession-color);
+  border-color:var(--profession-color);
+  color:#fff;
+  box-shadow:inset 0 1px 0 #ffffff20;
+}
+@media(hover:hover) {
+  html:is(.dark,:root) .sky-auctions .recipe-profession-button[aria-pressed=true]:hover {
+    background:color-mix(in srgb,var(--profession-color) 88%,#fff);
+    border-color:var(--profession-color);
+  }
+}
+/* Compact refresh action, shared by timestamp rows and the mobile header. */
+html:is(.dark,:root) .refresh-icon-button[data-refresh],
+html:is(.dark,:root) .sky-refresh-control .refresh-icon-button[data-refresh] {
+  width:36px;height:36px;min-width:36px;min-height:36px;padding:0;
+  border:0;border-radius:50%;background:#e0eaf2;color:#376c91;box-shadow:none;
+  transition:background-color 160ms ease,color 160ms ease,box-shadow 160ms ease;
+}
+html.dark .refresh-icon-button[data-refresh],
+html.dark .sky-refresh-control .refresh-icon-button[data-refresh] {background:#253341;color:#a8c7de;}
+html:is(.dark,:root) .refresh-icon-button[data-refresh]:hover:not(:disabled) {background:#cfdfeb;color:#225f8d;box-shadow:0 0 0 2px #3984b51a;}
+html.dark .refresh-icon-button[data-refresh]:hover:not(:disabled) {background:#30485c;color:#e0effb;}
+html:is(.dark,:root) .refresh-icon-button[data-refresh]:focus-visible {outline:2px solid #78a8ca;outline-offset:3px;}
+@media(prefers-reduced-motion:reduce){html:is(.dark,:root) .refresh-icon-button[data-refresh]{transition:none;}}
+
+@media (prefers-reduced-motion: no-preference) {
+  .ranking-note-enter { animation: ranking-note-in 300ms cubic-bezier(.22,1,.36,1); }
+  .ranking-list-enter { animation: ranking-list-in 340ms cubic-bezier(.22,1,.36,1) 35ms backwards; }
+}
+@keyframes ranking-note-in {
+  from { opacity: 0; transform: translateX(20px); }
+  to { opacity: 1; transform: translateX(0); }
+}
+@keyframes ranking-list-in {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}

@@ -1,0 +1,4631 @@
+{
+  "version": 1,
+  "source": "DungeonsForever2.2.48/Core/Data/zhTW/Data_DungeonLoot.lua",
+  "sha256": "0ca934ce3fa6e9324d58958d5664e43170ce365e7ca810f6f1c3893a21306d2a",
+  "notice": "Association reference only. Requires an existing catalog item and matching NPC/object source. Does not import plugin rates, confirmation flags or items. Some plugin numeric source hints differ from catalog NPC IDs (including model IDs); canonical IDs are taken from existing catalog sources matched to exact source names and item pairs, never copied blindly.",
+  "creatures": [
+    {
+      "instanceId": 249,
+      "npc": 10184,
+      "english": "Onyxia",
+      "zhTW": "奥妮克希亚",
+      "items": [
+        17966,
+        18423
+      ],
+      "pluginSection": "onyxias_lair",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 3065,
+      "npc": 261306,
+      "english": "Faldrim Anvilmar",
+      "zhTW": "法德林·安威瑪爾",
+      "items": [
+        270227,
+        271096,
+        271097
+      ],
+      "pluginSection": "hall_of_thanes",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 3065,
+      "npc": 261316,
+      "english": "Magmatus",
+      "zhTW": "瑪格馬圖斯",
+      "items": [
+        270230,
+        270231,
+        271095
+      ],
+      "pluginSection": "hall_of_thanes",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 3065,
+      "npc": 261311,
+      "english": "Plunder",
+      "zhTW": "劫掠者",
+      "items": [
+        270228,
+        270229,
+        271098
+      ],
+      "pluginSection": "hall_of_thanes",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 3065,
+      "npc": 261319,
+      "english": "Durgen Dirgehammer",
+      "zhTW": "杜根·挽錘",
+      "items": [
+        270256,
+        270260,
+        270261,
+        274286
+      ],
+      "pluginSection": "hall_of_thanes",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 389,
+      "npc": 11517,
+      "english": "Oggleflint",
+      "zhTW": "奧格弗林特",
+      "items": [
+        253912,
+        272996,
+        272998,
+        272999
+      ],
+      "pluginSection": "ragefire_chasm",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 389,
+      "npc": 11520,
+      "english": "Taragaman the Hungerer",
+      "zhTW": "飢餓者塔拉加曼",
+      "items": [
+        14145,
+        14148,
+        14149,
+        252774
+      ],
+      "pluginSection": "ragefire_chasm",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 389,
+      "npc": 11518,
+      "english": "Jergosh the Invoker",
+      "zhTW": "祈求者耶戈什",
+      "items": [
+        14147,
+        14150,
+        14151,
+        252773,
+        253904
+      ],
+      "pluginSection": "ragefire_chasm",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 389,
+      "npc": 11519,
+      "english": "Bazzalan",
+      "zhTW": "巴扎蘭",
+      "items": [
+        252771,
+        253910,
+        253912,
+        273003,
+        273005,
+        273007
+      ],
+      "pluginSection": "ragefire_chasm",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2999,
+      "npc": 250660,
+      "english": "The Baron",
+      "zhTW": "男爵",
+      "items": [
+        271204,
+        271205,
+        271206,
+        280438
+      ],
+      "pluginSection": "ruins_of_lordaeron",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2999,
+      "npc": 250483,
+      "english": "Witherfang",
+      "zhTW": "枯牙",
+      "items": [
+        271201,
+        271202,
+        271203
+      ],
+      "pluginSection": "ruins_of_lordaeron",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 2999,
+      "npc": 250631,
+      "english": "The Abandoned",
+      "zhTW": "被遺棄者",
+      "items": [
+        271207,
+        271208,
+        271216
+      ],
+      "pluginSection": "ruins_of_lordaeron",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2999,
+      "npc": 256097,
+      "english": "Bjork",
+      "zhTW": "比約克",
+      "items": [
+        271209,
+        271210,
+        271217
+      ],
+      "pluginSection": "ruins_of_lordaeron",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2999,
+      "npc": 250657,
+      "english": "Rath'mael",
+      "zhTW": "拉斯瑪爾",
+      "items": [
+        271213,
+        271214,
+        271215,
+        273085
+      ],
+      "pluginSection": "ruins_of_lordaeron",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2999,
+      "npc": 256035,
+      "english": "Viktor the Vile",
+      "zhTW": "邪惡的維克多",
+      "items": [
+        271211,
+        271212,
+        271218
+      ],
+      "pluginSection": "ruins_of_lordaeron",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2999,
+      "npc": 255699,
+      "english": "Lordaeron Captain",
+      "zhTW": "洛丹倫上尉",
+      "items": [
+        6642
+      ],
+      "pluginSection": "ruins_of_lordaeron",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 3669,
+      "english": "Lord Cobrahn",
+      "zhTW": "考布萊恩",
+      "items": [
+        6460,
+        6465,
+        9738,
+        10410,
+        253908
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 3671,
+      "english": "Lady Anacondra",
+      "zhTW": "安娜科德拉",
+      "items": [
+        5404,
+        6446,
+        9739,
+        10412,
+        273088,
+        273098
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 3653,
+      "english": "Kresh",
+      "zhTW": "克雷什",
+      "items": [
+        6447,
+        13245,
+        251343,
+        273084
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 3670,
+      "english": "Lord Pythas",
+      "zhTW": "皮薩斯",
+      "items": [
+        6472,
+        6473,
+        9740,
+        251348,
+        252796,
+        253938,
+        273089
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 3674,
+      "english": "Skum",
+      "zhTW": "斯卡姆",
+      "items": [
+        6448,
+        6449,
+        252794,
+        253944,
+        273137
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 3673,
+      "english": "Lord Serpentis",
+      "zhTW": "瑟芬迪斯",
+      "items": [
+        5970,
+        6459,
+        6469,
+        9741,
+        10411,
+        253942,
+        273087
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 5775,
+      "english": "Verdan the Everliving",
+      "zhTW": "永生者沃爾丹",
+      "items": [
+        6629,
+        6630,
+        6631,
+        252795,
+        253938,
+        253948
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 3654,
+      "english": "Mutanus the Devourer",
+      "zhTW": "吞噬者穆坦努斯",
+      "items": [
+        6461,
+        6463,
+        6627,
+        10441
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 43,
+      "npc": 5912,
+      "english": "Deviate Faerie Dragon",
+      "zhTW": "變異精靈龍",
+      "items": [
+        5243,
+        6632
+      ],
+      "pluginSection": "wailing_caverns",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 644,
+      "english": "Rhahk'Zor",
+      "zhTW": "拉克佐",
+      "items": [
+        872,
+        5187,
+        252774,
+        253906,
+        273289
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 3586,
+      "english": "Miner Johnson",
+      "zhTW": "礦工約翰森",
+      "items": [
+        5443,
+        5444
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 643,
+      "english": "Sneed",
+      "zhTW": "斯尼德",
+      "items": [
+        5194,
+        5195,
+        273092,
+        273293
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 642,
+      "english": "Sneed's Shredder",
+      "zhTW": "斯尼德的伐木機",
+      "items": [
+        1937,
+        2169,
+        285292
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 1763,
+      "english": "Gilnid",
+      "zhTW": "基爾尼格",
+      "items": [
+        1156,
+        5199,
+        251340,
+        251342,
+        251344,
+        252771,
+        252772,
+        252773,
+        252775,
+        252776,
+        253904,
+        253908,
+        273086,
+        273297
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 646,
+      "english": "Mr. Smite",
+      "zhTW": "重拳先生",
+      "items": [
+        5192,
+        5196,
+        7230,
+        251340,
+        284715
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 647,
+      "english": "Captain Greenskin",
+      "zhTW": "綠皮船長",
+      "items": [
+        5200,
+        5201,
+        10403
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 639,
+      "english": "Edwin VanCleef",
+      "zhTW": "艾德溫·範克里夫",
+      "items": [
+        2874,
+        5191,
+        5193,
+        5202,
+        10399,
+        251346,
+        251349,
+        252792,
+        252793,
+        252794,
+        252795,
+        252796,
+        252797,
+        253938,
+        253940,
+        253944,
+        253946
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 36,
+      "npc": 645,
+      "english": "Cookie",
+      "zhTW": "曲奇",
+      "items": [
+        5197,
+        5198,
+        8490,
+        253912,
+        273102,
+        273298
+      ],
+      "pluginSection": "the_deadmines",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 3914,
+      "english": "Rethilgore",
+      "zhTW": "雷希戈爾",
+      "items": [
+        5254,
+        273456,
+        273457
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 3864,
+      "english": "Fel Steed / Shadow Charger",
+      "zhTW": "邪惡戰馬 / 暗影戰馬",
+      "items": [
+        932,
+        6341,
+        251340,
+        251342,
+        251344,
+        252771,
+        252773,
+        252775,
+        252776,
+        253906,
+        253908,
+        253912
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 3865,
+      "english": "Fel Steed / Shadow Charger",
+      "zhTW": "邪惡戰馬 / 暗影戰馬",
+      "items": [
+        251340,
+        251344,
+        253904
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 3886,
+      "english": "Razorclaw the Butcher",
+      "zhTW": "屠夫拉佐克勞",
+      "items": [
+        1292,
+        6226,
+        6633,
+        251345,
+        253938,
+        253944,
+        273096
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 3887,
+      "english": "Baron Silverlaine",
+      "zhTW": "席瓦萊恩男爵",
+      "items": [
+        6321,
+        6323,
+        252792,
+        273637
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 4278,
+      "english": "Commander Springvale",
+      "zhTW": "指揮官斯普林瓦爾",
+      "items": [
+        3191,
+        6320,
+        252796,
+        273105,
+        273643
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 4279,
+      "english": "Odo the Blindwatcher",
+      "zhTW": "盲眼守衛奧杜",
+      "items": [
+        6318,
+        6319,
+        273645
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 3872,
+      "english": "Deathsworn Captain",
+      "zhTW": "死亡之誓",
+      "items": [
+        6641,
+        6642
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 4627,
+      "english": "Arugal's Voidwalker",
+      "zhTW": "阿魯高的虛空行者",
+      "items": [
+        5943
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 4274,
+      "english": "Fenrus the Devourer",
+      "zhTW": "吞噬者芬魯斯",
+      "items": [
+        3230,
+        6340,
+        273646
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 3927,
+      "english": "Wolf Master Nandos",
+      "zhTW": "狼王南杜斯",
+      "items": [
+        3748,
+        6314,
+        273647
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 33,
+      "npc": 4275,
+      "english": "Archmage Arugal",
+      "zhTW": "大法師阿魯高",
+      "items": [
+        6220,
+        6324,
+        6392,
+        251347
+      ],
+      "pluginSection": "shadowfang_keep",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2998,
+      "npc": 260322,
+      "english": "Saltspine",
+      "zhTW": "鹽脊",
+      "items": [
+        273022,
+        273023,
+        273024
+      ],
+      "pluginSection": "excavation_wetlands",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2998,
+      "npc": 260325,
+      "english": "Shadetooth",
+      "zhTW": "暗齒",
+      "items": [
+        273025,
+        273026,
+        273027,
+        273106
+      ],
+      "pluginSection": "excavation_wetlands",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2998,
+      "npc": 260808,
+      "english": "Highland Horror",
+      "zhTW": "高地驚魂",
+      "items": [
+        270180
+      ],
+      "pluginSection": "excavation_wetlands",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 2998,
+      "npc": 260326,
+      "english": "Relic Guardian",
+      "zhTW": "遺物守護者",
+      "items": [
+        270865,
+        270866,
+        273028,
+        273029,
+        273030,
+        273097
+      ],
+      "pluginSection": "excavation_wetlands",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 48,
+      "npc": 4887,
+      "english": "Ghamoo-ra",
+      "zhTW": "加摩拉",
+      "items": [
+        6907,
+        6908,
+        251346,
+        252793,
+        252794,
+        252795,
+        253938,
+        273839
+      ],
+      "pluginSection": "blackfathom_deeps",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 48,
+      "npc": 4831,
+      "english": "Lady Sarevess",
+      "zhTW": "薩利維絲",
+      "items": [
+        888,
+        3078,
+        11121,
+        251345,
+        251346,
+        251347,
+        251348,
+        252792,
+        252795,
+        252796,
+        253942
+      ],
+      "pluginSection": "blackfathom_deeps",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 48,
+      "npc": 6243,
+      "english": "Gelihast",
+      "zhTW": "格里哈斯特",
+      "items": [
+        1470,
+        6905,
+        6906,
+        251351,
+        252819,
+        253978,
+        253982,
+        253984,
+        273141,
+        273840
+      ],
+      "pluginSection": "blackfathom_deeps",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 48,
+      "npc": 12902,
+      "english": "Lorgus Jett",
+      "zhTW": "洛古斯·杰特",
+      "items": [
+        251350,
+        251352,
+        251353,
+        251354,
+        252815,
+        252816,
+        252817,
+        253978,
+        253982,
+        253984,
+        253986,
+        273841,
+        273842,
+        273843
+      ],
+      "pluginSection": "blackfathom_deeps",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 48,
+      "npc": 12876,
+      "english": "Baron Aquanis",
+      "zhTW": "阿奎尼斯男爵",
+      "items": [
+        16782
+      ],
+      "pluginSection": "blackfathom_deeps",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 48,
+      "npc": 4832,
+      "english": "Twilight Lord Kelris",
+      "zhTW": "夢遊者克爾里斯",
+      "items": [
+        1155,
+        6903,
+        251353,
+        251354,
+        252814,
+        252815,
+        252819,
+        253984,
+        253986,
+        273846
+      ],
+      "pluginSection": "blackfathom_deeps",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 48,
+      "npc": 4830,
+      "english": "Old Serra'kis",
+      "zhTW": "瑟拉吉斯",
+      "items": [
+        6901,
+        6902,
+        6904,
+        251352,
+        251354,
+        252814,
+        252817,
+        253980,
+        253986
+      ],
+      "pluginSection": "blackfathom_deeps",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 48,
+      "npc": 4829,
+      "english": "Aku'mai",
+      "zhTW": "阿庫麥爾",
+      "items": [
+        6909,
+        6910,
+        6911,
+        251351,
+        251353,
+        252816,
+        252818,
+        252819,
+        253978,
+        253980,
+        253984
+      ],
+      "pluginSection": "blackfathom_deeps",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 34,
+      "npc": 1666,
+      "english": "Kam Deepfury",
+      "zhTW": "卡姆·深怒",
+      "items": [
+        2280,
+        251353,
+        251354,
+        252814,
+        252817,
+        252818,
+        252819,
+        253978,
+        253980,
+        253984,
+        273807,
+        273808
+      ],
+      "pluginSection": "the_stockade",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 34,
+      "npc": 1696,
+      "english": "Targorr the Dread",
+      "zhTW": "可怕的塔格爾",
+      "items": [
+        251346,
+        251347,
+        251348,
+        251349,
+        252794,
+        252797,
+        253938,
+        253940,
+        253942,
+        273804,
+        273805,
+        273806
+      ],
+      "pluginSection": "the_stockade",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 34,
+      "npc": 1717,
+      "english": "Hamhock",
+      "zhTW": "哈姆霍克",
+      "items": [
+        251350,
+        251352,
+        252814,
+        252817,
+        253980,
+        253984,
+        253986,
+        273809,
+        273810,
+        273811
+      ],
+      "pluginSection": "the_stockade",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 34,
+      "npc": 1716,
+      "english": "Bazil Thredd",
+      "zhTW": "巴基爾·斯瑞德",
+      "items": [
+        251351,
+        251353,
+        251354,
+        252814,
+        252815,
+        252818,
+        253976,
+        253978,
+        253980,
+        253984,
+        253986,
+        273824,
+        273825,
+        273827,
+        273829
+      ],
+      "pluginSection": "the_stockade",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 34,
+      "npc": 1663,
+      "english": "Dextren Ward",
+      "zhTW": "迪克斯特·瓦德",
+      "items": [
+        251350,
+        251351,
+        251353,
+        252814,
+        252818,
+        253980,
+        273817,
+        273819,
+        273820
+      ],
+      "pluginSection": "the_stockade",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 34,
+      "npc": 1720,
+      "english": "Bruegal Ironknuckle",
+      "zhTW": "布魯高·鐵拳",
+      "items": [
+        2941,
+        2942,
+        3228,
+        253978
+      ],
+      "pluginSection": "the_stockade",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2959,
+      "npc": 247126,
+      "english": "Atrexis the Grave Knight",
+      "zhTW": "墓穴騎士阿特雷克斯",
+      "items": [
+        273032,
+        273033,
+        273036
+      ],
+      "pluginSection": "city_of_dalaran",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2959,
+      "npc": 247032,
+      "english": "Lyn the Ignored",
+      "zhTW": "被無視的琳恩",
+      "items": [
+        273053,
+        273054,
+        273055
+      ],
+      "pluginSection": "city_of_dalaran",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2959,
+      "npc": 245999,
+      "english": "Arcane Anomaly",
+      "zhTW": "奧術畸體",
+      "items": [
+        273031,
+        273034,
+        273035
+      ],
+      "pluginSection": "city_of_dalaran",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2959,
+      "npc": 246017,
+      "english": "Unstable Sentinel",
+      "zhTW": "不穩定的哨兵",
+      "items": [
+        273046,
+        273047,
+        273048,
+        273099
+      ],
+      "pluginSection": "city_of_dalaran",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2959,
+      "npc": 246008,
+      "english": "Mana Devourer",
+      "zhTW": "法力吞噬者",
+      "items": [
+        273040,
+        273041,
+        273042
+      ],
+      "pluginSection": "city_of_dalaran",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2959,
+      "npc": 246003,
+      "english": "Fel Ancient",
+      "zhTW": "邪能古樹",
+      "items": [
+        273037,
+        273038,
+        273039
+      ],
+      "pluginSection": "city_of_dalaran",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 2959,
+      "npc": 246020,
+      "english": "Shade of the Archmage",
+      "zhTW": "大法師之影",
+      "items": [
+        273049,
+        273051,
+        273052,
+        273103
+      ],
+      "pluginSection": "city_of_dalaran",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 90,
+      "npc": 6231,
+      "english": "Techbot",
+      "zhTW": "科技機器人",
+      "items": [
+        9444
+      ],
+      "pluginSection": "gnomeregan",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 90,
+      "npc": 7361,
+      "english": "Grubbis",
+      "zhTW": "格魯比斯",
+      "items": [
+        9445,
+        251352,
+        253976,
+        253980,
+        253982,
+        253986,
+        274042,
+        274043
+      ],
+      "pluginSection": "gnomeregan",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 90,
+      "npc": 7079,
+      "english": "Viscous Fallout",
+      "zhTW": "粘性輻射塵",
+      "items": [
+        9452,
+        9453,
+        9454,
+        251351,
+        251352,
+        251353,
+        252818
+      ],
+      "pluginSection": "gnomeregan",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 90,
+      "npc": 6235,
+      "english": "Electrocutioner 6000",
+      "zhTW": "電刑器6000型",
+      "items": [
+        6893,
+        9446,
+        9447,
+        9448,
+        251350,
+        251353,
+        252814,
+        252815,
+        253976,
+        253986
+      ],
+      "pluginSection": "gnomeregan",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 90,
+      "npc": 6229,
+      "english": "Crowd Pummeler 9-60",
+      "zhTW": "群體打擊者9-60",
+      "items": [
+        9449,
+        9450,
+        251351,
+        251352,
+        251353,
+        252816,
+        253976,
+        253984,
+        274049,
+        274068
+      ],
+      "pluginSection": "gnomeregan",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 90,
+      "npc": 6228,
+      "english": "Dark Iron Ambassador",
+      "zhTW": "黑鐵大師",
+      "items": [
+        9455,
+        9456,
+        9457
+      ],
+      "pluginSection": "gnomeregan",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 90,
+      "npc": 7800,
+      "english": "Mekgineer Thermaplugg",
+      "zhTW": "機械師瑟瑪普拉格",
+      "items": [
+        4408,
+        4410,
+        4411,
+        4413,
+        4415,
+        4417,
+        7560,
+        7742,
+        9458,
+        9459,
+        9461,
+        9492,
+        11828,
+        251350,
+        251351,
+        252814,
+        252815,
+        252816,
+        252818,
+        253980,
+        253982,
+        253986
+      ],
+      "pluginSection": "gnomeregan",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 4424,
+      "english": "Aggem Thorncurse",
+      "zhTW": "阿格姆",
+      "items": [
+        6681,
+        251352,
+        251353,
+        251354,
+        252817,
+        252818,
+        252819,
+        253978,
+        253982,
+        253984,
+        253986,
+        274158,
+        274159
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 4428,
+      "english": "Death Speaker Jargba",
+      "zhTW": "亡語者賈格巴",
+      "items": [
+        2816,
+        6682,
+        6685,
+        251350,
+        251351,
+        251354,
+        252814,
+        252818,
+        253978,
+        253982,
+        253986
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 6168,
+      "english": "Roogug",
+      "zhTW": "魯古格",
+      "items": [
+        6841,
+        251350,
+        251351,
+        252819,
+        253980,
+        253982,
+        253986,
+        274149,
+        274152,
+        274155
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 4420,
+      "english": "Overlord Ramtusk",
+      "zhTW": "主宰拉姆塔斯",
+      "items": [
+        6686,
+        6687,
+        251351,
+        251354,
+        252817,
+        253976,
+        253978,
+        253980,
+        253982,
+        253986,
+        274161
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 4438,
+      "english": "Razorfen Spearhide",
+      "zhTW": "剃刀沼澤刺鬃守衛",
+      "items": [
+        6679
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 4422,
+      "english": "Agathelos the Raging",
+      "zhTW": "暴怒的阿迦賽羅斯",
+      "items": [
+        6690,
+        6691,
+        251350,
+        251352,
+        251354,
+        252817,
+        252818,
+        252819,
+        253982,
+        253984,
+        274160
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 4425,
+      "english": "Blind Hunter",
+      "zhTW": "盲眼獵手",
+      "items": [
+        6695,
+        6696,
+        6697
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 4421,
+      "english": "Charlga Razorflank",
+      "zhTW": "卡爾加·刺肋",
+      "items": [
+        6692,
+        6693,
+        6694,
+        17008,
+        251351,
+        251353,
+        251354,
+        252814,
+        252815,
+        253980,
+        253986,
+        273103,
+        274463
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 47,
+      "npc": 4842,
+      "english": "Earthcaller Halmgar",
+      "zhTW": "喚地者哈穆加",
+      "items": [
+        6688,
+        6689
+      ],
+      "pluginSection": "razorfen_kraul",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 3983,
+      "english": "Interrogator Vishas",
+      "zhTW": "審訊員韋沙斯",
+      "items": [
+        7682,
+        7683,
+        251350,
+        251351,
+        252814,
+        252817,
+        253978,
+        253984,
+        253986,
+        274290
+      ],
+      "pluginSection": "sm_graveyard",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 6490,
+      "english": "Azshir the Sleepless",
+      "zhTW": "永醒的艾希爾",
+      "items": [
+        7708,
+        7709,
+        7731
+      ],
+      "pluginSection": "sm_graveyard",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 6488,
+      "english": "Fallen Champion",
+      "zhTW": "死靈勇士",
+      "items": [
+        7689,
+        7690,
+        7691
+      ],
+      "pluginSection": "sm_graveyard",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 6489,
+      "english": "Ironspine",
+      "zhTW": "鐵脊死靈",
+      "items": [
+        7686,
+        7687,
+        7688,
+        251353
+      ],
+      "pluginSection": "sm_graveyard",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 4543,
+      "english": "Bloodmage Thalnos",
+      "zhTW": "血法師薩爾諾斯",
+      "items": [
+        7684,
+        7685,
+        251351,
+        251354,
+        252816,
+        252817,
+        252818,
+        252819,
+        253976,
+        253982,
+        274291
+      ],
+      "pluginSection": "sm_graveyard",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 14693,
+      "english": "Scorn",
+      "zhTW": "瑟克恩",
+      "items": [
+        23169
+      ],
+      "pluginSection": "sm_graveyard",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 3974,
+      "english": "Houndmaster Loksey",
+      "zhTW": "馴犬者洛克希",
+      "items": [
+        3456,
+        7710,
+        7756,
+        251350,
+        251352,
+        251353,
+        252814,
+        252819,
+        253976,
+        253986,
+        273109,
+        274292
+      ],
+      "pluginSection": "sm_library",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 6487,
+      "english": "Arcanist Doan",
+      "zhTW": "奧法師杜安",
+      "items": [
+        7711,
+        7712,
+        7713,
+        7714,
+        251401,
+        252844,
+        252896,
+        252899,
+        254040,
+        254044,
+        254046,
+        274293,
+        274294
+      ],
+      "pluginSection": "sm_library",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 3975,
+      "english": "Herod",
+      "zhTW": "赫洛德",
+      "items": [
+        7717,
+        7718,
+        7719,
+        10330,
+        252844,
+        252847,
+        252896,
+        252898,
+        254038,
+        254044,
+        274295
+      ],
+      "pluginSection": "sm_armory",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 129,
+      "npc": 7355,
+      "english": "Tuten'kash",
+      "zhTW": "圖特卡什",
+      "items": [
+        10775,
+        10776,
+        10777,
+        251398,
+        251399,
+        251401,
+        252846,
+        252847,
+        252898,
+        254042
+      ],
+      "pluginSection": "razorfen_downs",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 129,
+      "npc": 7357,
+      "english": "Mordresh Fire Eye",
+      "zhTW": "火眼莫德雷斯",
+      "items": [
+        10769,
+        10770,
+        10771,
+        251401,
+        252843,
+        252898,
+        254038
+      ],
+      "pluginSection": "razorfen_downs",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 129,
+      "npc": 8567,
+      "english": "Glutton",
+      "zhTW": "暴食者",
+      "items": [
+        10772,
+        10774,
+        251398,
+        252845,
+        252896,
+        254042,
+        274385
+      ],
+      "pluginSection": "razorfen_downs",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 129,
+      "npc": 7354,
+      "english": "Ragglesnout",
+      "zhTW": "拉戈斯諾特",
+      "items": [
+        10758,
+        10767,
+        10768,
+        252898
+      ],
+      "pluginSection": "razorfen_downs",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 129,
+      "npc": 7358,
+      "english": "Amnennar the Coldbringer",
+      "zhTW": "寒冰之王亞門納爾",
+      "items": [
+        10761,
+        10762,
+        10763,
+        10764,
+        10765,
+        252847,
+        254038,
+        254040,
+        274381
+      ],
+      "pluginSection": "razorfen_downs",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 129,
+      "npc": 7356,
+      "english": "Plaguemaw the Rotting",
+      "zhTW": "腐爛的普雷莫爾",
+      "items": [
+        10760,
+        10766,
+        251398,
+        274380
+      ],
+      "pluginSection": "razorfen_downs",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 4542,
+      "english": "High Inquisitor Fairbanks",
+      "zhTW": "大檢察官法爾班克斯",
+      "items": [
+        19507,
+        19508,
+        19509,
+        251398,
+        251400,
+        252844,
+        252845,
+        252898,
+        254042,
+        254046,
+        254048
+      ],
+      "pluginSection": "sm_cathedral",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 3976,
+      "english": "Scarlet Commander Mograine",
+      "zhTW": "血色十字軍指揮官莫格萊尼",
+      "items": [
+        7723,
+        7724,
+        7726,
+        10330,
+        251398,
+        251399,
+        251400,
+        251402,
+        254040
+      ],
+      "pluginSection": "sm_cathedral",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 189,
+      "npc": 3977,
+      "english": "High Inquisitor Whitemane",
+      "zhTW": "大檢察官懷特邁恩",
+      "items": [
+        7720,
+        7721,
+        7722,
+        251398,
+        251402,
+        252843,
+        252844,
+        252847,
+        252896,
+        252898,
+        254046,
+        254048
+      ],
+      "pluginSection": "sm_cathedral",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 6906,
+      "english": "The Lost Dwarves",
+      "zhTW": "失落的矮人",
+      "items": [
+        9399,
+        9400,
+        9401,
+        252843
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 6907,
+      "english": "The Lost Dwarves",
+      "zhTW": "失落的矮人",
+      "items": [
+        2459,
+        7453,
+        9394,
+        9398
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 6908,
+      "english": "The Lost Dwarves",
+      "zhTW": "失落的矮人",
+      "items": [
+        1177,
+        9403,
+        9404
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 6910,
+      "english": "Revelosh",
+      "zhTW": "魯維羅什",
+      "items": [
+        7741,
+        9387,
+        9388,
+        9389,
+        9390,
+        251398
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 7228,
+      "english": "Ironaya",
+      "zhTW": "艾隆納亞",
+      "items": [
+        9407,
+        9408,
+        9409,
+        274484
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 7023,
+      "english": "Obsidian Sentinel",
+      "zhTW": "黑曜石哨兵",
+      "items": [
+        8053,
+        274425,
+        274428,
+        274430,
+        274485
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 7206,
+      "english": "Ancient Stone Keeper",
+      "zhTW": "古代的石頭看守者",
+      "items": [
+        9410,
+        9411,
+        252845,
+        274431
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 7291,
+      "english": "Galgann Firehammer",
+      "zhTW": "加加恩·火錘",
+      "items": [
+        9412,
+        9419,
+        11310,
+        11311,
+        252897
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 4854,
+      "english": "Grimlok",
+      "zhTW": "格瑞姆洛克",
+      "items": [
+        7670,
+        9414,
+        9415,
+        9416,
+        251401
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 70,
+      "npc": 2748,
+      "english": "Archaedas",
+      "zhTW": "阿扎達斯",
+      "items": [
+        9413,
+        9418,
+        11118,
+        251404,
+        252919,
+        274432
+      ],
+      "pluginSection": "uldaman",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 8127,
+      "english": "Antu'sul",
+      "zhTW": "安圖蘇爾",
+      "items": [
+        9379,
+        9484,
+        9639,
+        9640,
+        9641,
+        252869,
+        252920
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7272,
+      "english": "Theka the Martyr",
+      "zhTW": "殉教者塞卡",
+      "items": [
+        10660,
+        274638,
+        274639,
+        274641
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 10080,
+      "english": "Sandarr Dunereaver",
+      "zhTW": "杉達爾·沙掠者",
+      "items": [
+        9523,
+        274659,
+        274660
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7271,
+      "english": "Witch Doctor Zum'rah",
+      "zhTW": "巫醫祖穆拉恩",
+      "items": [
+        18082,
+        18083,
+        251404,
+        252871,
+        254106,
+        274642
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7796,
+      "english": "Nekrum Gutchewer",
+      "zhTW": "耐克魯姆",
+      "items": [
+        9471,
+        274643,
+        274644,
+        274645
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7275,
+      "english": "Shadowpriest Sezz'ziz",
+      "zhTW": "暗影祭司塞瑟斯",
+      "items": [
+        9470,
+        9473,
+        9474,
+        9475,
+        252918,
+        252919,
+        254098
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 10081,
+      "english": "Dustwraith",
+      "zhTW": "灰塵怨靈",
+      "items": [
+        12469,
+        12471
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7274,
+      "english": "Sandfury Executioner",
+      "zhTW": "沙怒劊子手",
+      "items": [
+        8444,
+        9511
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7604,
+      "english": "Sergeant Bly",
+      "zhTW": "布萊中士",
+      "items": [
+        8548,
+        251399,
+        251402,
+        252896,
+        252899,
+        274646,
+        274647,
+        274648
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7795,
+      "english": "Hydromancer Velratha",
+      "zhTW": "水佔師維蕾薩",
+      "items": [
+        9234,
+        10661,
+        274651,
+        274652,
+        274653
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7273,
+      "english": "Gahz'rilla",
+      "zhTW": "加茲瑞拉",
+      "items": [
+        9467,
+        9469,
+        252868,
+        254096,
+        254106,
+        274657
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 7267,
+      "english": "Chief Ukorz Sandscalp",
+      "zhTW": "烏克茲·沙頂",
+      "items": [
+        9476,
+        9477,
+        9478,
+        9479,
+        11086,
+        251404,
+        251405,
+        252867,
+        254096,
+        254106
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 209,
+      "npc": 10082,
+      "english": "Zerillis",
+      "zhTW": "澤雷利斯",
+      "items": [
+        12470,
+        274658
+      ],
+      "pluginSection": "zul_farrak",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 12243,
+      "english": "Veng",
+      "zhTW": "溫格",
+      "items": [
+        17765
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13738,
+      "english": "Veng",
+      "zhTW": "溫格",
+      "items": [
+        17765
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13282,
+      "english": "Noxxion",
+      "zhTW": "諾克賽恩",
+      "items": [
+        17744,
+        17745,
+        17746
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 12258,
+      "english": "Razorlash",
+      "zhTW": "銳刺鞭笞者",
+      "items": [
+        17748,
+        17749,
+        17750,
+        17751
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13739,
+      "english": "Maraudos",
+      "zhTW": "瑪拉多斯",
+      "items": [
+        17764
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 12236,
+      "english": "Lord Vyletongue",
+      "zhTW": "維利塔恩",
+      "items": [
+        17752,
+        17754,
+        17755,
+        275864
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 12237,
+      "english": "Meshlok the Harvester",
+      "zhTW": "收割者麥什洛克",
+      "items": [
+        17741,
+        17742,
+        17767,
+        251406
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 12225,
+      "english": "Celebras the Cursed",
+      "zhTW": "被詛咒的塞雷布拉斯",
+      "items": [
+        17738,
+        17739,
+        17740
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 12203,
+      "english": "Landslide",
+      "zhTW": "蘭斯利德",
+      "items": [
+        17734,
+        17736,
+        17737,
+        17943,
+        251404,
+        252868,
+        252920,
+        252921,
+        254106
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13601,
+      "english": "Tinkerer Gizlock",
+      "zhTW": "工匠吉茲洛克",
+      "items": [
+        17717,
+        17718,
+        17719,
+        252920
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13596,
+      "english": "Rotgrip",
+      "zhTW": "洛特格里普",
+      "items": [
+        17728,
+        17730,
+        17732,
+        254102
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 12201,
+      "english": "Princess Theradras",
+      "zhTW": "瑟萊德絲公主",
+      "items": [
+        17707,
+        17710,
+        17711,
+        17713,
+        17714,
+        17715,
+        17766,
+        17780,
+        251403
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13718,
+      "english": "The Nameless Prophet",
+      "zhTW": "無名先知",
+      "items": [
+        17757
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13742,
+      "english": "Kolk",
+      "zhTW": "庫爾克",
+      "items": [
+        17761
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13741,
+      "english": "Gelk",
+      "zhTW": "蓋爾克",
+      "items": [
+        17762
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 349,
+      "npc": 13740,
+      "english": "Magra",
+      "zhTW": "瑪格拉",
+      "items": [
+        17763
+      ],
+      "pluginSection": "maraudon",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5714,
+      "english": "Loro",
+      "zhTW": "洛若爾",
+      "items": [
+        10783,
+        10784,
+        10785,
+        10786,
+        10787,
+        10788
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5713,
+      "english": "Gasher",
+      "zhTW": "加什爾",
+      "items": [
+        10783,
+        10784,
+        10785,
+        10786,
+        10787,
+        10788
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5717,
+      "english": "Mijan",
+      "zhTW": "米杉",
+      "items": [
+        10783,
+        10784,
+        10785,
+        10786,
+        10787,
+        10788
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5712,
+      "english": "Zolo",
+      "zhTW": "祖羅",
+      "items": [
+        10783,
+        10784,
+        10785,
+        10786,
+        10787,
+        10788
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5716,
+      "english": "Zul'Lor",
+      "zhTW": "祖羅爾",
+      "items": [
+        10783,
+        10784,
+        10785,
+        10786,
+        10787,
+        10788
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5715,
+      "english": "Hukku",
+      "zhTW": "胡庫",
+      "items": [
+        10783,
+        10784,
+        10785,
+        10786,
+        10787,
+        10788,
+        251404,
+        251407,
+        254100,
+        254106
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 8580,
+      "english": "Atal'alarion",
+      "zhTW": "阿塔拉利恩",
+      "items": [
+        10798,
+        10799,
+        10800
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5708,
+      "english": "Spawn of Hakkar",
+      "zhTW": "哈卡的後代",
+      "items": [
+        10801,
+        10802
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 8443,
+      "english": "Avatar of Hakkar",
+      "zhTW": "哈卡的化身",
+      "items": [
+        10663,
+        10838,
+        10842,
+        10843,
+        10844,
+        10845,
+        10846,
+        12462
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5710,
+      "english": "Jammal'an the Prophet",
+      "zhTW": "預言者迦瑪蘭",
+      "items": [
+        10806,
+        10807,
+        10808,
+        252869,
+        254102,
+        273119
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5711,
+      "english": "Ogom the Wretched",
+      "zhTW": "可悲的奧戈姆",
+      "items": [
+        10803,
+        10804,
+        10805
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5721,
+      "english": "Dreamscythe",
+      "zhTW": "德姆塞卡爾",
+      "items": [
+        10795,
+        10796,
+        10797,
+        12243,
+        12463,
+        12464,
+        12465,
+        12466,
+        254104
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5720,
+      "english": "Weaver",
+      "zhTW": "德拉維沃爾",
+      "items": [
+        10795,
+        10796,
+        10797,
+        12243,
+        12463,
+        12464,
+        12465,
+        12466
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5722,
+      "english": "Hazzas",
+      "zhTW": "哈扎斯",
+      "items": [
+        10795,
+        10796,
+        10797,
+        12243,
+        12463,
+        12464,
+        12465,
+        12466
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5719,
+      "english": "Morphaz",
+      "zhTW": "摩弗拉斯",
+      "items": [
+        10795,
+        10796,
+        10797,
+        12243,
+        12463,
+        12464,
+        12465,
+        12466,
+        20019,
+        20022,
+        20025,
+        20085,
+        251406,
+        252870,
+        252920
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 109,
+      "npc": 5709,
+      "english": "Shade of Eranikus",
+      "zhTW": "伊蘭尼庫斯的陰影",
+      "items": [
+        10454,
+        10828,
+        10829,
+        10833,
+        10835,
+        10836,
+        10837,
+        10847,
+        252920
+      ],
+      "pluginSection": "sunken_temple",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9025,
+      "english": "Lord Roccor",
+      "zhTW": "洛考爾",
+      "items": [
+        11630,
+        11631,
+        11632,
+        11813,
+        22234,
+        22397
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9018,
+      "english": "High Interrogator Gerstahn",
+      "zhTW": "審訊官格斯塔恩",
+      "items": [
+        11140,
+        11624,
+        11625,
+        11626,
+        22240
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9319,
+      "english": "Houndmaster Grebmar",
+      "zhTW": "馴犬者格雷布瑪爾",
+      "items": [
+        11623,
+        11627,
+        11628,
+        11629,
+        252920
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9027,
+      "english": "Ring of Law: Gorosh the Dervish",
+      "zhTW": "競技場：修行者高羅什",
+      "items": [
+        11726,
+        22257,
+        22266,
+        22271
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9028,
+      "english": "Ring of Law: Grizzle",
+      "zhTW": "競技場：格里茲爾",
+      "items": [
+        11610,
+        11702,
+        11703,
+        11722,
+        22270
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9029,
+      "english": "Ring of Law: Eviscerator",
+      "zhTW": "競技場：腕眼者",
+      "items": [
+        11679,
+        11685,
+        11686,
+        11730
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9030,
+      "english": "Ring of Law: Ok'thor the Breaker",
+      "zhTW": "競技場：破壞者奧科索爾",
+      "items": [
+        11662,
+        11665,
+        11728,
+        11824
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9031,
+      "english": "Ring of Law: Anub'shiah",
+      "zhTW": "競技場：阿努希爾",
+      "items": [
+        11675,
+        11677,
+        11678,
+        11731
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9032,
+      "english": "Ring of Law: Hedrum the Creeper",
+      "zhTW": "競技場：爬行者赫杜姆",
+      "items": [
+        11633,
+        11634,
+        11635,
+        11729
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9024,
+      "english": "Pyromancer Loregrain",
+      "zhTW": "控火師羅格雷恩",
+      "items": [
+        11207,
+        11747,
+        11748,
+        11749,
+        11750,
+        252918
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9041,
+      "english": "Warder Stilgiss",
+      "zhTW": "典獄官斯迪爾基斯",
+      "items": [
+        11782,
+        11783,
+        11784,
+        22241
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9042,
+      "english": "Verek",
+      "zhTW": "維雷克",
+      "items": [
+        276884
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9476,
+      "english": "Watchman Doomgrip",
+      "zhTW": "衛兵杜格瑞普",
+      "items": [
+        22205,
+        22254,
+        22255,
+        22256
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9056,
+      "english": "Fineous Darkvire",
+      "zhTW": "弗諾斯·達克維爾",
+      "items": [
+        11839,
+        11840,
+        11841,
+        11842,
+        22223,
+        254096
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9017,
+      "english": "Lord Incendius",
+      "zhTW": "伊森迪奧斯",
+      "items": [
+        11764,
+        11765,
+        11766,
+        11767,
+        19268
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9016,
+      "english": "Bael'Gar",
+      "zhTW": "貝爾加",
+      "items": [
+        11802,
+        11803,
+        11805,
+        11807
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9033,
+      "english": "General Angerforge",
+      "zhTW": "安格弗將軍",
+      "items": [
+        11810,
+        11816,
+        11817,
+        11820,
+        11821
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 8983,
+      "english": "Golem Lord Argelmach",
+      "zhTW": "傀儡統帥阿格曼奇",
+      "items": [
+        11669,
+        11819,
+        11822,
+        11823,
+        273113,
+        273127
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9502,
+      "english": "Phalanx",
+      "zhTW": "法拉克斯",
+      "items": [
+        11744,
+        11745,
+        22212,
+        276879
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9156,
+      "english": "Ambassador Flamelash",
+      "zhTW": "弗萊拉斯大使",
+      "items": [
+        11808,
+        11809,
+        11812,
+        11814,
+        11832,
+        273122
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 8923,
+      "english": "Panzor the Invincible",
+      "zhTW": "無敵的潘佐爾",
+      "items": [
+        11785,
+        11786,
+        11787,
+        22245
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9938,
+      "english": "Magmus",
+      "zhTW": "瑪格姆斯",
+      "items": [
+        11746,
+        11935,
+        22208,
+        22395,
+        22400,
+        277129
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 8929,
+      "english": "Princess Moira Bronzebeard",
+      "zhTW": "鐵爐堡公主茉艾拉·銅須",
+      "items": [
+        12553,
+        12554,
+        12556,
+        12557
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9019,
+      "english": "Emperor Dagran Thaurissan",
+      "zhTW": "達格蘭·索瑞森大帝",
+      "items": [
+        11684,
+        11815,
+        11924,
+        11928,
+        11930,
+        11931,
+        11932,
+        11933,
+        11934,
+        12033,
+        22204,
+        22207
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9537,
+      "english": "Hurley Blackbreath",
+      "zhTW": "霍爾雷·黑鬚",
+      "items": [
+        11735,
+        18043,
+        18044,
+        22275
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9543,
+      "english": "Ribbly Screwspigot",
+      "zhTW": "雷布里·斯庫比格特",
+      "items": [
+        2662,
+        2663,
+        11612,
+        11742
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 230,
+      "npc": 9499,
+      "english": "Plugger Spazzring",
+      "zhTW": "普拉格",
+      "items": [
+        12791,
+        12793,
+        18653,
+        254102,
+        276877
+      ],
+      "pluginSection": "blackrock_depths",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14354,
+      "english": "Pusillin",
+      "zhTW": "普希林",
+      "items": [
+        18249,
+        18267,
+        18316,
+        18320
+      ],
+      "pluginSection": "dire_maul_east",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11490,
+      "english": "Zevrim Thornhoof",
+      "zhTW": "瑟雷姆·刺蹄",
+      "items": [
+        18306,
+        18308,
+        18313,
+        18319,
+        18323
+      ],
+      "pluginSection": "dire_maul_east",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 13280,
+      "english": "Hydrospawn",
+      "zhTW": "海多斯博恩",
+      "items": [
+        18305,
+        18307,
+        18317,
+        18322,
+        18324,
+        19268
+      ],
+      "pluginSection": "dire_maul_east",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14327,
+      "english": "Lethtendris",
+      "zhTW": "蕾瑟塔蒂絲",
+      "items": [
+        18301,
+        18302,
+        18311,
+        18325
+      ],
+      "pluginSection": "dire_maul_east",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11492,
+      "english": "Alzzin the Wildshaper",
+      "zhTW": "奧茲恩",
+      "items": [
+        18309,
+        18310,
+        18312,
+        18314,
+        18315,
+        18318,
+        18321,
+        18326,
+        18327,
+        18328
+      ],
+      "pluginSection": "dire_maul_east",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 16097,
+      "english": "Isalien",
+      "zhTW": "伊薩莉恩",
+      "items": [
+        22304,
+        22314,
+        22315,
+        22345,
+        22401,
+        22472
+      ],
+      "pluginSection": "dire_maul_east",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10263,
+      "english": "Burning Felguard",
+      "zhTW": "燃燒地獄衛士",
+      "items": [
+        13181,
+        13182
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9219,
+      "english": "Spirestone Butcher",
+      "zhTW": "尖石屠夫",
+      "items": [
+        12608,
+        13286
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9196,
+      "english": "Highlord Omokk",
+      "zhTW": "歐莫克大王",
+      "items": [
+        12336,
+        12534,
+        13166,
+        13167,
+        13168,
+        13169,
+        13170,
+        16670
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9218,
+      "english": "Spirestone Battle Lord",
+      "zhTW": "尖石統帥",
+      "items": [
+        13284,
+        13285
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9217,
+      "english": "Spirestone Lord Magus",
+      "zhTW": "尖石首席法師",
+      "items": [
+        13261,
+        13282,
+        13283
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9236,
+      "english": "Shadow Hunter Vosh'gajin",
+      "zhTW": "暗影獵手沃什加斯",
+      "items": [
+        12626,
+        12651,
+        12653,
+        12654,
+        13255,
+        13257,
+        16712
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9237,
+      "english": "War Master Voone",
+      "zhTW": "指揮官沃恩",
+      "items": [
+        12335,
+        12582,
+        13173,
+        13177,
+        13179,
+        16676,
+        22231
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9596,
+      "english": "Bannok Grimaxe",
+      "zhTW": "班諾克·巨斧",
+      "items": [
+        12621,
+        12634,
+        12637,
+        12838
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10596,
+      "english": "Mother Smolderweb",
+      "zhTW": "煙網蛛後",
+      "items": [
+        13183,
+        13213,
+        13244,
+        16715,
+        249521
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10376,
+      "english": "Crystal Fang",
+      "zhTW": "水晶之牙",
+      "items": [
+        13184,
+        13185,
+        13218
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10584,
+      "english": "Urok Doomhowl",
+      "zhTW": "烏洛克",
+      "items": [
+        13178,
+        13258,
+        13259,
+        18784,
+        22232
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9736,
+      "english": "Quartermaster Zigris",
+      "zhTW": "軍需官茲格雷斯",
+      "items": [
+        12835,
+        13252,
+        13253,
+        16673,
+        16680,
+        16683,
+        16696,
+        16703,
+        16713,
+        16716,
+        16735,
+        273115
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10220,
+      "english": "Halycon",
+      "zhTW": "哈雷肯",
+      "items": [
+        13210,
+        13211,
+        13212,
+        22313
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10268,
+      "english": "Gizrul the Slavener",
+      "zhTW": "奴役者基茲魯爾",
+      "items": [
+        13205,
+        13206,
+        13208,
+        16718
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9718,
+      "english": "Ghok Bashguud",
+      "zhTW": "霍克·巴什古德",
+      "items": [
+        13198,
+        13203,
+        13204
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9568,
+      "english": "Overlord Wyrmthalak",
+      "zhTW": "維姆薩拉克",
+      "items": [
+        12337,
+        12780,
+        13143,
+        13161,
+        13162,
+        13163,
+        16679,
+        22321
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 16080,
+      "english": "Mor Grayhoof",
+      "zhTW": "莫爾·灰蹄",
+      "items": [
+        22306,
+        22319,
+        22322,
+        22325,
+        22398,
+        249519
+      ],
+      "pluginSection": "lower_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14326,
+      "english": "Guard Mol'dar",
+      "zhTW": "衛兵摩爾達",
+      "items": [
+        18250,
+        18268,
+        18450,
+        18451,
+        18458,
+        18459,
+        18460,
+        18462,
+        18463,
+        18464,
+        18493,
+        18494,
+        18496,
+        18497,
+        18498
+      ],
+      "pluginSection": "dire_maul_north",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14322,
+      "english": "Stomper Kreeg",
+      "zhTW": "踐踏者克雷格",
+      "items": [
+        18425
+      ],
+      "pluginSection": "dire_maul_north",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14321,
+      "english": "Guard Fengus",
+      "zhTW": "衛兵芬古斯",
+      "items": [
+        18250,
+        18450,
+        18451,
+        18458,
+        18459,
+        18460,
+        18462,
+        18463,
+        18464
+      ],
+      "pluginSection": "dire_maul_north",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14323,
+      "english": "Guard Slip'kik",
+      "zhTW": "衛兵斯里基克",
+      "items": [
+        18250,
+        18450,
+        18451,
+        18458,
+        18459,
+        18460,
+        18462,
+        18463,
+        18464,
+        18493,
+        18494,
+        18496,
+        18497,
+        18498
+      ],
+      "pluginSection": "dire_maul_north",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14325,
+      "english": "Captain Kromcrush",
+      "zhTW": "克羅卡斯",
+      "items": [
+        18502,
+        18503,
+        18505,
+        18507
+      ],
+      "pluginSection": "dire_maul_north",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14324,
+      "english": "Cho'Rush the Observer",
+      "zhTW": "觀察者克魯什",
+      "items": [
+        18483,
+        18484,
+        18485,
+        18490
+      ],
+      "pluginSection": "dire_maul_north",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11501,
+      "english": "King Gordok",
+      "zhTW": "戈多克大王",
+      "items": [
+        18520,
+        18521,
+        18522,
+        18523,
+        18524,
+        18525,
+        18526,
+        18527,
+        18780,
+        19258
+      ],
+      "pluginSection": "dire_maul_north",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11489,
+      "english": "Tendris Warpwood",
+      "zhTW": "特迪斯·扭木",
+      "items": [
+        18352,
+        18353,
+        18390,
+        18393
+      ],
+      "pluginSection": "dire_maul_west",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11488,
+      "english": "Illyanna Ravenoak",
+      "zhTW": "伊琳娜·暗木",
+      "items": [
+        18347,
+        18349,
+        18383,
+        18386
+      ],
+      "pluginSection": "dire_maul_west",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11487,
+      "english": "Magister Kalendris",
+      "zhTW": "卡雷迪斯鎮長",
+      "items": [
+        18350,
+        18351,
+        18371,
+        18374,
+        18397,
+        22309
+      ],
+      "pluginSection": "dire_maul_west",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11467,
+      "english": "Tsu'zee",
+      "zhTW": "蘇斯",
+      "items": [
+        18345,
+        18346,
+        18387
+      ],
+      "pluginSection": "dire_maul_west",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11496,
+      "english": "Immol'thar",
+      "zhTW": "伊莫塔爾",
+      "items": [
+        18370,
+        18372,
+        18377,
+        18379,
+        18381,
+        18384,
+        18385,
+        18389,
+        18391,
+        18394
+      ],
+      "pluginSection": "dire_maul_west",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 11486,
+      "english": "Prince Tortheldrin",
+      "zhTW": "托塞德林王子",
+      "items": [
+        18373,
+        18375,
+        18376,
+        18378,
+        18380,
+        18382,
+        18388,
+        18392,
+        18395,
+        18396
+      ],
+      "pluginSection": "dire_maul_west",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 429,
+      "npc": 14506,
+      "english": "Lord Hel'nurath",
+      "zhTW": "赫爾努拉斯",
+      "items": [
+        18754,
+        18755,
+        18756,
+        18757
+      ],
+      "pluginSection": "dire_maul_west",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 14861,
+      "english": "Blood Steward of Kirtonos",
+      "zhTW": "基爾圖諾斯的衛士",
+      "items": [
+        13523
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10506,
+      "english": "Kirtonos the Herald",
+      "zhTW": "傳令官基爾圖諾斯",
+      "items": [
+        13955,
+        13956,
+        13957,
+        13960,
+        13967,
+        13969,
+        13983,
+        14024,
+        16734
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10503,
+      "english": "Jandice Barov",
+      "zhTW": "詹迪斯·巴羅夫",
+      "items": [
+        13523,
+        14541,
+        14545,
+        14548,
+        16701,
+        18689,
+        18690,
+        22394
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 11622,
+      "english": "Rattlegore",
+      "zhTW": "血骨傀儡",
+      "items": [
+        13873,
+        14528,
+        14531,
+        14537,
+        14538,
+        14539,
+        16711,
+        18686,
+        18782
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 14516,
+      "english": "Death Knight Darkreaver",
+      "zhTW": "死亡騎士達克雷爾",
+      "items": [
+        18749,
+        18758,
+        18759,
+        18760,
+        18761,
+        18880
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 16118,
+      "english": "Kormok",
+      "zhTW": "庫爾莫克",
+      "items": [
+        21984,
+        22046,
+        22303,
+        22326,
+        22331,
+        22332,
+        22333
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10433,
+      "english": "Marduk Blackpool",
+      "zhTW": "馬杜克·布萊克波爾",
+      "items": [
+        14576,
+        18692,
+        276069,
+        276071
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10432,
+      "english": "Vectus",
+      "zhTW": "維克圖斯",
+      "items": [
+        14577,
+        18691,
+        273121,
+        276073
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10508,
+      "english": "Ras Frostwhisper",
+      "zhTW": "萊斯·霜語",
+      "items": [
+        13314,
+        13521,
+        13952,
+        14340,
+        14487,
+        14502,
+        14503,
+        14522,
+        14525,
+        16689,
+        18693,
+        18694,
+        18695,
+        18696,
+        273112
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10505,
+      "english": "Instructor Malicia",
+      "zhTW": "講師瑪麗希亞",
+      "items": [
+        14611,
+        14612,
+        14614,
+        14615,
+        14616,
+        14620,
+        14621,
+        14622,
+        14623,
+        14624,
+        14626,
+        14629,
+        14631,
+        14632,
+        14633,
+        14636,
+        14637,
+        14638,
+        14640,
+        14641,
+        16710,
+        18680,
+        18681,
+        18682,
+        18683,
+        18684,
+        23200,
+        23201
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 11261,
+      "english": "Doctor Theolen Krastinov",
+      "zhTW": "瑟爾林·卡斯迪諾夫教授",
+      "items": [
+        14611,
+        14612,
+        14614,
+        14615,
+        14616,
+        14617,
+        14620,
+        14621,
+        14622,
+        14623,
+        14624,
+        14626,
+        14629,
+        14631,
+        14632,
+        14633,
+        14636,
+        14637,
+        14638,
+        14640,
+        14641,
+        16684,
+        18680,
+        18681,
+        18682,
+        18683,
+        18684,
+        23200,
+        23201,
+        273118
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10901,
+      "english": "Lorekeeper Polkelt",
+      "zhTW": "博學者普克爾特",
+      "items": [
+        14611,
+        14612,
+        14614,
+        14615,
+        14616,
+        14620,
+        14621,
+        14622,
+        14623,
+        14624,
+        14626,
+        14629,
+        14631,
+        14632,
+        14633,
+        14636,
+        14637,
+        14638,
+        14640,
+        14641,
+        16705,
+        18680,
+        18681,
+        18682,
+        18683,
+        18684,
+        23200,
+        23201
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10507,
+      "english": "The Ravenian",
+      "zhTW": "拉文尼亞",
+      "items": [
+        14611,
+        14612,
+        14614,
+        14615,
+        14616,
+        14620,
+        14621,
+        14622,
+        14623,
+        14624,
+        14626,
+        14629,
+        14631,
+        14632,
+        14633,
+        14636,
+        14637,
+        14638,
+        14640,
+        14641,
+        16716,
+        18680,
+        18681,
+        18682,
+        18683,
+        18684,
+        23200,
+        23201
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10504,
+      "english": "Lord Alexei Barov",
+      "zhTW": "阿雷克斯·巴羅夫",
+      "items": [
+        14611,
+        14612,
+        14614,
+        14615,
+        14616,
+        14620,
+        14621,
+        14622,
+        14623,
+        14624,
+        14626,
+        14629,
+        14631,
+        14632,
+        14633,
+        14636,
+        14637,
+        14638,
+        14640,
+        14641,
+        16722,
+        18680,
+        18681,
+        18682,
+        18683,
+        18684,
+        23200,
+        23201
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 10502,
+      "english": "Lady Illucia Barov",
+      "zhTW": "伊露希亞·巴羅夫",
+      "items": [
+        14611,
+        14612,
+        14614,
+        14615,
+        14616,
+        14620,
+        14621,
+        14622,
+        14623,
+        14624,
+        14626,
+        14629,
+        14631,
+        14632,
+        14633,
+        14636,
+        14637,
+        14638,
+        14640,
+        14641,
+        18680,
+        18681,
+        18682,
+        18683,
+        18684,
+        23200,
+        23201
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 289,
+      "npc": 1853,
+      "english": "Darkmaster Gandling",
+      "zhTW": "黑暗院長加丁",
+      "items": [
+        13398,
+        13501,
+        13937,
+        13938,
+        13944,
+        13951,
+        13953,
+        13964,
+        14514,
+        16667,
+        16677,
+        16686,
+        16693,
+        16698,
+        16707,
+        16720,
+        16727,
+        16731,
+        19276,
+        22433
+      ],
+      "pluginSection": "scholomance",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10393,
+      "english": "Skul",
+      "zhTW": "斯庫爾",
+      "items": [
+        13394,
+        13395,
+        13396
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 11082,
+      "english": "Stratholme Courier",
+      "zhTW": "斯坦索姆信使",
+      "items": [
+        13302,
+        13303,
+        13304,
+        13305,
+        13306,
+        13307
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10558,
+      "english": "Hearthsinger Forresten",
+      "zhTW": "弗雷斯特恩",
+      "items": [
+        13378,
+        13379,
+        13383,
+        13384,
+        16682
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10516,
+      "english": "The Unforgiven",
+      "zhTW": "不可寬恕者",
+      "items": [
+        13404,
+        13405,
+        13408,
+        13409,
+        16717
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 11143,
+      "english": "Postmaster Malown",
+      "zhTW": "郵差馬龍",
+      "items": [
+        13388,
+        13389,
+        13390,
+        13391,
+        13392,
+        13393
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10808,
+      "english": "Timmy the Cruel",
+      "zhTW": "悲慘的提米",
+      "items": [
+        13400,
+        13401,
+        13402,
+        13403,
+        16724
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 11032,
+      "english": "Malor the Zealous",
+      "zhTW": "狂熱的瑪洛爾",
+      "items": [
+        276397,
+        276398,
+        276399
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 11120,
+      "english": "Crimson Hammersmith",
+      "zhTW": "紅衣鑄錘師",
+      "items": [
+        13351,
+        18781,
+        276403,
+        276404,
+        276419
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10997,
+      "english": "Cannon Master Willey",
+      "zhTW": "炮手威利",
+      "items": [
+        12839,
+        13377,
+        13380,
+        13381,
+        13382,
+        16708,
+        18721,
+        22403,
+        22404,
+        22405,
+        22406,
+        22407
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10811,
+      "english": "Archivist Galford",
+      "zhTW": "檔案管理員加爾福特",
+      "items": [
+        12811,
+        13385,
+        13386,
+        13387,
+        16692,
+        18716,
+        22897
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10813,
+      "english": "Balnazzar",
+      "zhTW": "巴納扎爾",
+      "items": [
+        12103,
+        13250,
+        13348,
+        13353,
+        13358,
+        13359,
+        13360,
+        13369,
+        13520,
+        14512,
+        16725,
+        18717,
+        18718,
+        18720
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 16101,
+      "english": "Jarien and Sothos",
+      "zhTW": "亞雷恩與索托斯",
+      "items": [
+        22301,
+        22327,
+        22328,
+        22329,
+        22334
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 16102,
+      "english": "Jarien and Sothos",
+      "zhTW": "亞雷恩與索托斯",
+      "items": [
+        22301,
+        22327,
+        22328,
+        22329,
+        22334
+      ],
+      "pluginSection": "stratholme_main",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10435,
+      "english": "Magistrate Barthilas",
+      "zhTW": "巴瑟拉斯鎮長",
+      "items": [
+        12382,
+        13376,
+        18722,
+        18725,
+        18726,
+        18727,
+        23198
+      ],
+      "pluginSection": "stratholme_service",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10809,
+      "english": "Stonespine",
+      "zhTW": "石脊",
+      "items": [
+        13397,
+        13399,
+        13954
+      ],
+      "pluginSection": "stratholme_service",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10436,
+      "english": "Baroness Anastari",
+      "zhTW": "安娜絲塔麗男爵夫人",
+      "items": [
+        13514,
+        13534,
+        13535,
+        13537,
+        13538,
+        13539,
+        16704,
+        18728,
+        18729,
+        18730,
+        273124
+      ],
+      "pluginSection": "stratholme_service",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 11121,
+      "english": "Black Guard Swordsmith",
+      "zhTW": "黑衣守衛鑄劍師",
+      "items": [
+        13350,
+        18783,
+        276434,
+        276455,
+        276456
+      ],
+      "pluginSection": "stratholme_service",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10437,
+      "english": "Nerub'enkan",
+      "zhTW": "奈魯布恩坎",
+      "items": [
+        13508,
+        13529,
+        13530,
+        13531,
+        13532,
+        13533,
+        16675,
+        18738,
+        18739,
+        18740
+      ],
+      "pluginSection": "stratholme_service",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10438,
+      "english": "Maleki the Pallid",
+      "zhTW": "蒼白的瑪勒基",
+      "items": [
+        12833,
+        13509,
+        13524,
+        13525,
+        13526,
+        13527,
+        13528,
+        16691,
+        18734,
+        18735,
+        18737
+      ],
+      "pluginSection": "stratholme_service",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10439,
+      "english": "Ramstein the Gorger",
+      "zhTW": "吞嚥者拉姆斯登",
+      "items": [
+        13372,
+        13373,
+        13374,
+        13375,
+        13515,
+        16737,
+        18723
+      ],
+      "pluginSection": "stratholme_service",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 329,
+      "npc": 10440,
+      "english": "Baron Rivendare",
+      "zhTW": "瑞文戴爾男爵",
+      "items": [
+        13251,
+        13335,
+        13340,
+        13344,
+        13345,
+        13346,
+        13349,
+        13361,
+        13368,
+        13505,
+        16668,
+        16678,
+        16687,
+        16694,
+        16699,
+        16709,
+        16719,
+        16728,
+        16732,
+        22408,
+        22409,
+        22410,
+        22411,
+        22412
+      ],
+      "pluginSection": "stratholme_service",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 9816,
+      "english": "Pyroguard Emberseer",
+      "zhTW": "烈焰衛士艾博希爾",
+      "items": [
+        12905,
+        12926,
+        12927,
+        12929,
+        16672,
+        23320,
+        249520
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10264,
+      "english": "Solakar Flamewreath",
+      "zhTW": "索拉卡·火冠",
+      "items": [
+        12589,
+        12603,
+        12606,
+        12609,
+        16695,
+        18657
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10509,
+      "english": "Jed Runewatcher",
+      "zhTW": "傑德",
+      "items": [
+        12604,
+        12605,
+        12930
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10899,
+      "english": "Goraluk Anvilcrack",
+      "zhTW": "古拉魯克",
+      "items": [
+        12834,
+        12837,
+        13498,
+        13502,
+        18047,
+        18048,
+        18779
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10339,
+      "english": "Gyth",
+      "zhTW": "蓋斯",
+      "items": [
+        12871,
+        12952,
+        12953,
+        12960,
+        13522,
+        16669,
+        22225
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10429,
+      "english": "Warchief Rend Blackhand",
+      "zhTW": "大酋長雷德·黑手",
+      "items": [
+        12583,
+        12587,
+        12590,
+        12935,
+        12936,
+        12939,
+        12940,
+        16733,
+        18102,
+        18103,
+        18104,
+        22247
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10430,
+      "english": "The Beast",
+      "zhTW": "比斯巨獸",
+      "items": [
+        12709,
+        12963,
+        12964,
+        12965,
+        12966,
+        12967,
+        12968,
+        12969,
+        16729,
+        19227,
+        22311,
+        24101,
+        273109
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 10363,
+      "english": "General Drakkisath",
+      "zhTW": "達基薩斯將軍",
+      "items": [
+        12592,
+        12602,
+        13098,
+        13141,
+        13142,
+        13519,
+        15730,
+        16666,
+        16674,
+        16688,
+        16690,
+        16700,
+        16706,
+        16721,
+        16726,
+        16730,
+        22253,
+        22267,
+        22268,
+        22269
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC name and item match"
+    },
+    {
+      "instanceId": 229,
+      "npc": 16042,
+      "english": "Lord Valthalak",
+      "zhTW": "瓦塔拉克公爵",
+      "items": [
+        22302,
+        22335,
+        22336,
+        22337,
+        22339,
+        22340,
+        22342,
+        22343
+      ],
+      "pluginSection": "upper_blackrock_spire",
+      "identity": "existing catalog NPC ID and item match"
+    }
+  ],
+  "objects": [
+    {
+      "instanceId": 230,
+      "english": "Chest of The Seven",
+      "zhTW": "七賢寶箱",
+      "items": [
+        11920,
+        11921,
+        11922,
+        11923,
+        11925,
+        11926,
+        11927,
+        11929
+      ]
+    },
+    {
+      "instanceId": 230,
+      "english": "Dark Coffer",
+      "zhTW": "黑暗寶箱",
+      "items": [
+        11751,
+        11752,
+        11753,
+        22256
+      ]
+    },
+    {
+      "instanceId": 230,
+      "english": "Relic Coffer",
+      "zhTW": "遺物寶箱",
+      "items": [
+        11945
+      ]
+    },
+    {
+      "instanceId": 230,
+      "english": "Arena Spoils",
+      "zhTW": "競技場戰利品（瑟爾倫）",
+      "items": [
+        22305,
+        22317,
+        22318,
+        22330
+      ]
+    },
+    {
+      "instanceId": 429,
+      "english": "Knot Thimblejack's Cache",
+      "zhTW": "諾特的儲物箱",
+      "items": [
+        18240,
+        18414,
+        18415,
+        18416,
+        18417,
+        18418,
+        18514,
+        18515,
+        18516,
+        18517,
+        18518,
+        18519
+      ]
+    },
+    {
+      "instanceId": 36,
+      "english": "Defias Gunpowder",
+      "zhTW": "迪菲亞火藥",
+      "items": [
+        5397
+      ]
+    },
+    {
+      "instanceId": 33,
+      "english": "Jordan's Hammer",
+      "zhTW": "喬丹的鐵鎚",
+      "items": [
+        6895
+      ]
+    },
+    {
+      "instanceId": 33,
+      "english": "The Book of Ur",
+      "zhTW": "烏爾之書",
+      "items": [
+        6283
+      ]
+    },
+    {
+      "instanceId": 189,
+      "english": "Doan's Strongbox",
+      "zhTW": "杜安的保險箱",
+      "items": [
+        7146
+      ]
+    },
+    {
+      "instanceId": 70,
+      "english": "Baelog's Chest",
+      "zhTW": "貝洛格的箱子",
+      "items": [
+        7740
+      ]
+    },
+    {
+      "instanceId": 70,
+      "english": "Conspicuous Urn",
+      "zhTW": "顯眼的石罈",
+      "items": [
+        7671
+      ]
+    },
+    {
+      "instanceId": 70,
+      "english": "Shadowforge Cache",
+      "zhTW": "暗影熔爐地窖",
+      "items": [
+        7669
+      ]
+    },
+    {
+      "instanceId": 70,
+      "english": "Tablet of Will",
+      "zhTW": "意志石板",
+      "items": [
+        5824
+      ]
+    },
+    {
+      "instanceId": 329,
+      "english": "Malor's Strongbox",
+      "zhTW": "瑪洛爾的保險箱",
+      "items": [
+        12845
+      ]
+    },
+    {
+      "instanceId": 229,
+      "english": "Darkstone Tablet",
+      "zhTW": "黑暗石板",
+      "items": [
+        12358
+      ]
+    }
+  ]
+}

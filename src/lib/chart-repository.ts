@@ -16,7 +16,7 @@ export async function ensureDemoSeries(marketId:string,itemId:number):Promise<Pr
  return (await sql`SELECT points FROM demo_price_series WHERE dataset=${DEMO_DATASET} AND market_id=${marketId} AND item_id=${itemId}`)[0].points;
 }
 export async function realPriceSeries(marketId:string,itemId:number):Promise<PricePoint[]>{
- const end=Date.now(),start=end-32*86400000;
+ const end=Date.now(),start=end-30*86400000;
  const records=await loadTradeHistory(marketId,itemId,new Date(start).toISOString(),new Date(end).toISOString());
  if(!records.length)return [];
  const buckets=new Map<number,PricePoint>();
@@ -24,4 +24,27 @@ export async function realPriceSeries(marketId:string,itemId:number):Promise<Pri
  const first=Math.min(...buckets.keys()),last=Math.max(...buckets.keys()),points:PricePoint[]=[];
  for(let time=first;time<=last;time+=3600000)points.push(buckets.get(time)??{time,price:null,quantity:0,value:0,low:null,high:null});
  return points;
+}
+
+// Read the archive and not-yet-rolled periods in one database snapshot so a
+// concurrent retention run can neither double count nor hide a transaction.
+export async function dailyPriceSeries(market:string,item:number):Promise<PricePoint[]>{
+ const sql=db();
+ const rows=await sql`
+  WITH contributions AS (
+   SELECT day,quantity,value,low,high FROM market_daily WHERE market_id=${market} AND item_id=${item}
+   UNION ALL
+   SELECT ((p.window_end-interval '1 millisecond') AT TIME ZONE 'Asia/Taipei')::date,
+          p.quantity,p.value,p.min_unit_price,p.max_unit_price
+   FROM inferred_trade_periods p
+   WHERE p.market_id=${market} AND p.item_id=${item}
+     AND NOT EXISTS(SELECT FROM market_rollups r WHERE r.snapshot_id=p.snapshot_id)
+  )
+  SELECT day::timestamp AT TIME ZONE 'Asia/Taipei' AS start_at,
+         sum(quantity) AS quantity,sum(value) AS value,min(low) AS low,max(high) AS high
+  FROM contributions GROUP BY day ORDER BY day`;
+ return rows.map(row=>{
+  const quantity=Number(row.quantity),value=Number(row.value);
+  return {time:row.start_at.getTime(),quantity,value,price:value/quantity,low:Number(row.low),high:Number(row.high)};
+ });
 }

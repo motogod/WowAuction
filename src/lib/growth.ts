@@ -9,7 +9,7 @@ export const growthClasses=[{id:1,name:'戰士',armor:4,weapons:[0,1,2,3,4,5,6,7
 export const growthRoles={melee:'近戰輸出',ranged:'遠程物理',caster:'法術輸出',healer:'治療',tank:'坦克'};
 export type GrowthRole=keyof typeof growthRoles;
 export const growthRanks=['仇恨','敵對','不友善','中立','友善','尊敬','崇敬','崇拜'];
-export const growthStats:Record<number,string>={3:'敏捷',4:'力量',5:'智力',6:'精神',7:'耐力',12:'防禦',13:'閃躲',14:'招架',15:'格擋',16:'近戰命中',17:'遠程命中',18:'法術命中',19:'近戰致命',20:'遠程致命',21:'法術致命',31:'命中',32:'致命一擊',36:'加速',37:'熟練',38:'攻擊強度',39:'遠程攻擊強度',41:'治療強度',42:'法術傷害',43:'每五秒回魔',45:'法術強度',48:'格擋值',51:'火焰抗性',52:'冰霜抗性',54:'暗影抗性',55:'自然抗性',56:'秘法抗性'};
+export const growthStats:Record<number,string>={3:'敏捷',4:'力量',5:'智力',6:'精神',7:'耐力',12:'防禦',13:'閃躲',14:'招架',15:'格擋',16:'近戰命中',17:'遠程命中',18:'法術命中',19:'近戰致命',20:'遠程致命',21:'法術致命',31:'命中等級',32:'致命等級',36:'加速等級',37:'熟練等級',38:'攻擊強度',39:'遠程攻擊強度',41:'治療強度',42:'法術傷害',43:'每五秒回魔',45:'法術強度',48:'格擋值',51:'火焰抗性',52:'冰霜抗性',54:'暗影抗性',55:'自然抗性',56:'秘法抗性',84:'神聖傷害',85:'火焰傷害',86:'自然傷害',87:'冰霜傷害',88:'暗影傷害',89:'秘法傷害'};
 export type GrowthWeights=Record<string,number>;
 export function defaultGrowthWeights(role:GrowthRole):GrowthWeights{
  const common={'7':.2};return {...common,...({melee:{'4':1,'3':.6,'38':.45,'31':1.3,'32':1,'dps':4},ranged:{'3':1,'39':.5,'38':.25,'31':1.3,'32':1,'dps':4},caster:{'5':.5,'6':.1,'45':1,'42':1,'18':1.3,'31':1,'32':.7},healer:{'5':.6,'6':.6,'41':1,'45':1,'43':2},tank:{'7':1,'4':.3,'12':1.2,'13':1,'14':1,'15':.8,'48':.3,'armor':.02}} as Record<GrowthRole,GrowthWeights>)[role]};
@@ -18,7 +18,7 @@ export type RepGate={id:number;name:string;rank:number;side?:string};
 export type GrowthItem={id:number;name:string;english:string;icon:string;quality:number;level:number;requiredLevel:number;classId:number;subclass:number;inventory:number;classMask?:number;side?:string;unique?:boolean;stats:[number,number][];armor:number;dps:number;effects:string[];rep?:RepGate;routes:GrowthRoute[]};
 export type GrowthMaterial={id:number;name:string;icon:string;quantity:number};
 export type GrowthRecipe={id:number;name:string;profession:string;skill:number|null;output:number|null;reagents:GrowthMaterial[];book?:{id:number;name:string;icon:string;rep?:RepGate;routes:GrowthRoute[]}};
-export type GrowthRoute={key:string;kind:'dungeon'|'reputation'|'craft'|'quest'|'vendor'|'world';name:string;detail?:string;confirmed:boolean;reference?:boolean;side?:string;rep?:RepGate;recipe?:GrowthRecipe};
+export type GrowthRoute={choice?:boolean;repeatable?:boolean;key:string;kind:'dungeon'|'reputation'|'craft'|'quest'|'vendor'|'world';name:string;detail?:string;confirmed:boolean;documented?:boolean;reference?:boolean;side?:string;rep?:RepGate;recipe?:GrowthRecipe};
 export type GrowthGoal={slot:GrowthSlot;itemId:number;routeKey?:string;done:boolean;craftMode?:'self'|'order'};
 export type GrowthPlan={version:1;classId:number;role:GrowthRole;level:number;equipped:Partial<Record<GrowthSlot,number>>;goals:GrowthGoal[];reputations:Record<string,number>;materials:Record<string,number>;learned:number[];weights:GrowthWeights};
 export const defaultGrowthPlan=():GrowthPlan=>({version:1,classId:1,role:'melee',level:60,equipped:{},goals:[],reputations:{},materials:{},learned:[],weights:defaultGrowthWeights('melee')});

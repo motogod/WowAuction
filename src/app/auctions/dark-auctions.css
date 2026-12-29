@@ -1,0 +1,142 @@
+/* Dark palette only: light-mode layout and styling remain in comic-auctions.css. */
+html.dark:has(.sky-auctions) {
+  color-scheme:dark;
+  --sky-ink:#e0e6ed;
+  --sky-muted:#a5afbd;
+  --sky-paper:#1b1c20;
+  --sky-gold:#8fb6d7;
+  --chakra-colors-bg:#191a1e;
+  --chakra-colors-bg-panel:#202126;
+  --chakra-colors-bg-subtle:#24252a;
+  --chakra-colors-bg-muted:#2c2d32;
+  --chakra-colors-bg-emphasized:#38383d;
+  --chakra-colors-fg:#e0e6ed;
+  --chakra-colors-fg-muted:#a5afbd;
+  --chakra-colors-fg-subtle:#a5afbd;
+  --chakra-colors-border:#35414f;
+  --chakra-colors-border-muted:#353338;
+  --chakra-colors-border-subtle:#353338;
+  --chakra-colors-border-emphasized:#8fb6d7;
+  --chakra-colors-teal-fg:#8fb6d7;
+  --chakra-colors-teal-solid:#3b6585;
+  --chakra-colors-teal-subtle:#203345;
+  --chakra-colors-teal-muted:#203345;
+  --chakra-colors-teal-emphasized:#3b6585;
+  --chakra-colors-teal-contrast:#eff6fc;
+  --chakra-colors-gray-subtle:#303035;
+  --chakra-colors-gray-muted:#3b3b40;
+  --chakra-colors-gray-fg:#a5afbd;
+}
+html.dark:has(.sky-auctions) body {background:#141519;}
+html.dark header[data-page=auctions] {
+  color:#e0e6ed;
+  background-color:#141519;
+  background-image:linear-gradient(to bottom,#14151900 40%,#14151908 50%,#14151922 60%,#14151950 72%,#14151994 84%,#141519d9 94%,#141519 100%),url('/themes/sky-auction/night-fortress.webp');
+  background-position:center,center top;
+  background-size:100% 100%,cover;
+}
+html.dark:has(.sky-auctions) body::before {
+  background-image:linear-gradient(to bottom,#141519 0%,#141519e6 24%,#14151980 58%,#14151926 100%),url('/themes/sky-auction/night-fortress.webp');
+}
+html.dark header[data-page=auctions] .site-brand-link {color:#8fb6d7;}
+html.dark header[data-page=auctions] .site-brand-text {text-shadow:0 2px 3px #000;}
+html.dark header[data-page=auctions] .site-brand-link::after {color:#8fb6d7;}
+html.dark header[data-page=auctions] nav {
+  background-color:#203345;
+  background-image:linear-gradient(#252e3a,#1c222c);
+  border-color:#35414f;
+  box-shadow:inset 0 0 0 2px #1c222c;
+}
+html.dark header[data-page=auctions] nav a {color:#a5afbd;}
+html.dark header[data-page=auctions] nav a:not([aria-current=page]):hover {background:#202833;}
+html.dark header[data-page=auctions] nav a[aria-current=page],
+html.dark header[data-page=auctions] nav a[aria-current=page]:hover {
+  color:#eff6fc;background:linear-gradient(#3b6585,#203345);border-color:#608bae;box-shadow:none;
+}
+html.dark header[data-page=auctions] :is(button,#site-market-region,#site-display-language) {color:#8fb6d7;}
+html.dark header[data-page=auctions] :is(#site-market-region,#site-display-language) {background:#202126;border-color:#35414f;}
+html.dark .sky-auctions .sky-ornate-panel,
+html.dark:has(.sky-auctions) :is([data-scope=dialog],[data-scope=popover],[data-scope=menu],[data-scope=select])[data-part=content] {
+  background:#1b1c20;color:var(--sky-ink);border-color:#35414f;
+}
+html.dark .sky-auctions .sky-auction-intro p,
+html.dark .sky-auctions .sky-market-controls h2,
+html.dark:has(.sky-auctions) .chakra-dialog__title:not(:where(.official-news-title)) {color:#e0e6ed;}
+html.dark .sky-auctions .auction-search-input input {background:#141519;color:#e0e6ed;border-color:#35414f;box-shadow:inset 0 1px 3px #0005;}
+html.dark .sky-auctions .auction-search-input input::placeholder {color:#a5afbd;}
+html.dark .sky-auctions .auction-search-input > div {color:#8fb6d7;}
+html.dark .sky-auctions .sky-market-controls,
+html.dark .sky-auctions .comic-auction-results tbody tr,
+html.dark .sky-auctions .comic-auction-results tbody td:first-of-type {background:#1b1c20;}
+html.dark .sky-auctions .sky-market-controls::before {background:#1b1c20;border-color:#35414f;}
+html.dark .sky-auctions .sky-market-controls::after {background:#141519;}
+html.dark .sky-auctions .comic-auction-results :is(thead tr,thead th) {background:#202833;color:#e0e6ed;border-color:#35414f;}
+html.dark .sky-auctions .comic-auction-results :is(tr,th,td),
+html.dark .sky-auctions .sky-category-tree [data-category-entry] > div,
+html.dark .sky-auctions .comic-auction-categories > div:first-of-type,
+html.dark .sky-auctions .comic-auction-results > div:last-of-type {border-color:#383638;}
+html.dark .sky-auctions .comic-auction-results tbody tr:hover,
+html.dark .sky-auctions .comic-auction-results tbody tr:hover td:first-of-type {background:#202833;}
+html.dark .sky-auctions :is(.sky-scope-tabs > button,.sky-topic-filter button[data-topic],.market-selector [role=group],.recipe-profession-button,.recipe-material),
+html.dark .sky-auctions .auction-search-card .auction-mode-button,
+html.dark .sky-auctions .auction-search-card .auction-mode-button:hover {background:#242428;border-color:#35414f;color:#e0e6ed;}
+html.dark .sky-auctions :is(.sky-scope-tabs > button,.sky-topic-filter button[data-topic],.sky-category-tree button,.recipe-profession-button)[aria-pressed=true],
+html.dark .sky-auctions .sky-refresh-control button {background:#3b6585;border-color:#608bae;color:#eff6fc;}
+html.dark .sky-auctions .auction-search-card .market-selector [role=group] > [data-market-highlight] {background:#3b6585;}
+html.dark .sky-auctions .auction-search-card .market-selector [role=group] > button {background:transparent;color:#a5afbd;}
+html.dark .sky-auctions .auction-search-card .market-selector [role=group] > button[aria-pressed=true] {color:#eff6fc;}
+html.dark .sky-auctions .sky-scope-tabs [data-scope-count] {background:#353339;color:#a5afbd;}
+html.dark .sky-auctions .sky-scope-tabs [aria-pressed=true] [data-scope-count] {background:#203345;color:#eff6fc;}
+html.dark .sky-auctions .recipe-entry {background:#1b1c20;border-color:#35414f;}
+html.dark .sky-auctions .recipe-detail-panel,
+html.dark .sky-auctions .recipe-detail-panel::before {background:#25252a;border-color:#35414f;}
+html.dark .sky-auctions .recipe-icon,
+html.dark .sky-auctions .comic-auction-results [data-item-icon] {border-color:#35414f;}
+html.dark .sky-auctions .sky-auction-footer {color:#e0e6ed;text-shadow:0 1px 3px #000,0 0 8px #000;}
+html.dark:has(.sky-auctions) [data-item-quality] {color:var(--item-quality-dark);}
+html.dark:has(.sky-auctions) :is([data-scope=menu],[data-scope=select]) [data-part=item] {color:#e0e6ed;}
+html.dark:has(.sky-auctions) :is([data-scope=menu],[data-scope=select]) [aria-checked=true] {background:#203345;color:#eff6fc;}
+html.dark .sky-auctions [role=status] {background:#362b1b;color:#e7c58c;border-color:#735931;}
+html.dark .sky-auctions .comic-auction-results :is(.price-value,.market-inspect-button) {color:#e0e6ed;}
+html.dark .sky-auctions .comic-auction-results > div:last-of-type button {background:#29282a;color:#8fb6d7;border-color:#35414f;}
+html.dark .sky-auctions .sky-category-tree button {color:#e0e6ed;}
+html.dark .sky-auctions .sky-category-tree [data-category-count],
+html.dark .sky-auctions .sky-topic-filter button[data-topic] [data-topic-count] {color:#a5afbd;}
+html.dark .sky-auctions .sky-category-tree button[aria-pressed=true] :is([data-category-text],[data-category-count]) {color:#eff6fc;}
+html.dark .sky-auctions .recipe-item-link {color:#8fb6d7;}
+/* A single restrained nav surface, with no inherited ornamental image sizing. */
+html.dark header[data-page=auctions] nav {background-size:100% 100%;background-position:center;}
+html.dark .sky-auctions [role=status] {background:#302425;color:#d8b8b4;border-color:#614344;}
+/* Scope is navigation (underline); topics are lightweight filter chips. */
+html.dark .sky-auctions .sky-market-controls .sky-scope-tabs > button {
+  background:transparent;border:0;border-bottom:2px solid transparent;border-radius:0;box-shadow:none;color:#a5afbd;
+}
+html.dark .sky-auctions .sky-market-controls .sky-scope-tabs > button[aria-pressed=true] {
+  background:transparent;border-bottom-color:#8fb6d7;color:#b8d7ee;
+}
+html.dark .sky-auctions .sky-market-controls .sky-scope-tabs [aria-pressed=true] [data-scope-count] {background:#203345;color:#b8d7ee;}
+html.dark .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic] {
+  background:transparent;border:0;border-radius:999px;box-shadow:none;color:#a5afbd;
+}
+html.dark .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic][aria-pressed=true] {
+  background:#203345;color:#b8d7ee;
+}
+html.dark .sky-auctions .sky-market-controls .sky-topic-filter button[data-topic][aria-pressed=true] [data-topic-count] {color:inherit;}
+html.dark .sky-auctions .auction-search-input:is(:focus-within,[data-has-value=true]) input {
+  outline:none;
+  border-color:#8bb9db;
+  background:#19232e;
+  box-shadow:0 0 0 2px #8bb9db30,0 0 14px #78acd62b;
+}
+html.dark .sky-auctions .auction-search-input:is(:focus-within,[data-has-value=true]) > div {color:#a5cce9;}
+
+/* Keep dark recipe hover and the connected expansion on the same lit surface. */
+html.dark .sky-auctions .recipe-group .recipe-entry:hover,
+html.dark .sky-auctions .recipe-group .recipe-entry:focus-visible{background:#253c50;border-color:#729dbd;box-shadow:inset 0 0 22px #7bb4dd18,0 0 10px #7bb4dd20}
+html.dark .sky-auctions .recipe-group[data-expanded=true] .recipe-entry[data-expanded=true],
+html.dark .sky-auctions .recipe-group[data-expanded=true] .recipe-detail-panel{background:#203345;border-color:#6087a5}
+html.dark .sky-auctions .recipe-group[data-expanded=true] .recipe-entry[data-expanded=true]{border-bottom-color:transparent}
+html.dark .sky-auctions .recipe-group[data-expanded=true] .recipe-entry[data-expanded=true]::after{background:#203345;border-inline-color:#6087a5}
+html.dark .sky-auctions .recipe-group[data-expanded=true] .recipe-detail-panel::before{background:#203345;border-color:#6087a5}
+html.dark .sky-auctions .recipe-group[data-expanded=true] .recipe-entry[data-expanded=true]:hover{background:#203345}
+html.dark .sky-auctions .recipe-material:hover{background:#2b4358;border-color:#729dbd;box-shadow:0 0 9px #7bb4dd25}

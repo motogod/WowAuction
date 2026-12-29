@@ -1,0 +1,66 @@
+/* A page-anchored illustration reaches the search area without covering data. */
+html:has(:is(.sky-home,.sky-auctions)) {
+  --page-hero-height:460px;
+  --page-hero-art:url('/themes/sky-auction/sky-garden-no-ships.webp');
+  --page-hero-fade:linear-gradient(to bottom,#f3f5f700 0%,#f3f5f70a 22%,#f3f5f73b 42%,#f3f5f780 62%,#f3f5f7d9 84%,#f3f5f7 100%);
+}
+html.dark:has(:is(.sky-home,.sky-auctions)) {
+  --page-hero-art:url('/themes/sky-auction/night-fortress.webp');
+  --page-hero-fade:linear-gradient(to bottom,#14151900 0%,#1415190a 22%,#1415193b 42%,#14151980 62%,#141519d9 84%,#141519 100%);
+}
+html:has(:is(.sky-home,.sky-auctions)) body::after {
+  content:'';position:absolute;inset:0 0 auto;height:var(--page-hero-height);z-index:-1;pointer-events:none;
+  background-image:var(--page-hero-fade),var(--page-hero-art);
+  background-size:100% var(--page-hero-height),100% auto;
+  background-position:center top;background-repeat:no-repeat;
+}
+html:is(.dark,:root) header[data-page][data-compact=false] {
+  background-color:transparent;
+  background-image:var(--page-hero-fade),var(--page-hero-art);
+  background-size:100% var(--page-hero-height),100% auto;
+  background-position:center top;background-repeat:no-repeat;
+}
+@media(max-width:767px) {
+  html:has(:is(.sky-home,.sky-auctions)){--page-hero-height:520px;}
+  html:has(:is(.sky-home,.sky-auctions)) body::after,
+  html:is(.dark,:root) header[data-page][data-compact=false] {background-size:100% var(--page-hero-height),auto var(--page-hero-height);}
+}
+
+/* While the page hero is passing underneath, sample its same scroll coordinates. */
+html:has(:is(.sky-home,.sky-auctions)) {--hero-page-color:#f3f5f7;}
+html.dark:has(:is(.sky-home,.sky-auctions)) {--hero-page-color:#141519;}
+html:is(.dark,:root) header[data-page][data-compact=false] {
+  background-position:center var(--hero-scroll-offset,0px);
+  border-bottom:0;box-shadow:none;backdrop-filter:none;
+}
+/* A small self-contained hero remains once the main illustration has scrolled away. */
+html:is(.dark,:root) header[data-page][data-compact=true],
+html:is(.dark,:root) header[data-page][data-hero-docked=true] {
+  background-color:var(--hero-page-color);
+  background-image:linear-gradient(to bottom,transparent 20%,color-mix(in srgb,var(--hero-page-color) 18%,transparent) 45%,color-mix(in srgb,var(--hero-page-color) 65%,transparent) 75%,var(--hero-page-color) 100%),var(--page-hero-art);
+  background-size:100% 100%,100% auto;
+  background-position:center top;
+  background-repeat:no-repeat;
+  border-bottom:0;box-shadow:none;backdrop-filter:none;
+}
+@media(max-width:767px) {
+  html:is(.dark,:root) header[data-page][data-hero-docked=true] {background-size:100% 100%,auto var(--page-hero-height);}
+}
+
+/* Seal the seam below the sticky header, including the deliberate desktop card gap. */
+header[data-page] {--header-cover-gap:0px;}
+@media(min-width:1024px){header[data-page=auctions]{--header-cover-gap:16px;}}
+html header[data-page][data-compact=true]::after,
+html header[data-page][data-hero-docked=true]::after {
+  content:'';position:absolute;left:0;right:0;
+  bottom:calc(0px - var(--header-cover-gap));
+  height:calc(var(--header-cover-gap) + 2px);
+  background:var(--hero-page-color);
+  pointer-events:none;
+}
+@media(min-width:1024px) {
+  .sky-auctions .sky-market-controls::after {height:calc(var(--auction-sticky-gap) + 2px);}
+}
+/* The dungeon level headers meet the site header without a rounding slit. */
+html header[data-page=dungeons][data-compact=true]::after,
+html header[data-page=dungeons][data-hero-docked=true]::after {bottom:-3px;height:5px;}

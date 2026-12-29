@@ -28,3 +28,31 @@ test('reputation quest cards use explicit positive quest relations and preserve 
  assert.equal(faction.quests?.find(q=>q.id===8114)?.confirmed,false);
  assert.equal(faction.quests?.find(q=>q.id===8371)?.points,150);
 });
+
+test('recorded barter rewards keep unknown reputation gates separate from neutral and retain currency quantities',()=>{
+ const ref={version:1 as const,source:{name:'ForeverDB',url:'https://foreverdb.net/data/vendors.json',revision:'2026-12-10'},rewards:[],vendors:[],official:{},relatedRewards:[{factionId:529,itemId:3,vendorId:256629,currencyId:1,quantity:15,source:'https://foreverdb.net/data/vendors.json',checkedAt:'2026-12-10'}]};
+ const faction=buildReputations(catalog,[],'en',ref).factions[0];
+ const item=faction.rewards.find(row=>row.id===3)!;
+ assert.equal(item.rank,4); // An existing explicit gate remains authoritative.
+ assert.equal(item.exchange?.quantity,15);
+ const noGate={...catalog,reputations:[{id:2747,n:'Barkskin Burrow',ranks:{}}]};
+ const unknown=buildReputations(noGate,[],'zh-TW',{...ref,relatedRewards:ref.relatedRewards.map(row=>({...row,factionId:2747}))}).factions[0];
+ assert.equal(unknown.name,'樹皮地穴');assert.equal(unknown.rewards[0].rank,-1);assert.equal(unknown.rewards.length,1);
+});
+
+test('commerce profession offers fill both factions with the recipe, Favor price and exact vendors',()=>{
+ const value:GrowthCatalog={...catalog,items:[{id:250387,n:'Recipe: Elixir of the Grizzly',c:9,q:1,ic:134939}],reputations:[{id:2586,n:'Azeroth Commerce Authority',side:'Alliance',ranks:{},vendors:[]},{id:2587,n:'Durotar Supply and Logistics',side:'Horde',ranks:{},vendors:[]}],sources:{}};
+ const before=JSON.stringify(value),data=buildReputations(value,[],'zh-TW');
+ for(const f of data.factions){
+  const recipe=f.rewards.find(i=>i.id===250387)!;assert.ok(recipe);assert.equal(recipe.name,'配方：灰熊藥劑');assert.equal(recipe.category,'recipe');assert.equal(recipe.rank,5);assert.equal(recipe.rankReference,false);assert.equal(recipe.standingReference,true);assert.equal(recipe.confirmed,false);
+  assert.deepEqual(recipe.exchange,{name:'商人貢獻點',quantity:240});assert.equal(recipe.purchasePrice,null);
+  const vendorId=f.id===2586?256729:248196;assert.deepEqual(recipe.vendorIds,[vendorId]);assert.ok(f.vendors.some(v=>v.id===vendorId));assert.ok(!f.vendors.some(v=>v.id===(f.id===2586?248196:256729)));
+ }
+ assert.equal(JSON.stringify(value),before);
+});
+test('vendor standing stays unknown unless stated and does not replace an existing gate or official localization',()=>{
+ const value:GrowthCatalog={...catalog,items:[{id:250376,n:'Recipe: Lesser Mageblood Elixir',c:9,q:1},{id:250387,n:'Recipe: Elixir of the Grizzly',c:9,q:1}],reputations:[{id:2586,n:'Azeroth Commerce Authority',ranks:{Exalted:[{id:250387,n:'Recipe: Elixir of the Grizzly'}]}}],sources:{}};
+ const d=buildReputations(value,[],'en').factions[0];assert.equal(d.rewards.find(i=>i.id===250376)?.rank,-1);assert.equal(d.rewards.find(i=>i.id===250387)?.rank,7);
+ // An arbitrary shop item with no explicit faction gate or known Favor offer is not swept in.
+ const unrelated={...value,items:[...value.items,{id:159,n:'Refreshing Spring Water',c:0,q:1}]};assert.ok(!buildReputations(unrelated,[],'en').factions[0].rewards.some(i=>i.id===159));
+});

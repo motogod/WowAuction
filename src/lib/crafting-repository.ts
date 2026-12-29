@@ -4,9 +4,10 @@ import {translate} from './translations';
 import {readFile,stat} from 'node:fs/promises';
 import path from 'node:path';
 import type {CraftingCatalog,CraftRecipe} from './crafting';
+import {applyForeverAlchemyHotfix} from './forever-alchemy-hotfix';
 let cached:{mtime:number;data:CraftingCatalog}|undefined;
 export async function loadCraftingCatalog():Promise<CraftingCatalog|null>{
- try{const file=path.join(process.cwd(),'.data',`crafting-${process.env.BLIZZARD_REGION??'tw'}.json`),info=await stat(file);if(!cached||cached.mtime!==info.mtimeMs)cached={mtime:info.mtimeMs,data:JSON.parse(await readFile(file,'utf8'))};return cached.data;
+ try{const file=path.join(process.cwd(),'.data',`crafting-${process.env.BLIZZARD_REGION??'tw'}.json`),info=await stat(file);if(!cached||cached.mtime!==info.mtimeMs)cached={mtime:info.mtimeMs,data:applyForeverAlchemyHotfix(JSON.parse(await readFile(file,'utf8')))};return cached.data;
  }catch(e){if((e as NodeJS.ErrnoException).code==='ENOENT')return null;throw e;}
 }
 export async function craftingForItem(id:number,locale:Locale='zh-TW',mode:'all'|'outputs'='all'):Promise<{status:'ready'|'unavailable';recipes:CraftRecipe[];usedIn:CraftRecipe[];checkedAt?:string}>{

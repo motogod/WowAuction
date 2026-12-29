@@ -14,6 +14,12 @@ test('armor slots share material categories while accessories stay distinct',()=
  const rows=[recipe(1,classification(4,1,'ROBE')),recipe(2,classification(4,1,'HEAD')),recipe(3,classification(4,1,'CLOAK')),recipe(4,classification(4,0,'FINGER'))];
  const options=recipeTypeOptions(rows);assert.equal(options.find(option=>option.label==='布甲')?.count,2);assert.equal(options.find(option=>option.label==='披風')?.count,1);assert.equal(options.find(option=>option.label==='戒指')?.count,1);assert.equal(options.reduce((sum,option)=>sum+option.count,0),rows.length);
 });
+test('all miscellaneous classifications share one filter option and count',()=>{
+ const rows=[recipe(1,classification(0,0)),recipe(2,classification(1,0)),recipe(3,classification(7,0))];
+ const options=recipeTypeOptions(rows);
+ assert.deepEqual(options,[{id:'other',label:'其他',count:3}]);
+ assert.ok(rows.every(row=>matchesRecipeType(row,'other')));
+});
 test('category filtering composes with profession, search, quality and descending skills',()=>{
  const rows=[{...recipe(1,classification(4,4)),name:'Plate chest',skill:200},{...recipe(2,classification(4,4)),name:'Plate boots',skill:300},{...recipe(3,classification(4,3)),name:'Mail',profession:'製皮'}];
  const filtered=filterRecipeList(rows,'鍛造','Plate','en',['RARE']).filter(row=>matchesRecipeType(row,'4:4'));

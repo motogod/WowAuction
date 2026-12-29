@@ -1,4 +1,5 @@
 import {acquireJobLock} from '../src/lib/job-lock';
+import {parseAuctionHouseIds} from '../src/lib/auction-house-config';
 import {classifyMarket} from '../src/lib/markets';
 import {createBlizzardClient} from '../src/lib/blizzard';
 import {normalize,type Faction,type RawAuction} from '../src/lib/model';
@@ -18,7 +19,7 @@ try {
  const base=`/data/wow/ruleset/${rule}/auctions/`;
  const {data:index}=await client.get(base,'dynamic','en_US');
  if(!Array.isArray(index.auctions))throw Error('Invalid auction index');
- const requested=process.env.BLIZZARD_HOUSE_IDS?.split(',').map(s=>Number(s.trim())).filter(Number.isFinite);
+ const requested=parseAuctionHouseIds(process.env.BLIZZARD_HOUSE_IDS);
  const houses=index.auctions.filter((h:{id:number})=>!requested?.length||requested.includes(h.id));
  if(!houses.length||requested?.some(id=>!houses.some((h:{id:number})=>h.id===id)))throw Error('Requested house absent from index');
  const snapshots:StoredSnapshot[]=[];

@@ -61,3 +61,24 @@
 .rep-chip[data-search-match=true]:not(.selected){background:var(--chakra-colors-teal-subtle);color:var(--chakra-colors-teal-fg)}
 .rep-chip[data-search-match=false]:not(.selected){opacity:.45}
 .rep-chip[data-search-match=false]:hover,.rep-chip[data-search-match=false]:focus-visible{opacity:1}
+
+/* Match the auction search card while keeping reputation filters in their own layout. */
+.sky-home .rep-picker {
+  background:#ffffff;
+  border-color:#b8aa90;
+  border-radius:6px;
+  padding:17px 21px;
+}
+html.dark .sky-home .rep-picker {
+  background:#1b1c20;
+  border-color:#35414f;
+}
+@media(max-width:767px) {
+  .sky-home .rep-picker {padding:15px;}
+}
+
+.rep-reference-toggle{display:inline-flex;align-items:center;gap:8px;font-size:12px;color:var(--chakra-colors-fg-muted);cursor:pointer;line-height:1.7;}
+.rep-reference-toggle input{accent-color:var(--chakra-colors-teal-600);width:15px;height:15px;flex-shrink:0;}
+.rep-reference-toggle input:focus-visible{outline:2px solid var(--chakra-colors-teal-500);outline-offset:3px;}
+.rep-source-tabs button{transition:background-color 160ms ease,color 160ms ease;}
+@media(prefers-reduced-motion:reduce){.rep-source-tabs button{transition:none;}}

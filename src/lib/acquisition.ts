@@ -1,3 +1,4 @@
+import type {ReputationRewardQuest} from './reputation-quest-rewards';
 import type {CraftingAcquisition} from './crafting-acquisition';
 export const ACQUISITION_DATASET='cmangos-classic-1.12.1';
 export type SourcePlace={id:string;name:string;names?:Partial<Record<'zh-TW'|'en'|'ko',string>>;kind:'dungeon'|'zone';approximate:boolean};
@@ -5,7 +6,7 @@ export type DropCreature={id:number;name:string;names?:Partial<Record<'zh-TW'|'e
 export type SourceVendor={id:number;name:string;names?:SourcePlace['names'];locations:SourcePlace[];stock:number;restockSeconds:number;conditionId:number};
 export type Acquisition={reference?:boolean;vendors?:SourceVendor[];kind:'world_drop'|'creature_drop'|'vendor';sourceCount:number;levelMin:number;levelMax:number;locations:SourcePlace[];creatures:DropCreature[]};
 export type QuestSource={id:number;name:string|null;level:number|null;side:'alliance'|'horde'|null;confirmed:boolean;url:string};
-export type AcquisitionResult={crafting?:CraftingAcquisition[];catalogSources?:CatalogAcquisitionSource[];quests?:QuestSource[];reputations?:{id:number;name:string;rank:number;reference:boolean;needsReview:boolean}[];status:'ready'|'unavailable';data:Acquisition|null;dataset?:{name:string;url:string;revision:string;gameVersion:string;mapBuild:string;importedAt:string;nameSource?:{name:string;revision:string;url:string}}};
+export type AcquisitionResult={reputationQuests?:{id:number;name:string;routes:ReputationRewardQuest[]}[];crafting?:CraftingAcquisition[];catalogSources?:CatalogAcquisitionSource[];quests?:QuestSource[];reputations?:{id:number;name:string;rank:number;reference:boolean;needsReview:boolean}[];status:'ready'|'unavailable';data:Acquisition|null;dataset?:{name:string;url:string;revision:string;gameVersion:string;mapBuild:string;importedAt:string;nameSource?:{name:string;revision:string;url:string}}};
 
 /** Only explicit item-to-quest rewards; never reuse a crafted product's sources. */
 export function questSources(entries:Record<string,unknown>[]):QuestSource[]{

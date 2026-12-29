@@ -1,0 +1,60 @@
+/* Keep the full illustrated entrance; dock a compact toolbar during browsing. */
+@media(min-width:768px) {
+  header[data-page][data-compact=true] {background-image:none;background-color:#f3f5f7;box-shadow:0 1px 0 #d9dee5;}
+  html.dark header[data-page][data-compact=true] {background-image:none;background-color:#141519;box-shadow:0 1px 0 #303b48;}
+  header[data-page][data-compact=true] > div {padding-top:6px;padding-bottom:6px;}
+  header[data-page][data-compact=true] > div > div {grid-template-columns:minmax(0,1fr) auto;row-gap:5px;column-gap:12px;}
+  header[data-page][data-compact=true] > div > div > div:first-of-type:has(.site-brand-link) {display:flex;grid-column:1;grid-row:1;}
+  header[data-page][data-compact=true] nav {grid-column:1 / -1;grid-row:2;max-width:100%;height:34px;}
+  header[data-page][data-compact=true] nav a {min-width:clamp(78px,10vw,130px);}
+  header[data-page][data-compact=true] > div > div > div:has(#site-market-region) {grid-column:2;grid-row:1;padding-bottom:0;}
+}
+@media(min-width:768px) {
+  header[data-page][data-compact=true] .site-brand-text {font-size:20px;letter-spacing:.05em;line-height:1.15;}
+  header[data-page][data-compact=true] .site-brand-link::after {font-size:7px;padding-top:2px;letter-spacing:.15em;}
+  header[data-page][data-compact=true] nav a {height:27px;}
+}
+/* Shared control geometry, without replacing faction/profession/rarity colors. */
+.sky-home :is(.rep-picker,.dungeon-search-panel) {background:#fff;border:1px solid #b8aa90;border-radius:6px;}
+html.dark .sky-home :is(.rep-picker,.dungeon-search-panel) {background:#1b1c20;border-color:#35414f;}
+.sky-home :is(.rep-picker,.rep-main,.dungeon-search-panel,.dungeon-controls) input[type=search],
+.sky-home :is(.rep-picker,.rep-main) input:not([type]) {
+  min-height:40px;border-radius:4px;border:1px solid #b5bdc6;background:#fff;color:#25364e;
+  transition:border-color 150ms ease,background-color 150ms ease,box-shadow 150ms ease;
+}
+html.dark .sky-home :is(.rep-picker,.rep-main,.dungeon-search-panel,.dungeon-controls) input {
+  border-color:#465160;background:#141519;color:#e0e6ed;
+}
+html .sky-home :is(.rep-picker,.rep-main,.dungeon-search-panel,.dungeon-controls) input:is(:focus,:not(:placeholder-shown)) {
+  outline:none;border-color:#6a9fc3;background:#f7fbff;box-shadow:0 0 0 2px #3984b520;
+}
+html.dark .sky-home :is(.rep-picker,.rep-main,.dungeon-search-panel,.dungeon-controls) input:is(:focus,:not(:placeholder-shown)) {
+  border-color:#8bb9db;background:#19232e;box-shadow:0 0 0 2px #8bb9db25;
+}
+.sky-home :is(.rep-picker,.rep-main,.dungeon-search-panel,.dungeon-controls) button:not(.rep-chip):not(.rep-reward) {border-radius:4px;}
+.sky-home :is(.rep-picker,.dungeon-search-panel) button[aria-pressed] {min-height:36px;}
+/* The frozen identity column needs a boundary only after horizontal scrolling. */
+.auction-horizontal-scroll {--auction-column-shadow:none;}
+.auction-horizontal-scroll[data-scrolled=true] {--auction-column-shadow:3px 0 6px -4px #142b4680;}
+html.dark .auction-horizontal-scroll[data-scrolled=true] {--auction-column-shadow:3px 0 7px -3px #0009;}
+@media(prefers-reduced-motion:reduce){.sky-home :is(.rep-picker,.rep-main,.dungeon-search-panel,.dungeon-controls) input{transition:none;}}
+@media(min-width:768px) {
+  header[data-page][data-compact=true] [data-orientation=vertical] {display:none;}
+}
+/* Animate the same two-row structure rather than swapping header layouts. */
+@media(min-width:768px) {
+  header[data-page] > div {transition:padding 360ms cubic-bezier(.22,1,.36,1);}
+  header[data-page] > div > div {transition:row-gap 360ms cubic-bezier(.22,1,.36,1),column-gap 360ms cubic-bezier(.22,1,.36,1);}
+  header[data-page] > div > div > div:first-of-type:has(.site-brand-link) {transition:padding 360ms cubic-bezier(.22,1,.36,1);}
+  header[data-page][data-compact=true] > div > div > div:first-of-type:has(.site-brand-link) {padding-block:0;}
+  header[data-page] .site-brand-text {transition:font-size 360ms cubic-bezier(.22,1,.36,1),letter-spacing 360ms cubic-bezier(.22,1,.36,1),line-height 360ms cubic-bezier(.22,1,.36,1);}
+  header[data-page] .site-brand-link::after {transition:font-size 360ms cubic-bezier(.22,1,.36,1),letter-spacing 360ms cubic-bezier(.22,1,.36,1),padding 360ms cubic-bezier(.22,1,.36,1);}
+  header[data-page] nav {transition:height 360ms cubic-bezier(.22,1,.36,1);}
+  header[data-page] nav a {transition:height 360ms cubic-bezier(.22,1,.36,1),min-width 360ms cubic-bezier(.22,1,.36,1),background-color 160ms ease,box-shadow 160ms ease;}
+}
+@media(prefers-reduced-motion:reduce) {
+  header[data-page] > div,header[data-page] > div > div,
+  header[data-page] > div > div > div:first-of-type:has(.site-brand-link),
+  header[data-page] .site-brand-text,header[data-page] .site-brand-link::after,
+  header[data-page] nav,header[data-page] nav a {transition:none;}
+}

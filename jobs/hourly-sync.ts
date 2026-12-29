@@ -28,6 +28,7 @@ async function main(){
  log.write(`\n[${taipei()}] Scheduled sync started\n`);await status();
  code=await run('sync-auctions.ts');
  if(code===0&&!cancelled){stage='items';await status();code=await run('sync-items.ts');}
+ if(!cancelled&&await run('sync-news.ts')!==0)log.write('News refresh failed, retaining previous issues.\n');
  if(cancelled)code=143;
  }catch(error){code=1;log.write(`Runner failed: ${error instanceof Error?error.message:'unknown error'}\n`);}
  finally{

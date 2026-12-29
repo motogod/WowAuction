@@ -1,3 +1,4 @@
+import {reputationQuestRewards} from '../src/lib/reputation-quest-rewards-repository';
 import {mkdir,readFile,writeFile,rename} from 'node:fs/promises';
 import path from 'node:path';
 import {createBlizzardClient,BlizzardError} from '../src/lib/blizzard';
@@ -20,7 +21,7 @@ try{
  const items=new Map((await loadItems()).map(i=>[i.id,i])),crafting=await loadCraftingCatalog();
  const reputationCatalog=(reputationsOnly||recipesOnly)?await loadGrowthCatalog():null;
  if(reputationsOnly&&!reputationCatalog)throw Error('Reputation catalog missing. Run npm run sync:growth first.');
- const ids=[...new Set(recipesOnly?[...recipeItems(crafting?.recipes??[]).map(i=>i.id),...(reputationCatalog?.items??[]).filter(item=>item.c===9&&!item.spec?.length&&!item.ev&&!/DEPRECATED|^OLD\b/i.test(item.n)).map(item=>item.id)]:reputationsOnly?buildReputations(reputationCatalog!,[],'en',await loadReputationReference()).factions.flatMap(f=>f.rewards.map(i=>i.id)):[...(await loadSnapshotItemIds()),...recipeItems(crafting?.recipes??[]).map(i=>i.id)])];
+ const ids=[...new Set(recipesOnly?[...recipeItems(crafting?.recipes??[]).map(i=>i.id),...(reputationCatalog?.items??[]).filter(item=>item.c===9&&!item.spec?.length&&!item.ev&&!/DEPRECATED|^OLD\b/i.test(item.n)).map(item=>item.id)]:reputationsOnly?[...buildReputations(reputationCatalog!,[],'en',await loadReputationReference(),undefined,reputationQuestRewards).factions.flatMap(f=>f.rewards.map(i=>i.id)),...reputationQuestRewards.quests.flatMap(q=>q.costItems.map(item=>item.id))]:[...(await loadSnapshotItemIds()),...recipeItems(crafting?.recipes??[]).map(i=>i.id)])];
  const selected=process.env.ITEM_IDS?.split(',').map(Number);
  const pending=ids.filter(id=>(!selected?.length||selected.includes(id))&&(!items.get(id)?.localized?.ko||!items.get(id)?.localized?.en||!items.get(id)?.localized?.['zh-TW']));
  let index=0,done=0,failed=0;

@@ -1,0 +1,121 @@
+/* Homepage shares the auction header design. */
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]){ border-bottom: 1px solid #d6e1e9; color: #25364e; background: #e6f3fc url('/themes/sky-auction/sky-garden-no-ships.webp') center 0 / cover no-repeat; box-shadow: 0 1px 8px #759eb91a; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) > div{ max-width: 1580px; padding-top: 12px; padding-bottom: 8px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) > div > div{ grid-template-columns: minmax(0,1fr) auto; row-gap: 12px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-link{ display: block; color: #172b4c; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-text{ font-family: 'Songti TC','Noto Serif TC',Georgia,serif; font-size: 27px; letter-spacing: .09em; text-shadow: 0 1px 0 #ffffff; line-height: 1.2; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-link::after{ content: '✧  A U C T I O N   H O U S E  ✧'; display: block; text-align: center; font-family: Georgia,serif; font-size: 9px; letter-spacing: .2em; color: #576275; padding-top: 5px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-link + [data-orientation=vertical]{ display: none; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav{ grid-column: 1 / -1; grid-row: 2; height: 39px; gap: 0; background: linear-gradient(#fffdf4,#efe3cb); border: 1px solid #b9a06d; border-radius: 18px 5px 18px 5px; box-shadow: inset 0 0 0 2px #fffcf0,inset 0 0 0 3px #d9c5a0; padding: 3px 8px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a{ color: #344057; height: 30px; min-width: 130px; font-family: inherit; font-weight: 700; border-radius: 12px 3px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page]{ background: linear-gradient(#4b95be,#246997); border: 1px solid #a78e5c; color: #fff4ce; box-shadow: inset 0 0 0 2px #86b1c8; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a:hover{ background-color: #e9ddc5; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) :is(#site-market-region,#site-display-language){ background: #fbf6e9; color: #2f455f; border-color: #bba983; border-radius: 4px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) > div > div > div:has(#site-market-region){ grid-column: 2; grid-row: 1; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) button{ color: #415977; }
+@media (max-width: 767px){header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) > div{ padding-top: 5px; padding-bottom: 5px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) > div > div{ column-gap: 8px; row-gap: 0; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-text{ font-size: 17px; letter-spacing: .025em; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-link::after{ font-size: 7px; letter-spacing: .1em; padding-top: 2px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-link > div{ gap: 0; }
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]){ background: linear-gradient(#e5f3fd4d,#eef7ffb8); backdrop-filter: blur(2px); }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]){
+  background: #dceefb url('/themes/sky-auction/sky-garden-no-ships.webp') center 28% / cover no-repeat;
+  backdrop-filter: none;
+}
+@media (max-width:767px){header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]){ background-position: 63% top; background-size: cover; }
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav,header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) :is(#site-market-region,#site-display-language){
+  background: #ffffff;
+  border-color: #ced6df;
+  border-radius: 4px;
+  box-shadow: none;
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page]{
+  background: #286f9e;
+  border-color: #286f9e;
+  border-radius: 4px;
+  color: #ffffff;
+  box-shadow: none;
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav{ border: 0; background: #ffffffd9; padding: 3px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a{ font-family: Arial, 'PingFang TC', 'Microsoft JhengHei', sans-serif; border-radius: 4px; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a:hover{ background-color: #e9f0f6; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page]:hover{ background: #225f89; }
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]){
+  border-bottom: 0;
+  box-shadow: none;
+  background-color: #f3f5f7;
+  background-image: linear-gradient(to bottom,#f3f5f700 30%,#f3f5f747 62%,#f3f5f7 100%),url('/themes/sky-auction/sky-garden-no-ships.webp');
+  background-position: center,center 28%;
+  background-size: 100% 100%,cover;
+  background-attachment: scroll;
+  background-repeat: no-repeat;
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav{
+  height: 39px;
+  gap: 0;
+  border: 1px solid #b69b68;
+  border-radius: 19px 6px 19px 6px;
+  padding: 3px 10px;
+  background-color: #f7efdd;
+  background-image: url('/themes/sky-auction/corner-tl.svg'),url('/themes/sky-auction/corner-tr.svg'),url('/themes/sky-auction/corner-bl.svg'),url('/themes/sky-auction/corner-br.svg'),linear-gradient(#fffdf6,#efe1c8);
+  background-position: left top,right top,left bottom,right bottom,center;
+  background-size: 35px 23px,35px 23px,35px 23px,35px 23px,100% 100%;
+  background-repeat: no-repeat;
+  box-shadow: inset 0 0 0 2px #fffcf3,inset 0 0 0 3px #ddc9a6;
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a{
+  border-radius: 11px 3px;
+  color: #3e4550;
+  font-weight: 700;
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page],header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page]:hover{
+  border: 1px solid #b29a63;
+  border-radius: 11px 3px;
+  color: #fff4d3;
+  background: linear-gradient(#4b94bc,#266b9a);
+  box-shadow: inset 0 0 0 2px #8bb7cf;
+}
+header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a:not([aria-current=page]):hover{ background: #eadfc8; }
+@media (max-width:767px){header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]){ background-position: center,63% 24%; background-size: 100% 100%,cover; }
+}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]){
+  color:#e0e6ed;
+  background-color:#141519;
+  background-image:linear-gradient(to bottom,#14151900 40%,#14151908 50%,#14151922 60%,#14151950 72%,#14151994 84%,#141519d9 94%,#141519 100%),url('/themes/sky-auction/night-fortress.webp');
+  background-position:center,center top;
+  background-size:100% 100%,cover;
+}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-link{color:#8fb6d7;}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-text{text-shadow:0 2px 3px #000;}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) .site-brand-link::after{color:#8fb6d7;}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav{
+  background-color:#203345;
+  background-image:linear-gradient(#252e3a,#1c222c);
+  border-color:#35414f;
+  box-shadow:inset 0 0 0 2px #1c222c;
+}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a{color:#a5afbd;}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a:not([aria-current=page]):hover{background:#202833;}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page],html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav a[aria-current=page]:hover{
+  color:#eff6fc;background:linear-gradient(#3b6585,#203345);border-color:#608bae;box-shadow:none;
+}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) :is(button,#site-market-region,#site-display-language){color:#8fb6d7;}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) :is(#site-market-region,#site-display-language){background:#202126;border-color:#35414f;}
+html.dark header:is([data-page=home],[data-page=auctions],[data-page=growth],[data-page=dungeons],[data-page=equipment]) nav{background-size:100% 100%;background-position:center;}
+html:has(.sky-home) body {position:relative;isolation:isolate;background:#f3f5f7;}
+.sky-home {background:transparent;}
+html:has(.sky-home) body::before {
+ content:'';position:absolute;inset:auto 0 0;height:340px;z-index:-1;pointer-events:none;
+ background:linear-gradient(to bottom,#f3f5f7 0%,#f3f5f7e6 24%,#f3f5f780 58%,#f3f5f71a 100%),url('/themes/sky-auction/sky-garden-no-ships.webp') center bottom / cover no-repeat;
+}
+html.dark:has(.sky-home) body {background:#141519;}
+html.dark:has(.sky-home) body::before {
+ background-image:linear-gradient(to bottom,#141519 0%,#141519e6 24%,#14151980 58%,#14151926 100%),url('/themes/sky-auction/night-fortress.webp');
+}
+@media(max-width:767px){html:has(.sky-home) body::before{height:280px;}}
+html .sky-home {background:transparent;}
+html:has(.sky-home) #about-author-title {text-shadow:0 1px 3px #fff;}
+html.dark:has(.sky-home) #about-author-title {text-shadow:0 1px 3px #000;}

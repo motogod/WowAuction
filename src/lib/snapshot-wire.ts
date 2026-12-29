@@ -1,3 +1,4 @@
+import {supplementAuctionItem} from './auction-item-reference';
 import type {Listing,Snapshot} from './model';
 type Identity=Pick<Listing,'itemId'|'name'|'english'|'category'|'icon'|'nameSource'|'quality'|'classification'|'localized'>;
 export type CompactSnapshot=Snapshot&{itemMetadata?:Record<string,Identity>};
@@ -11,7 +12,7 @@ export function compactSnapshot(snapshot:Snapshot,aggregate=false):CompactSnapsh
  return {...snapshot,listings:listings.map(compact),catalog:snapshot.catalog?.map(compact),itemMetadata};
 }
 export function expandSnapshot(snapshot:CompactSnapshot):Snapshot{
- if(!snapshot.itemMetadata)return snapshot;
- const metadata=snapshot.itemMetadata,expand=(item:Listing)=>({...item,...metadata[item.itemId]});
+ if(!snapshot.itemMetadata)return {...snapshot,listings:snapshot.listings.map(supplementAuctionItem),catalog:snapshot.catalog?.map(supplementAuctionItem)};
+ const metadata=snapshot.itemMetadata,expand=(item:Listing)=>supplementAuctionItem({...item,...metadata[item.itemId]});
  const {itemMetadata,...data}=snapshot;return {...data,listings:data.listings.map(expand),catalog:data.catalog?.map(expand)};
 }

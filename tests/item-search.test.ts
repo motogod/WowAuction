@@ -19,3 +19,12 @@ test('target lock uses exact identities only, never empty or partial search term
  assert(exactItemSearch(cloth,'符文布'));assert(exactItemSearch(cloth,' RUNEcloth '));assert(exactItemSearch(cloth,'１４０４７'));
  assert(!exactItemSearch(bag,'符文布'));assert(!exactItemSearch(cloth,'符文'));assert(!exactItemSearch(cloth,''));assert(!exactItemSearch(cloth,'  '));
 });
+
+test('item search ignores punctuation and spacing without joining unrelated name fields',()=>{
+ const recipe={name:'配方：強效火焰防護藥水',english:'Recipe: Greater Fire Protection Potion',itemId:13494};
+ for(const query of ['配方強效','配方 強效','配方:強效','配方： 強效','recipe greater fire','Ｒｅｃｉｐｅ：Ｇｒｅａｔｅｒ'])assert(matchesItemSearch(recipe,query),query);
+ assert(!matchesItemSearch(recipe,'配方強效冰霜'));
+ assert(!matchesItemSearch(recipe,'藥水Recipe'));
+ assert(!matchesItemSearch(recipe,'：  '));
+ assert(matchesItemSearch(recipe,'  '));
+});

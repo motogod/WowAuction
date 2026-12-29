@@ -1,0 +1,2017 @@
+{
+  "version": 1,
+  "checkedAt": "2026-12-16T08:01:13.696Z",
+  "source": "Blizzard item API; names only, no availability inference",
+  "items": {
+    "12844": {
+      "names": {
+        "zh-TW": "銀色黎明勇氣勳章",
+        "en": "Argent Dawn Valor Token",
+        "ko": "은빛 여명회 명예 휘장"
+      },
+      "source": "forever"
+    },
+    "15822": {
+      "names": {
+        "zh-TW": "影皮護肩",
+        "en": "Shadowskin Spaulders",
+        "ko": "암흑가죽 어깨갑옷"
+      },
+      "source": "forever"
+    },
+    "15823": {
+      "names": {
+        "zh-TW": "鋼鱗護手",
+        "en": "Bricksteel Gauntlets",
+        "ko": "강철조각 건틀릿"
+      },
+      "source": "forever"
+    },
+    "17690": {
+      "names": {
+        "zh-TW": "1級霜狼徽記",
+        "en": "Frostwolf Insignia Rank 1",
+        "ko": "서리늑대 1급 계급장"
+      },
+      "source": "forever"
+    },
+    "17691": {
+      "names": {
+        "zh-TW": "1級雷矛徽記",
+        "en": "Stormpike Insignia Rank 1",
+        "ko": "스톰파이크 1급 계급장"
+      },
+      "source": "forever"
+    },
+    "17849": {
+      "names": {
+        "zh-TW": "雷矛軍旗",
+        "en": "Stormpike Banner",
+        "ko": "스톰파이크 깃발"
+      },
+      "source": "forever"
+    },
+    "17850": {
+      "names": {
+        "zh-TW": "霜狼軍旗",
+        "en": "Frostwolf Banner",
+        "ko": "서리늑대 깃발"
+      },
+      "source": "forever"
+    },
+    "17900": {
+      "names": {
+        "zh-TW": "2級雷矛勳章",
+        "en": "Stormpike Insignia Rank 2",
+        "ko": "스톰파이크 2급 계급장"
+      },
+      "source": "forever"
+    },
+    "17901": {
+      "names": {
+        "zh-TW": "3級雷矛勳章",
+        "en": "Stormpike Insignia Rank 3",
+        "ko": "스톰파이크 3급 계급장"
+      },
+      "source": "forever"
+    },
+    "17902": {
+      "names": {
+        "zh-TW": "4級雷矛勳章",
+        "en": "Stormpike Insignia Rank 4",
+        "ko": "스톰파이크 4급 계급장"
+      },
+      "source": "forever"
+    },
+    "17903": {
+      "names": {
+        "zh-TW": "5級雷矛勳章",
+        "en": "Stormpike Insignia Rank 5",
+        "ko": "스톰파이크 5급 계급장"
+      },
+      "source": "forever"
+    },
+    "17904": {
+      "names": {
+        "zh-TW": "6級雷矛勳章",
+        "en": "Stormpike Insignia Rank 6",
+        "ko": "스톰파이크 6급 계급장"
+      },
+      "source": "forever"
+    },
+    "17905": {
+      "names": {
+        "zh-TW": "2級霜狼勳章",
+        "en": "Frostwolf Insignia Rank 2",
+        "ko": "서리늑대 2급 계급장"
+      },
+      "source": "forever"
+    },
+    "17906": {
+      "names": {
+        "zh-TW": "3級霜狼勳章",
+        "en": "Frostwolf Insignia Rank 3",
+        "ko": "서리늑대 3급 계급장"
+      },
+      "source": "forever"
+    },
+    "17907": {
+      "names": {
+        "zh-TW": "4級霜狼勳章",
+        "en": "Frostwolf Insignia Rank 4",
+        "ko": "서리늑대 4급 계급장"
+      },
+      "source": "forever"
+    },
+    "17908": {
+      "names": {
+        "zh-TW": "5級霜狼勳章",
+        "en": "Frostwolf Insignia Rank 5",
+        "ko": "서리늑대 5급 계급장"
+      },
+      "source": "forever"
+    },
+    "17909": {
+      "names": {
+        "zh-TW": "6級霜狼勳章",
+        "en": "Frostwolf Insignia Rank 6",
+        "ko": "서리늑대 6급 계급장"
+      },
+      "source": "forever"
+    },
+    "18182": {
+      "names": {
+        "zh-TW": "多彩黎明襯肩",
+        "en": "Chromatic Mantle of the Dawn",
+        "ko": "여명의 오색 장막"
+      },
+      "source": "forever"
+    },
+    "18329": {
+      "names": {
+        "zh-TW": "急速秘藥",
+        "en": "Arcanum of Rapidity",
+        "ko": "신속의 영석"
+      },
+      "source": "forever"
+    },
+    "18330": {
+      "names": {
+        "zh-TW": "專注秘藥",
+        "en": "Arcanum of Focus",
+        "ko": "집중의 영석"
+      },
+      "source": "forever"
+    },
+    "18331": {
+      "names": {
+        "zh-TW": "防護秘藥",
+        "en": "Arcanum of Protection",
+        "ko": "보호의 영석"
+      },
+      "source": "forever"
+    },
+    "19150": {
+      "names": {
+        "zh-TW": "哨兵基礎護理包",
+        "en": "Sentinel Basic Care Package",
+        "ko": "기본 파수대 구급품"
+      },
+      "source": "forever"
+    },
+    "19151": {
+      "names": {
+        "zh-TW": "哨兵標準護理包",
+        "en": "Sentinel Standard Care Package",
+        "ko": "일반 파수대 구급품"
+      },
+      "source": "forever"
+    },
+    "19152": {
+      "names": {
+        "zh-TW": "哨兵高級護理包",
+        "en": "Sentinel Advanced Care Package",
+        "ko": "고급 파수대 구급품"
+      },
+      "source": "forever"
+    },
+    "19153": {
+      "names": {
+        "zh-TW": "斥候高級護理包",
+        "en": "Outrider Advanced Care Package",
+        "ko": "고급 정찰대 구급품"
+      },
+      "source": "forever"
+    },
+    "19154": {
+      "names": {
+        "zh-TW": "斥候基礎護理包",
+        "en": "Outrider Basic Care Package",
+        "ko": "기본 정찰대 구급품"
+      },
+      "source": "forever"
+    },
+    "19155": {
+      "names": {
+        "zh-TW": "斥候標準護理包",
+        "en": "Outrider Standard Care Package",
+        "ko": "일반 정찰대 구급품"
+      },
+      "source": "forever"
+    },
+    "19574": {
+      "names": {
+        "zh-TW": "穆賈巴之力",
+        "en": "Strength of Mugamba",
+        "ko": "무감바의 힘"
+      },
+      "source": "forever"
+    },
+    "19575": {
+      "names": {
+        "zh-TW": "穆賈巴之力",
+        "en": "Strength of Mugamba",
+        "ko": "무감바의 힘"
+      },
+      "source": "forever"
+    },
+    "19576": {
+      "names": {
+        "zh-TW": "穆賈巴之力",
+        "en": "Strength of Mugamba",
+        "ko": "무감바의 힘"
+      },
+      "source": "forever"
+    },
+    "19577": {
+      "names": {
+        "zh-TW": "穆賈巴之怒",
+        "en": "Rage of Mugamba",
+        "ko": "무감바의 분노"
+      },
+      "source": "forever"
+    },
+    "19579": {
+      "names": {
+        "zh-TW": "異教徒的烙印",
+        "en": "Heathen's Brand",
+        "ko": "이교도의 징표"
+      },
+      "source": "forever"
+    },
+    "19585": {
+      "names": {
+        "zh-TW": "異教徒的烙印",
+        "en": "Heathen's Brand",
+        "ko": "이교도의 징표"
+      },
+      "source": "forever"
+    },
+    "19586": {
+      "names": {
+        "zh-TW": "異教徒的烙印",
+        "en": "Heathen's Brand",
+        "ko": "이교도의 징표"
+      },
+      "source": "forever"
+    },
+    "19588": {
+      "names": {
+        "zh-TW": "英雄的烙印",
+        "en": "Hero's Brand",
+        "ko": "영웅의 징표"
+      },
+      "source": "forever"
+    },
+    "19591": {
+      "names": {
+        "zh-TW": "祖達薩之眼",
+        "en": "The Eye of Zuldazar",
+        "ko": "줄다자르의 눈"
+      },
+      "source": "forever"
+    },
+    "19592": {
+      "names": {
+        "zh-TW": "祖達薩之眼",
+        "en": "The Eye of Zuldazar",
+        "ko": "줄다자르의 눈"
+      },
+      "source": "forever"
+    },
+    "19593": {
+      "names": {
+        "zh-TW": "祖達薩之眼",
+        "en": "The Eye of Zuldazar",
+        "ko": "줄다자르의 눈"
+      },
+      "source": "forever"
+    },
+    "19594": {
+      "names": {
+        "zh-TW": "祖達薩的全視之眼",
+        "en": "The All-Seeing Eye of Zuldazar",
+        "ko": "줄다자르의 천리안"
+      },
+      "source": "forever"
+    },
+    "19598": {
+      "names": {
+        "zh-TW": "卡亞羅之石",
+        "en": "Pebble of Kajaro",
+        "ko": "카자로 자갈"
+      },
+      "source": "forever"
+    },
+    "19599": {
+      "names": {
+        "zh-TW": "卡亞羅之石",
+        "en": "Pebble of Kajaro",
+        "ko": "카자로 자갈"
+      },
+      "source": "forever"
+    },
+    "19600": {
+      "names": {
+        "zh-TW": "卡亞羅之石",
+        "en": "Pebble of Kajaro",
+        "ko": "카자로 자갈"
+      },
+      "source": "forever"
+    },
+    "19601": {
+      "names": {
+        "zh-TW": "卡亞羅的珠寶",
+        "en": "Jewel of Kajaro",
+        "ko": "카자로 보석"
+      },
+      "source": "forever"
+    },
+    "19602": {
+      "names": {
+        "zh-TW": "凱贊的玷污",
+        "en": "Kezan's Taint",
+        "ko": "케잔의 타락"
+      },
+      "source": "forever"
+    },
+    "19603": {
+      "names": {
+        "zh-TW": "凱贊的玷污",
+        "en": "Kezan's Taint",
+        "ko": "케잔의 타락"
+      },
+      "source": "forever"
+    },
+    "19604": {
+      "names": {
+        "zh-TW": "凱贊的玷污",
+        "en": "Kezan's Taint",
+        "ko": "케잔의 타락"
+      },
+      "source": "forever"
+    },
+    "19605": {
+      "names": {
+        "zh-TW": "凱贊的強力玷污",
+        "en": "Kezan's Unstoppable Taint",
+        "ko": "케잔의 멈출 수 없는 타락"
+      },
+      "source": "forever"
+    },
+    "19606": {
+      "names": {
+        "zh-TW": "巫毒幻象",
+        "en": "Vision of Voodress",
+        "ko": "부드리스의 환영"
+      },
+      "source": "forever"
+    },
+    "19607": {
+      "names": {
+        "zh-TW": "巫毒幻象",
+        "en": "Vision of Voodress",
+        "ko": "부드리스의 환영"
+      },
+      "source": "forever"
+    },
+    "19608": {
+      "names": {
+        "zh-TW": "巫毒幻象",
+        "en": "Vision of Voodress",
+        "ko": "부드리스의 환영"
+      },
+      "source": "forever"
+    },
+    "19609": {
+      "names": {
+        "zh-TW": "完美巫毒幻象",
+        "en": "Unmarred Vision of Voodress",
+        "ko": "파괴되지 않은 부드리스의 환영"
+      },
+      "source": "forever"
+    },
+    "19610": {
+      "names": {
+        "zh-TW": "南海魔化海藻",
+        "en": "Enchanted South Seas Kelp",
+        "ko": "마력 깃든 남쪽바다 해초"
+      },
+      "source": "forever"
+    },
+    "19611": {
+      "names": {
+        "zh-TW": "南海魔化海藻",
+        "en": "Enchanted South Seas Kelp",
+        "ko": "마력 깃든 남쪽바다 해초"
+      },
+      "source": "forever"
+    },
+    "19612": {
+      "names": {
+        "zh-TW": "南海魔化海藻",
+        "en": "Enchanted South Seas Kelp",
+        "ko": "마력 깃든 남쪽바다 해초"
+      },
+      "source": "forever"
+    },
+    "19613": {
+      "names": {
+        "zh-TW": "原始南海魔化海藻",
+        "en": "Pristine Enchanted South Seas Kelp",
+        "ko": "마력 깃든 온전한 남쪽바다 해초"
+      },
+      "source": "forever"
+    },
+    "19614": {
+      "names": {
+        "zh-TW": "贊達拉暗影墜飾",
+        "en": "Zandalarian Shadow Talisman",
+        "ko": "잔달라 그림자 부적"
+      },
+      "source": "forever"
+    },
+    "19615": {
+      "names": {
+        "zh-TW": "贊達拉暗影墜飾",
+        "en": "Zandalarian Shadow Talisman",
+        "ko": "잔달라 그림자 부적"
+      },
+      "source": "forever"
+    },
+    "19616": {
+      "names": {
+        "zh-TW": "贊達拉暗影墜飾",
+        "en": "Zandalarian Shadow Talisman",
+        "ko": "잔달라 그림자 부적"
+      },
+      "source": "forever"
+    },
+    "19617": {
+      "names": {
+        "zh-TW": "贊達拉暗影大師墜飾",
+        "en": "Zandalarian Shadow Mastery Talisman",
+        "ko": "잔달라 밤그림자 부적"
+      },
+      "source": "forever"
+    },
+    "19618": {
+      "names": {
+        "zh-TW": "漩渦之藤",
+        "en": "Maelstrom's Tendril",
+        "ko": "혼돈의 소용돌이 덩굴손"
+      },
+      "source": "forever"
+    },
+    "19619": {
+      "names": {
+        "zh-TW": "漩渦之藤",
+        "en": "Maelstrom's Tendril",
+        "ko": "혼돈의 소용돌이 덩굴손"
+      },
+      "source": "forever"
+    },
+    "19620": {
+      "names": {
+        "zh-TW": "漩渦之藤",
+        "en": "Maelstrom's Tendril",
+        "ko": "혼돈의 소용돌이 덩굴손"
+      },
+      "source": "forever"
+    },
+    "19621": {
+      "names": {
+        "zh-TW": "漩渦之怒",
+        "en": "Maelstrom's Wrath",
+        "ko": "혼돈의 소용돌이의 격노"
+      },
+      "source": "forever"
+    },
+    "19782": {
+      "names": {
+        "zh-TW": "力量的證明",
+        "en": "Presence of Might",
+        "ko": "힘의 문장"
+      },
+      "source": "forever"
+    },
+    "19783": {
+      "names": {
+        "zh-TW": "調和的徽記",
+        "en": "Syncretist's Sigil",
+        "ko": "자비의 인장"
+      },
+      "source": "forever"
+    },
+    "19784": {
+      "names": {
+        "zh-TW": "死亡的擁抱",
+        "en": "Death's Embrace",
+        "ko": "죽음의 은총"
+      },
+      "source": "forever"
+    },
+    "19785": {
+      "names": {
+        "zh-TW": "獵鷹的召喚",
+        "en": "Falcon's Call",
+        "ko": "매의 부름"
+      },
+      "source": "forever"
+    },
+    "19786": {
+      "names": {
+        "zh-TW": "巫毒的警覺",
+        "en": "Vodouisant's Vigilant Embrace",
+        "ko": "선견의 은총"
+      },
+      "source": "forever"
+    },
+    "19787": {
+      "names": {
+        "zh-TW": "魔法的視域",
+        "en": "Presence of Sight",
+        "ko": "총명의 기운"
+      },
+      "source": "forever"
+    },
+    "19788": {
+      "names": {
+        "zh-TW": "不祥的妖術",
+        "en": "Hoodoo Hex",
+        "ko": "어둠의 마력"
+      },
+      "source": "forever"
+    },
+    "19789": {
+      "names": {
+        "zh-TW": "預言的光環",
+        "en": "Prophetic Aura",
+        "ko": "예언의 기운"
+      },
+      "source": "forever"
+    },
+    "19790": {
+      "names": {
+        "zh-TW": "靈魂的安撫",
+        "en": "Animist's Caress",
+        "ko": "정령술사의 은총"
+      },
+      "source": "forever"
+    },
+    "19815": {
+      "names": {
+        "zh-TW": "打孔的巫毒人偶",
+        "en": "Punctured Voodoo Doll",
+        "ko": "구멍 난 부두 인형"
+      },
+      "source": "forever"
+    },
+    "19858": {
+      "names": {
+        "zh-TW": "贊達拉榮譽勳章",
+        "en": "Zandalar Honor Token",
+        "ko": "잔달라 명예 징표"
+      },
+      "source": "forever"
+    },
+    "19933": {
+      "names": {
+        "zh-TW": "發光的蠍血",
+        "en": "Glowing Scorpid Blood",
+        "ko": "붉은 전갈 피"
+      },
+      "source": "forever"
+    },
+    "20031": {
+      "names": {
+        "zh-TW": "美味芒果",
+        "en": "Essence Mango",
+        "ko": "알짜 망고"
+      },
+      "source": "forever"
+    },
+    "20076": {
+      "names": {
+        "zh-TW": "贊達拉魔精徽記",
+        "en": "Zandalar Signet of Mojo",
+        "ko": "잔달라 모조의 인장"
+      },
+      "source": "forever"
+    },
+    "20077": {
+      "names": {
+        "zh-TW": "贊達拉力量徽記",
+        "en": "Zandalar Signet of Might",
+        "ko": "잔달라 힘의 인장"
+      },
+      "source": "forever"
+    },
+    "20078": {
+      "names": {
+        "zh-TW": "贊達拉寧靜徽記",
+        "en": "Zandalar Signet of Serenity",
+        "ko": "잔달라 평온의 인장"
+      },
+      "source": "forever"
+    },
+    "20079": {
+      "names": {
+        "zh-TW": "贊札之魂",
+        "en": "Spirit of Zanza",
+        "ko": "잔자의 기백"
+      },
+      "source": "forever"
+    },
+    "20080": {
+      "names": {
+        "zh-TW": "贊札之光",
+        "en": "Sheen of Zanza",
+        "ko": "잔자의 광휘"
+      },
+      "source": "forever"
+    },
+    "20081": {
+      "names": {
+        "zh-TW": "贊札之速",
+        "en": "Swiftness of Zanza",
+        "ko": "잔자의 신속"
+      },
+      "source": "forever"
+    },
+    "20228": {
+      "names": {
+        "zh-TW": "污染者高級醫療包",
+        "en": "Defiler's Advanced Care Package",
+        "ko": "고급 파멸단 구급품"
+      },
+      "source": "forever"
+    },
+    "20229": {
+      "names": {
+        "zh-TW": "污染者基本醫療包",
+        "en": "Defiler's Basic Care Package",
+        "ko": "기본 파멸단 구급품"
+      },
+      "source": "forever"
+    },
+    "20230": {
+      "names": {
+        "zh-TW": "污染者的標準醫療包",
+        "en": "Defiler's Standard Care Package",
+        "ko": "일반 파멸단 구급품"
+      },
+      "source": "forever"
+    },
+    "20231": {
+      "names": {
+        "zh-TW": "阿拉索高級醫療包",
+        "en": "Arathor Advanced Care Package",
+        "ko": "고급 아라소르 구급품"
+      },
+      "source": "forever"
+    },
+    "20233": {
+      "names": {
+        "zh-TW": "阿拉索基本醫療包",
+        "en": "Arathor Basic Care Package",
+        "ko": "기본 아라소르 구급품"
+      },
+      "source": "forever"
+    },
+    "20236": {
+      "names": {
+        "zh-TW": "阿拉索標準醫療包",
+        "en": "Arathor Standard Care Package",
+        "ko": "일반 아라소르 구급품"
+      },
+      "source": "forever"
+    },
+    "20422": {
+      "names": {
+        "zh-TW": "暮光信徒身份勳章",
+        "en": "Twilight Cultist Medallion of Station",
+        "ko": "황혼의 신도 계급장"
+      },
+      "source": "forever"
+    },
+    "20451": {
+      "names": {
+        "zh-TW": "暮光貴族之戒",
+        "en": "Twilight Cultist Ring of Lordship",
+        "ko": "황혼의 신도 지휘관 반지"
+      },
+      "source": "forever"
+    },
+    "20513": {
+      "names": {
+        "zh-TW": "深淵紋章",
+        "en": "Abyssal Crest",
+        "ko": "심연의 문장"
+      },
+      "source": "forever"
+    },
+    "20514": {
+      "names": {
+        "zh-TW": "深淵徽記",
+        "en": "Abyssal Signet",
+        "ko": "심연의 인장"
+      },
+      "source": "forever"
+    },
+    "20515": {
+      "names": {
+        "zh-TW": "深淵節杖",
+        "en": "Abyssal Scepter",
+        "ko": "심연의 홀"
+      },
+      "source": "forever"
+    },
+    "20858": {
+      "names": {
+        "zh-TW": "石甲蟲",
+        "en": "Stone Scarab",
+        "ko": "돌 스카라베"
+      },
+      "source": "forever"
+    },
+    "20859": {
+      "names": {
+        "zh-TW": "金色甲蟲",
+        "en": "Gold Scarab",
+        "ko": "황금 스카라베"
+      },
+      "source": "forever"
+    },
+    "20860": {
+      "names": {
+        "zh-TW": "銀色甲蟲",
+        "en": "Silver Scarab",
+        "ko": "은 스카라베"
+      },
+      "source": "forever"
+    },
+    "20861": {
+      "names": {
+        "zh-TW": "青銅甲蟲",
+        "en": "Bronze Scarab",
+        "ko": "청동 스카라베"
+      },
+      "source": "forever"
+    },
+    "20862": {
+      "names": {
+        "zh-TW": "水晶甲蟲",
+        "en": "Crystal Scarab",
+        "ko": "수정 스카라베"
+      },
+      "source": "forever"
+    },
+    "20863": {
+      "names": {
+        "zh-TW": "泥土甲蟲",
+        "en": "Clay Scarab",
+        "ko": "찰흙 스카라베"
+      },
+      "source": "forever"
+    },
+    "20864": {
+      "names": {
+        "zh-TW": "白骨甲蟲",
+        "en": "Bone Scarab",
+        "ko": "뼈 스카라베"
+      },
+      "source": "forever"
+    },
+    "20865": {
+      "names": {
+        "zh-TW": "象牙甲蟲",
+        "en": "Ivory Scarab",
+        "ko": "상아 스카라베"
+      },
+      "source": "forever"
+    },
+    "21111": {
+      "names": {
+        "zh-TW": "龍語傻瓜教程：第二卷",
+        "en": "Draconic For Dummies: Volume II",
+        "ko": "왕초보를 위한 용언 완전정복: 제 2 권"
+      },
+      "source": "forever"
+    },
+    "21137": {
+      "names": {
+        "zh-TW": "藍色權杖碎片",
+        "en": "Blue Scepter Shard",
+        "ko": "파란색 홀 파편"
+      },
+      "source": "forever"
+    },
+    "21138": {
+      "names": {
+        "zh-TW": "紅色權杖碎片",
+        "en": "Red Scepter Shard",
+        "ko": "붉은색 홀 파편"
+      },
+      "source": "forever"
+    },
+    "21144": {
+      "names": {
+        "zh-TW": "惡魔召喚火炬",
+        "en": "Demon Summoning Torch",
+        "ko": "악마 소환의 횃불"
+      },
+      "source": "forever"
+    },
+    "21145": {
+      "names": {
+        "zh-TW": "沙迪維爾斯精華",
+        "en": "Essence of Xandivious",
+        "ko": "잔디비어스의 정수"
+      },
+      "source": "forever"
+    },
+    "21175": {
+      "names": {
+        "zh-TW": "流沙權杖",
+        "en": "The Scepter of the Shifting Sands",
+        "ko": "흐르는 모래의 홀"
+      },
+      "source": "forever"
+    },
+    "21176": {
+      "names": {
+        "zh-TW": "黑色其拉共鳴水晶",
+        "en": "Black Qiraji Resonating Crystal",
+        "ko": "공명의 검은 퀴라지 수정"
+      },
+      "source": "forever"
+    },
+    "21196": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21197": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21198": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21199": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21200": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21201": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21202": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21203": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21204": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21205": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21206": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21207": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21208": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21209": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21210": {
+      "names": {
+        "zh-TW": "青銅龍軍團的徽記之戒",
+        "en": "Signet Ring of the Bronze Dragonflight",
+        "ko": "청동용군단의 인장 반지"
+      },
+      "source": "forever"
+    },
+    "21517": {
+      "names": {
+        "zh-TW": "精神力量之地精頭巾",
+        "en": "Gnomish Turban of Psychic Might",
+        "ko": "정신력의 노움 터번"
+      },
+      "source": "forever"
+    },
+    "21520": {
+      "names": {
+        "zh-TW": "拉文凱斯的遺產",
+        "en": "Ravencrest's Legacy",
+        "ko": "레이븐크레스트의 유산"
+      },
+      "source": "forever"
+    },
+    "21521": {
+      "names": {
+        "zh-TW": "紅龍符文劍",
+        "en": "Runesword of the Red",
+        "ko": "혁명가의 룬문자 검"
+      },
+      "source": "forever"
+    },
+    "21522": {
+      "names": {
+        "zh-TW": "影歌的悲傷匕首",
+        "en": "Shadowsong's Sorrow",
+        "ko": "섀도송의 비애"
+      },
+      "source": "forever"
+    },
+    "21523": {
+      "names": {
+        "zh-TW": "考雷斯特拉茲之牙",
+        "en": "Fang of Korialstrasz",
+        "ko": "코리알스트라즈의 송곳니"
+      },
+      "source": "forever"
+    },
+    "21526": {
+      "names": {
+        "zh-TW": "冰雪深淵之戒",
+        "en": "Band of Icy Depths",
+        "ko": "얼음 심연의 고리"
+      },
+      "source": "forever"
+    },
+    "21527": {
+      "names": {
+        "zh-TW": "暗水長袍",
+        "en": "Darkwater Robes",
+        "ko": "암흑 냉기의 로브"
+      },
+      "source": "forever"
+    },
+    "21529": {
+      "names": {
+        "zh-TW": "暗影遮罩護符",
+        "en": "Amulet of Shadow Shielding",
+        "ko": "그림자 보호의 아뮬렛"
+      },
+      "source": "forever"
+    },
+    "21530": {
+      "names": {
+        "zh-TW": "瑪瑙鑲飾護腿",
+        "en": "Onyx Embedded Leggings",
+        "ko": "마노 장식 다리보호구"
+      },
+      "source": "forever"
+    },
+    "21531": {
+      "names": {
+        "zh-TW": "龍牙項鏈",
+        "en": "Drake Tooth Necklace",
+        "ko": "비룡 이빨 목걸이"
+      },
+      "source": "forever"
+    },
+    "21532": {
+      "names": {
+        "zh-TW": "苦力長靴",
+        "en": "Drudge Boots",
+        "ko": "고행의 장화"
+      },
+      "source": "forever"
+    },
+    "22349": {
+      "names": {
+        "zh-TW": "被褻瀆的胸甲",
+        "en": "Desecrated Breastplate",
+        "ko": "더럽혀진 흉갑"
+      },
+      "source": "forever"
+    },
+    "22350": {
+      "names": {
+        "zh-TW": "被褻瀆的外衣",
+        "en": "Desecrated Tunic",
+        "ko": "더럽혀진 튜닉"
+      },
+      "source": "forever"
+    },
+    "22351": {
+      "names": {
+        "zh-TW": "被褻瀆的長袍",
+        "en": "Desecrated Robe",
+        "ko": "더럽혀진 로브"
+      },
+      "source": "forever"
+    },
+    "22352": {
+      "names": {
+        "zh-TW": "被褻瀆的腿鎧",
+        "en": "Desecrated Legplates",
+        "ko": "더럽혀진 다리갑옷"
+      },
+      "source": "forever"
+    },
+    "22353": {
+      "names": {
+        "zh-TW": "被褻瀆的頭盔",
+        "en": "Desecrated Helmet",
+        "ko": "더럽혀진 투구"
+      },
+      "source": "forever"
+    },
+    "22354": {
+      "names": {
+        "zh-TW": "被褻瀆的肩鎧",
+        "en": "Desecrated Pauldrons",
+        "ko": "더럽혀진 어깨갑옷"
+      },
+      "source": "forever"
+    },
+    "22355": {
+      "names": {
+        "zh-TW": "被褻瀆的護腕",
+        "en": "Desecrated Bracers",
+        "ko": "더럽혀진 팔보호구"
+      },
+      "source": "forever"
+    },
+    "22356": {
+      "names": {
+        "zh-TW": "被褻瀆的護腰",
+        "en": "Desecrated Waistguard",
+        "ko": "더럽혀진 허리보호대"
+      },
+      "source": "forever"
+    },
+    "22357": {
+      "names": {
+        "zh-TW": "被褻瀆的護手",
+        "en": "Desecrated Gauntlets",
+        "ko": "더럽혀진 건틀릿"
+      },
+      "source": "forever"
+    },
+    "22358": {
+      "names": {
+        "zh-TW": "被褻瀆的馬靴",
+        "en": "Desecrated Sabatons",
+        "ko": "더럽혀진 발덮개"
+      },
+      "source": "forever"
+    },
+    "22359": {
+      "names": {
+        "zh-TW": "被褻瀆的腿甲",
+        "en": "Desecrated Legguards",
+        "ko": "더럽혀진 다리보호대"
+      },
+      "source": "forever"
+    },
+    "22360": {
+      "names": {
+        "zh-TW": "被褻瀆的頭甲",
+        "en": "Desecrated Headpiece",
+        "ko": "더럽혀진 면갑"
+      },
+      "source": "forever"
+    },
+    "22361": {
+      "names": {
+        "zh-TW": "被褻瀆的護肩",
+        "en": "Desecrated Spaulders",
+        "ko": "더럽혀진 어깨보호대"
+      },
+      "source": "forever"
+    },
+    "22362": {
+      "names": {
+        "zh-TW": "被褻瀆的束腕",
+        "en": "Desecrated Wristguards",
+        "ko": "더럽혀진 손목보호대"
+      },
+      "source": "forever"
+    },
+    "22363": {
+      "names": {
+        "zh-TW": "被褻瀆的束腰",
+        "en": "Desecrated Girdle",
+        "ko": "더럽혀진 벨트"
+      },
+      "source": "forever"
+    },
+    "22364": {
+      "names": {
+        "zh-TW": "被褻瀆的護手",
+        "en": "Desecrated Handguards",
+        "ko": "더럽혀진 손보호구"
+      },
+      "source": "forever"
+    },
+    "22365": {
+      "names": {
+        "zh-TW": "被褻瀆的長靴",
+        "en": "Desecrated Boots",
+        "ko": "더럽혀진 장화"
+      },
+      "source": "forever"
+    },
+    "22366": {
+      "names": {
+        "zh-TW": "被褻瀆的護腿",
+        "en": "Desecrated Leggings",
+        "ko": "더럽혀진 다리보호구"
+      },
+      "source": "forever"
+    },
+    "22367": {
+      "names": {
+        "zh-TW": "被褻瀆的頭環",
+        "en": "Desecrated Circlet",
+        "ko": "더럽혀진 모자"
+      },
+      "source": "forever"
+    },
+    "22368": {
+      "names": {
+        "zh-TW": "被褻瀆的肩甲",
+        "en": "Desecrated Shoulderpads",
+        "ko": "더럽혀진 어깨보호구"
+      },
+      "source": "forever"
+    },
+    "22369": {
+      "names": {
+        "zh-TW": "被褻瀆的腕甲",
+        "en": "Desecrated Bindings",
+        "ko": "더럽혀진 손목보호구"
+      },
+      "source": "forever"
+    },
+    "22370": {
+      "names": {
+        "zh-TW": "被褻瀆的腰帶",
+        "en": "Desecrated Belt",
+        "ko": "더럽혀진 허리띠"
+      },
+      "source": "forever"
+    },
+    "22371": {
+      "names": {
+        "zh-TW": "被褻瀆的手套",
+        "en": "Desecrated Gloves",
+        "ko": "더럽혀진 장갑"
+      },
+      "source": "forever"
+    },
+    "22372": {
+      "names": {
+        "zh-TW": "被褻瀆的便鞋",
+        "en": "Desecrated Sandals",
+        "ko": "더럽혀진 덧신"
+      },
+      "source": "forever"
+    },
+    "22373": {
+      "names": {
+        "zh-TW": "受戰爭破壞的皮甲碎片",
+        "en": "Wartorn Leather Scrap",
+        "ko": "닳아해진 가죽 조각"
+      },
+      "source": "forever"
+    },
+    "22374": {
+      "names": {
+        "zh-TW": "受戰爭破壞的鏈甲碎片",
+        "en": "Wartorn Chain Scrap",
+        "ko": "닳아해진 사슬 조각"
+      },
+      "source": "forever"
+    },
+    "22375": {
+      "names": {
+        "zh-TW": "受戰爭破壞的鎧甲碎片",
+        "en": "Wartorn Plate Scrap",
+        "ko": "닳아해진 판금 조각"
+      },
+      "source": "forever"
+    },
+    "22376": {
+      "names": {
+        "zh-TW": "受戰爭破壞的布甲碎片",
+        "en": "Wartorn Cloth Scrap",
+        "ko": "닳아해진 천 조각"
+      },
+      "source": "forever"
+    },
+    "22416": {
+      "names": {
+        "zh-TW": "無畏胸甲",
+        "en": "Dreadnaught Breastplate",
+        "ko": "무쌍의 가슴보호갑"
+      },
+      "source": "forever"
+    },
+    "22417": {
+      "names": {
+        "zh-TW": "無畏腿鎧",
+        "en": "Dreadnaught Legplates",
+        "ko": "무쌍의 다리갑옷"
+      },
+      "source": "forever"
+    },
+    "22418": {
+      "names": {
+        "zh-TW": "無畏頭盔",
+        "en": "Dreadnaught Helmet",
+        "ko": "무쌍의 보호모"
+      },
+      "source": "forever"
+    },
+    "22419": {
+      "names": {
+        "zh-TW": "無畏肩鎧",
+        "en": "Dreadnaught Pauldrons",
+        "ko": "무쌍의 어깨갑옷"
+      },
+      "source": "forever"
+    },
+    "22420": {
+      "names": {
+        "zh-TW": "無畏馬靴",
+        "en": "Dreadnaught Sabatons",
+        "ko": "무쌍의 발덮개"
+      },
+      "source": "forever"
+    },
+    "22421": {
+      "names": {
+        "zh-TW": "無畏護手",
+        "en": "Dreadnaught Gauntlets",
+        "ko": "무쌍의 건틀릿"
+      },
+      "source": "forever"
+    },
+    "22422": {
+      "names": {
+        "zh-TW": "無畏腰帶",
+        "en": "Dreadnaught Waistguard",
+        "ko": "무쌍의 허리보호대"
+      },
+      "source": "forever"
+    },
+    "22423": {
+      "names": {
+        "zh-TW": "無畏護腕",
+        "en": "Dreadnaught Bracers",
+        "ko": "무쌍의 팔보호구"
+      },
+      "source": "forever"
+    },
+    "22424": {
+      "names": {
+        "zh-TW": "救贖護腕",
+        "en": "Redemption Wristguards",
+        "ko": "구원의 손목보호구"
+      },
+      "source": "forever"
+    },
+    "22425": {
+      "names": {
+        "zh-TW": "救贖外套",
+        "en": "Redemption Tunic",
+        "ko": "구원의 튜닉"
+      },
+      "source": "forever"
+    },
+    "22426": {
+      "names": {
+        "zh-TW": "救贖護手",
+        "en": "Redemption Handguards",
+        "ko": "구원의 장갑"
+      },
+      "source": "forever"
+    },
+    "22427": {
+      "names": {
+        "zh-TW": "救贖護腿",
+        "en": "Redemption Legguards",
+        "ko": "구원의 다리보호대"
+      },
+      "source": "forever"
+    },
+    "22428": {
+      "names": {
+        "zh-TW": "救贖頭盔",
+        "en": "Redemption Headpiece",
+        "ko": "구원의 머리보호구"
+      },
+      "source": "forever"
+    },
+    "22429": {
+      "names": {
+        "zh-TW": "救贖肩甲",
+        "en": "Redemption Spaulders",
+        "ko": "구원의 어깨갑옷"
+      },
+      "source": "forever"
+    },
+    "22430": {
+      "names": {
+        "zh-TW": "救贖長靴",
+        "en": "Redemption Boots",
+        "ko": "구원의 장화"
+      },
+      "source": "forever"
+    },
+    "22431": {
+      "names": {
+        "zh-TW": "救贖腰帶",
+        "en": "Redemption Girdle",
+        "ko": "구원의 요대"
+      },
+      "source": "forever"
+    },
+    "22436": {
+      "names": {
+        "zh-TW": "地穴行者外套",
+        "en": "Cryptstalker Tunic",
+        "ko": "지하추적자 튜닉"
+      },
+      "source": "forever"
+    },
+    "22437": {
+      "names": {
+        "zh-TW": "地穴行者護腿",
+        "en": "Cryptstalker Legguards",
+        "ko": "지하추적자 다리보호대"
+      },
+      "source": "forever"
+    },
+    "22438": {
+      "names": {
+        "zh-TW": "地穴行者頭盔",
+        "en": "Cryptstalker Headpiece",
+        "ko": "지하추적자 투구"
+      },
+      "source": "forever"
+    },
+    "22439": {
+      "names": {
+        "zh-TW": "地穴行者肩甲",
+        "en": "Cryptstalker Spaulders",
+        "ko": "지하추적자 어깨보호대"
+      },
+      "source": "forever"
+    },
+    "22440": {
+      "names": {
+        "zh-TW": "地穴行者長靴",
+        "en": "Cryptstalker Boots",
+        "ko": "지하추적자 장화"
+      },
+      "source": "forever"
+    },
+    "22441": {
+      "names": {
+        "zh-TW": "地穴行者護手",
+        "en": "Cryptstalker Handguards",
+        "ko": "지하추적자 장갑"
+      },
+      "source": "forever"
+    },
+    "22442": {
+      "names": {
+        "zh-TW": "地穴行者束腰",
+        "en": "Cryptstalker Girdle",
+        "ko": "지하추적자 요대"
+      },
+      "source": "forever"
+    },
+    "22443": {
+      "names": {
+        "zh-TW": "地穴行者護腕",
+        "en": "Cryptstalker Wristguards",
+        "ko": "지하추적자 손목보호대"
+      },
+      "source": "forever"
+    },
+    "22464": {
+      "names": {
+        "zh-TW": "粉碎大地外套",
+        "en": "Earthshatter Tunic",
+        "ko": "지축이동의 튜닉"
+      },
+      "source": "forever"
+    },
+    "22465": {
+      "names": {
+        "zh-TW": "粉碎大地護腿",
+        "en": "Earthshatter Legguards",
+        "ko": "지축이동의 다리갑옷"
+      },
+      "source": "forever"
+    },
+    "22466": {
+      "names": {
+        "zh-TW": "粉碎大地頭盔",
+        "en": "Earthshatter Headpiece",
+        "ko": "지축이동의 투구"
+      },
+      "source": "forever"
+    },
+    "22467": {
+      "names": {
+        "zh-TW": "粉碎大地肩甲",
+        "en": "Earthshatter Spaulders",
+        "ko": "지축이동의 어깨갑옷"
+      },
+      "source": "forever"
+    },
+    "22468": {
+      "names": {
+        "zh-TW": "粉碎大地長靴",
+        "en": "Earthshatter Boots",
+        "ko": "지축이동의 장화"
+      },
+      "source": "forever"
+    },
+    "22469": {
+      "names": {
+        "zh-TW": "粉碎大地護手",
+        "en": "Earthshatter Handguards",
+        "ko": "지축이동의 장갑"
+      },
+      "source": "forever"
+    },
+    "22470": {
+      "names": {
+        "zh-TW": "粉碎大地束腰",
+        "en": "Earthshatter Girdle",
+        "ko": "지축이동의 요대"
+      },
+      "source": "forever"
+    },
+    "22471": {
+      "names": {
+        "zh-TW": "粉碎大地護腕",
+        "en": "Earthshatter Wristguards",
+        "ko": "지축이동의 손목보호구"
+      },
+      "source": "forever"
+    },
+    "22476": {
+      "names": {
+        "zh-TW": "骨鐮胸甲",
+        "en": "Bonescythe Breastplate",
+        "ko": "해골사신의 흉갑"
+      },
+      "source": "forever"
+    },
+    "22477": {
+      "names": {
+        "zh-TW": "骨鐮腿甲",
+        "en": "Bonescythe Legplates",
+        "ko": "해골사신의 다리갑옷"
+      },
+      "source": "forever"
+    },
+    "22478": {
+      "names": {
+        "zh-TW": "骨鐮頭盔",
+        "en": "Bonescythe Helmet",
+        "ko": "해골사신의 보호모"
+      },
+      "source": "forever"
+    },
+    "22479": {
+      "names": {
+        "zh-TW": "骨鐮肩鎧",
+        "en": "Bonescythe Pauldrons",
+        "ko": "해골사신의 어깨갑옷"
+      },
+      "source": "forever"
+    },
+    "22480": {
+      "names": {
+        "zh-TW": "骨鐮重靴",
+        "en": "Bonescythe Sabatons",
+        "ko": "해골사신의 발덮개"
+      },
+      "source": "forever"
+    },
+    "22481": {
+      "names": {
+        "zh-TW": "骨鐮護手",
+        "en": "Bonescythe Gauntlets",
+        "ko": "해골사신의 건틀릿"
+      },
+      "source": "forever"
+    },
+    "22482": {
+      "names": {
+        "zh-TW": "骨鐮腰帶",
+        "en": "Bonescythe Waistguard",
+        "ko": "해골사신의 허리보호대"
+      },
+      "source": "forever"
+    },
+    "22483": {
+      "names": {
+        "zh-TW": "骨鐮護腕",
+        "en": "Bonescythe Bracers",
+        "ko": "해골사신의 팔보호구"
+      },
+      "source": "forever"
+    },
+    "22488": {
+      "names": {
+        "zh-TW": "夢行者外套",
+        "en": "Dreamwalker Tunic",
+        "ko": "꿈의감시자 튜닉"
+      },
+      "source": "forever"
+    },
+    "22489": {
+      "names": {
+        "zh-TW": "夢行者護腿",
+        "en": "Dreamwalker Legguards",
+        "ko": "꿈의감시자 다리갑옷"
+      },
+      "source": "forever"
+    },
+    "22490": {
+      "names": {
+        "zh-TW": "夢行者頭盔",
+        "en": "Dreamwalker Headpiece",
+        "ko": "꿈의감시자 투구"
+      },
+      "source": "forever"
+    },
+    "22491": {
+      "names": {
+        "zh-TW": "夢行者肩甲",
+        "en": "Dreamwalker Spaulders",
+        "ko": "꿈의감시자 어깨갑옷"
+      },
+      "source": "forever"
+    },
+    "22492": {
+      "names": {
+        "zh-TW": "夢行者長靴",
+        "en": "Dreamwalker Boots",
+        "ko": "꿈의감시자 장화"
+      },
+      "source": "forever"
+    },
+    "22493": {
+      "names": {
+        "zh-TW": "夢行者護手",
+        "en": "Dreamwalker Handguards",
+        "ko": "꿈의감시자 장갑"
+      },
+      "source": "forever"
+    },
+    "22494": {
+      "names": {
+        "zh-TW": "夢行者束腰",
+        "en": "Dreamwalker Girdle",
+        "ko": "꿈의감시자 벨트"
+      },
+      "source": "forever"
+    },
+    "22495": {
+      "names": {
+        "zh-TW": "夢行者護腕",
+        "en": "Dreamwalker Wristguards",
+        "ko": "꿈의감시자 손목보호구"
+      },
+      "source": "forever"
+    },
+    "22496": {
+      "names": {
+        "zh-TW": "霜火長袍",
+        "en": "Frostfire Robe",
+        "ko": "얼음불꽃 로브"
+      },
+      "source": "forever"
+    },
+    "22497": {
+      "names": {
+        "zh-TW": "霜火護腿",
+        "en": "Frostfire Leggings",
+        "ko": "얼음불꽃 다리보호구"
+      },
+      "source": "forever"
+    },
+    "22498": {
+      "names": {
+        "zh-TW": "霜火頭環",
+        "en": "Frostfire Circlet",
+        "ko": "얼음불꽃 관"
+      },
+      "source": "forever"
+    },
+    "22499": {
+      "names": {
+        "zh-TW": "霜火護肩",
+        "en": "Frostfire Shoulderpads",
+        "ko": "얼음불꽃 어깨보호대"
+      },
+      "source": "forever"
+    },
+    "22500": {
+      "names": {
+        "zh-TW": "霜火便鞋",
+        "en": "Frostfire Sandals",
+        "ko": "얼음불꽃 덧신"
+      },
+      "source": "forever"
+    },
+    "22501": {
+      "names": {
+        "zh-TW": "霜火手套",
+        "en": "Frostfire Gloves",
+        "ko": "얼음불꽃 장갑"
+      },
+      "source": "forever"
+    },
+    "22502": {
+      "names": {
+        "zh-TW": "霜火腰帶",
+        "en": "Frostfire Belt",
+        "ko": "얼음불꽃 허리띠"
+      },
+      "source": "forever"
+    },
+    "22503": {
+      "names": {
+        "zh-TW": "霜火護腕",
+        "en": "Frostfire Bindings",
+        "ko": "얼음불꽃 팔보호구"
+      },
+      "source": "forever"
+    },
+    "22504": {
+      "names": {
+        "zh-TW": "瘟疫之心長袍",
+        "en": "Plagueheart Robe",
+        "ko": "역병의심장 로브"
+      },
+      "source": "forever"
+    },
+    "22505": {
+      "names": {
+        "zh-TW": "瘟疫之心護腿",
+        "en": "Plagueheart Leggings",
+        "ko": "역병의심장 다리보호구"
+      },
+      "source": "forever"
+    },
+    "22506": {
+      "names": {
+        "zh-TW": "瘟疫之心頭環",
+        "en": "Plagueheart Circlet",
+        "ko": "역병의심장 관"
+      },
+      "source": "forever"
+    },
+    "22507": {
+      "names": {
+        "zh-TW": "瘟疫之心護肩",
+        "en": "Plagueheart Shoulderpads",
+        "ko": "역병의심장 어깨보호대"
+      },
+      "source": "forever"
+    },
+    "22508": {
+      "names": {
+        "zh-TW": "瘟疫之心便鞋",
+        "en": "Plagueheart Sandals",
+        "ko": "역병의심장 덧신"
+      },
+      "source": "forever"
+    },
+    "22509": {
+      "names": {
+        "zh-TW": "瘟疫之心手套",
+        "en": "Plagueheart Gloves",
+        "ko": "역병의심장 장갑"
+      },
+      "source": "forever"
+    },
+    "22510": {
+      "names": {
+        "zh-TW": "瘟疫之心腰帶",
+        "en": "Plagueheart Belt",
+        "ko": "역병의심장 허리띠"
+      },
+      "source": "forever"
+    },
+    "22511": {
+      "names": {
+        "zh-TW": "瘟疫之心束腕",
+        "en": "Plagueheart Bindings",
+        "ko": "역병의심장 팔보호구"
+      },
+      "source": "forever"
+    },
+    "22512": {
+      "names": {
+        "zh-TW": "信仰長袍",
+        "en": "Robe of Faith",
+        "ko": "신념의 로브"
+      },
+      "source": "forever"
+    },
+    "22513": {
+      "names": {
+        "zh-TW": "信仰護腿",
+        "en": "Leggings of Faith",
+        "ko": "신념의 다리보호구"
+      },
+      "source": "forever"
+    },
+    "22514": {
+      "names": {
+        "zh-TW": "信仰頭環",
+        "en": "Circlet of Faith",
+        "ko": "신념의 관"
+      },
+      "source": "forever"
+    },
+    "22515": {
+      "names": {
+        "zh-TW": "信仰護肩",
+        "en": "Shoulderpads of Faith",
+        "ko": "신념의 어깨보호대"
+      },
+      "source": "forever"
+    },
+    "22516": {
+      "names": {
+        "zh-TW": "信仰便鞋",
+        "en": "Sandals of Faith",
+        "ko": "신념의 덧신"
+      },
+      "source": "forever"
+    },
+    "22517": {
+      "names": {
+        "zh-TW": "信仰手套",
+        "en": "Gloves of Faith",
+        "ko": "신념의 장갑"
+      },
+      "source": "forever"
+    },
+    "22518": {
+      "names": {
+        "zh-TW": "信仰腰帶",
+        "en": "Belt of Faith",
+        "ko": "신념의 허리띠"
+      },
+      "source": "forever"
+    },
+    "22519": {
+      "names": {
+        "zh-TW": "信仰束腕",
+        "en": "Bindings of Faith",
+        "ko": "신념의 팔보호구"
+      },
+      "source": "forever"
+    },
+    "22524": {
+      "names": {
+        "zh-TW": "十字軍徽記",
+        "en": "Insignia of the Crusade",
+        "ko": "십자군 휘장"
+      },
+      "source": "forever"
+    },
+    "22635": {
+      "names": {
+        "zh-TW": "野人守衛者",
+        "en": "Savage Guard",
+        "ko": "야생의 수호"
+      },
+      "source": "forever"
+    },
+    "22656": {
+      "names": {
+        "zh-TW": "淨化者",
+        "en": "The Purifier",
+        "ko": "정화의 불꽃"
+      },
+      "source": "forever"
+    },
+    "22657": {
+      "names": {
+        "zh-TW": "黎明護符",
+        "en": "Amulet of the Dawn",
+        "ko": "여명의 아뮬렛"
+      },
+      "source": "forever"
+    },
+    "22659": {
+      "names": {
+        "zh-TW": "黎明勳章",
+        "en": "Medallion of the Dawn",
+        "ko": "여명의 메달"
+      },
+      "source": "forever"
+    },
+    "22667": {
+      "names": {
+        "zh-TW": "希望護腕",
+        "en": "Bracers of Hope",
+        "ko": "희망의 팔보호구"
+      },
+      "source": "forever"
+    },
+    "22668": {
+      "names": {
+        "zh-TW": "狡猾護腕",
+        "en": "Bracers of Subterfuge",
+        "ko": "속임수의 팔보호구"
+      },
+      "source": "forever"
+    },
+    "22678": {
+      "names": {
+        "zh-TW": "權勢護符",
+        "en": "Talisman of Ascendance",
+        "ko": "승기의 부적"
+      },
+      "source": "forever"
+    },
+    "22680": {
+      "names": {
+        "zh-TW": "堅定指環",
+        "en": "Band of Resolution",
+        "ko": "불굴의 고리"
+      },
+      "source": "forever"
+    },
+    "22681": {
+      "names": {
+        "zh-TW": "虔誠指環",
+        "en": "Band of Piety",
+        "ko": "믿음의 고리"
+      },
+      "source": "forever"
+    },
+    "22688": {
+      "names": {
+        "zh-TW": "法雷盟的最後手段",
+        "en": "Verimonde's Last Resort",
+        "ko": "베리몬드의 최후의 수단"
+      },
+      "source": "forever"
+    },
+    "22689": {
+      "names": {
+        "zh-TW": "聖化皮帽",
+        "en": "Sanctified Leather Helm",
+        "ko": "축성의 가죽 투구"
+      },
+      "source": "forever"
+    },
+    "22690": {
+      "names": {
+        "zh-TW": "瘟疫獵人護腿",
+        "en": "Leggings of the Plague Hunter",
+        "ko": "역병사냥꾼의 다리보호구"
+      },
+      "source": "forever"
+    },
+    "22725": {
+      "names": {
+        "zh-TW": "塞納留斯之戒",
+        "en": "Band of Cenarius",
+        "ko": "세나리우스의 고리"
+      },
+      "source": "forever"
+    },
+    "22746": {
+      "names": {
+        "zh-TW": "海盜的制服",
+        "en": "Buccaneer's Uniform",
+        "ko": "해적 복장 꾸러미"
+      },
+      "source": "forever"
+    },
+    "249525": {
+      "names": {
+        "en": "Formula: Enchant 2H Weapon - Mighty Spell Power"
+      },
+      "source": "classic1x"
+    },
+    "249526": {
+      "names": {
+        "en": "Formula: Enchant 2H Weapon - Mighty Healing Power"
+      },
+      "source": "classic1x"
+    },
+    "274394": {
+      "names": {
+        "en": "Formula: Enchant 2H Weapon - Spellblasting"
+      },
+      "source": "classic1x"
+    }
+  }
+}

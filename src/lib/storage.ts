@@ -88,13 +88,13 @@ export async function load24hAverages(marketId:string,end=Date.now()):Promise<Re
  const from=new Date(end-86400000).toISOString(),to=new Date(end).toISOString();
  if(fileStorage()){
  const periods=(await read<LocalState>('market-state.json',{snapshots:[],periods:[]})).periods.filter(p=>p.marketId===marketId&&p.windowEnd>from&&p.windowEnd<=to);
- const result:Record<string,TradeAverage>={};
- for(const p of periods){const a=result[p.itemId]??={windowStart:from,windowEnd:to,quantity:0,value:0,avgUnitPrice:0};a.quantity+=p.quantity;a.value+=p.value;}
- for(const a of Object.values(result))a.avgUnitPrice=a.value/a.quantity;
+ const result:Record<string,TradeAverage>={},hours=new Map<number,Set<string>>();
+ for(const p of periods){const a=result[p.itemId]??={windowStart:from,windowEnd:to,quantity:0,value:0,avgUnitPrice:0};a.quantity+=p.quantity;a.value+=p.value;if(p.quantity>0){const set=hours.get(p.itemId)??new Set<string>();set.add(String(Math.floor((Date.parse(p.windowEnd)-1)/3600000)));hours.set(p.itemId,set);}}
+ for(const [id,a] of Object.entries(result)){a.avgUnitPrice=a.value/a.quantity;a.activeHours=hours.get(Number(id))?.size??0;}
  return result;
  }
- const rows=await db()`SELECT item_id,sum(quantity) AS quantity,sum(value) AS value FROM inferred_trade_periods WHERE market_id=${marketId} AND window_end>${from} AND window_end<=${to} GROUP BY item_id HAVING sum(quantity)>0`;
- return Object.fromEntries(rows.map(r=>[String(r.item_id),{windowStart:from,windowEnd:to,quantity:Number(r.quantity),value:Number(r.value),avgUnitPrice:Number(r.value)/Number(r.quantity)}]));
+ const rows=await db()`SELECT item_id,sum(quantity) AS quantity,sum(value) AS value,count(DISTINCT date_trunc('hour',window_end-interval '1 millisecond')) FILTER (WHERE quantity>0) AS active_hours FROM inferred_trade_periods WHERE market_id=${marketId} AND window_end>${from} AND window_end<=${to} GROUP BY item_id HAVING sum(quantity)>0`;
+ return Object.fromEntries(rows.map(r=>[String(r.item_id),{windowStart:from,windowEnd:to,quantity:Number(r.quantity),value:Number(r.value),activeHours:Number(r.active_hours),avgUnitPrice:Number(r.value)/Number(r.quantity)}]));
 }
 
 export async function loadMarketIndex():Promise<Market[]>{
